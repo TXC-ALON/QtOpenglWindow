@@ -1,0 +1,9 @@
+{
+    "cmake.outputLogEncoding": "utf-8",
+    "files.associations": {
+        "qguiapplication": "cpp",
+        "qmatrix4x4": "cpp",
+        "qopenglbuffer": "cpp",
+        "qfiledialog": "cpp"
+    }
+}

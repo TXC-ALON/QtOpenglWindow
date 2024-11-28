@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Resources/shaders/triangle.frag</file>
+        <file>Resources/shaders/triangle.vert</file>
+    </qresource>
+</RCC>

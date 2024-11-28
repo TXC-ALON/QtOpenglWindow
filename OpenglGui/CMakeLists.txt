@@ -21,12 +21,12 @@ SET(SRC
 SET(UI_FILES
 	Src/mainwindow.ui
 )
-
+qt6_add_resources(RESOURCE_FILES res.qrc)
 #设置输出的格式 exe  
 qt_add_executable(${ProName}
 	${SRC} ${UI_FILES}
 )
-
+target_sources(${ProName} PRIVATE ${RESOURCE_FILES})
 set_target_properties(${ProName} PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE

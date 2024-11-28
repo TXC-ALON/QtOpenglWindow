@@ -40,13 +40,13 @@ void GLWidget::initializeGL()
     program->bind();
     std::cout<<"bind"<<std::endl;
     //向program中添加顶点着色器
-    if(!program->addShaderFromSourceFile(QOpenGLShader::Vertex,"C:/Users/mr/Desktop/OpenglWindow/OpenglGui/Src/triangle.vert"))
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Fragment,":/Resources/shaders/triangle.frag"))
     {
         qDebug()<< (program->log());
         return;
     }
     //向program中添加片段着色器
-    if(!program->addShaderFromSourceFile(QOpenGLShader::Fragment,"C:/Users/mr/Desktop/OpenglWindow/OpenglGui/Src/triangle.frag"))
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Vertex,":/Resources/shaders/triangle.vert"))
     {
         qDebug()<< (program->log());
         return;

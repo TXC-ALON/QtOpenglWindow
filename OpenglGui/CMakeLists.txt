@@ -30,6 +30,8 @@ qt_add_executable(${ProName}
 set_target_properties(${ProName} PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
+	LINK_FLAGS_DEBUG "/SUBSYSTEM:CONSOLE"
+    LINK_FLAGS_RELEASE "/SUBSYSTEM:WINDOWS"
 )
 
 target_link_libraries(${ProName} PUBLIC

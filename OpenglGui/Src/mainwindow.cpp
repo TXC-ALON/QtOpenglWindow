@@ -9,13 +9,14 @@
 
 #include <QDir>
 #include <QSettings>
-
+#include <iostream>
 using namespace Qt::StringLiterals;
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
+    std::cout<<"start MainWindow"<<std::endl;
     ui->setupUi(this);
 }
 

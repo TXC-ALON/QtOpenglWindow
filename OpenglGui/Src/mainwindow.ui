@@ -15,6 +15,22 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout_3">
+    <item row="1" column="0">
+     <widget class="GLWidget" name="openGLWidget">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>800</width>
+        <height>600</height>
+       </size>
+      </property>
+     </widget>
+    </item>
     <item row="0" column="0">
      <widget class="QTabWidget" name="tabWidget">
       <property name="sizePolicy">
@@ -35,7 +51,7 @@
       <property name="currentIndex">
        <number>1</number>
       </property>
-      <widget class="QWidget" name="tab">
+      <widget class="QWidget" name="tab_Light">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
          <horstretch>0</horstretch>
@@ -53,7 +69,7 @@
        </attribute>
        <layout class="QGridLayout" name="gridLayout">
         <item row="0" column="0">
-         <widget class="QPushButton" name="pushButton">
+         <widget class="QPushButton" name="pb_AmbientRender">
           <property name="minimumSize">
            <size>
             <width>60</width>
@@ -66,7 +82,7 @@
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QPushButton" name="pushButton_2">
+         <widget class="QPushButton" name="pb_DiffuseRender">
           <property name="minimumSize">
            <size>
             <width>60</width>
@@ -79,7 +95,7 @@
          </widget>
         </item>
         <item row="0" column="2">
-         <widget class="QPushButton" name="pushButton_3">
+         <widget class="QPushButton" name="pb_SpecularRender">
           <property name="minimumSize">
            <size>
             <width>60</width>
@@ -106,13 +122,13 @@
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="tab_2">
+      <widget class="QWidget" name="tab_Texture">
        <attribute name="title">
         <string>纹理</string>
        </attribute>
        <layout class="QHBoxLayout" name="horizontalLayout_2">
         <item>
-         <widget class="QPushButton" name="pushButton_4">
+         <widget class="QPushButton" name="pb_Texture2DRender">
           <property name="minimumSize">
            <size>
             <width>60</width>
@@ -125,7 +141,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="pushButton_5">
+         <widget class="QPushButton" name="pb_Texture3DRender">
           <property name="minimumSize">
            <size>
             <width>60</width>
@@ -154,22 +170,6 @@
       </widget>
      </widget>
     </item>
-    <item row="1" column="0">
-     <widget class="GLWidget" name="openGLWidget">
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
-      </property>
-      <property name="minimumSize">
-       <size>
-        <width>800</width>
-        <height>600</height>
-       </size>
-      </property>
-     </widget>
-    </item>
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -183,7 +183,7 @@
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
-  <widget class="QDockWidget" name="dockWidget">
+  <widget class="QDockWidget" name="dw_example">
    <property name="minimumSize">
     <size>
      <width>200</width>
@@ -201,16 +201,16 @@
      <item>
       <widget class="QStackedWidget" name="stackedWidget">
        <property name="currentIndex">
-        <number>0</number>
+        <number>1</number>
        </property>
-       <widget class="QWidget" name="page_3">
+       <widget class="QWidget" name="example_page">
         <layout class="QHBoxLayout" name="horizontalLayout">
          <item>
           <widget class="QToolBox" name="toolBox">
            <property name="currentIndex">
             <number>1</number>
            </property>
-           <widget class="QWidget" name="page_5">
+           <widget class="QWidget" name="tool_show">
             <property name="geometry">
              <rect>
               <x>0</x>
@@ -232,7 +232,7 @@
              </item>
             </layout>
            </widget>
-           <widget class="QWidget" name="page_6">
+           <widget class="QWidget" name="tool_tips">
             <property name="geometry">
              <rect>
               <x>0</x>
@@ -258,13 +258,13 @@
          </item>
         </layout>
        </widget>
-       <widget class="QWidget" name="page_4"/>
+       <widget class="QWidget" name="detail_page"/>
       </widget>
      </item>
     </layout>
    </widget>
   </widget>
-  <widget class="QDockWidget" name="dockWidget_2">
+  <widget class="QDockWidget" name="dw_menu">
    <property name="layoutDirection">
     <enum>Qt::LayoutDirection::LeftToRight</enum>
    </property>
@@ -283,21 +283,21 @@
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
      <item row="0" column="0">
-      <widget class="QTabWidget" name="tabWidget_2">
+      <widget class="QTabWidget" name="tw_menu">
        <property name="currentIndex">
-        <number>2</number>
+        <number>1</number>
        </property>
-       <widget class="QWidget" name="tab_3">
+       <widget class="QWidget" name="tab_scene">
         <attribute name="title">
          <string>场景设置</string>
         </attribute>
        </widget>
-       <widget class="QWidget" name="tab_4">
+       <widget class="QWidget" name="tab_camera">
         <attribute name="title">
          <string>相机设置</string>
         </attribute>
        </widget>
-       <widget class="QWidget" name="tab_5">
+       <widget class="QWidget" name="tab_help">
         <attribute name="title">
          <string>操作帮助</string>
         </attribute>

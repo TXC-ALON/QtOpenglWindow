@@ -10,13 +10,17 @@ qt_standard_project_setup()
 INCLUDE_DIRECTORIES(
 )
 SET(SRC
+	Src/Chapter_headers.h
 	Src/main.cpp
 	Src/openglwindow.h
 	Src/openglwindow.cpp
 	Src/mainwindow.h
 	Src/mainwindow.cpp
-	Src/glwidget.h
-	Src/glwidget.cpp
+	#第一章 入门
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.cpp
+	Src/Chapter01_Bird/2.2glsl/glwidget.h
+	Src/Chapter01_Bird/2.2glsl/glwidget.cpp
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

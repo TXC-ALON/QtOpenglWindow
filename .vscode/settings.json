@@ -85,5 +85,6 @@
         "xtree": "cpp",
         "qopengltexture": "cpp"
     },
-    "workbench.editor.wrapTabs": true
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.pinnedTabsOnSeparateRow": true
 }

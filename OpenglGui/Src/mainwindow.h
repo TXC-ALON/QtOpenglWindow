@@ -21,6 +21,15 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
     std::unique_ptr<Ui::MainWindow> ui;
+private:
+    void setupWidget(QWidget *widget);
+    void setupWidgetLayoutAndStyle(QWidget *widget);
+    void connectSignals(QWidget* widget);
+private slots:
+	//01 01 你好三角形
+	void hellotriangle();
+    //01 02 glsl
+    void glsl();
 };
 
 #endif // MAINWINDOW_H

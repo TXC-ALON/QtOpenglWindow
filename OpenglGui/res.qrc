@@ -2,5 +2,9 @@
     <qresource prefix="/">
         <file>Resources/shaders/triangle.frag</file>
         <file>Resources/shaders/triangle.vert</file>
+        <file>Resources/shaders/textures.frag</file>
+        <file>Resources/shaders/textures.vert</file>
+        <file>Resources/textures/container.jpg</file>
+        <file>Resources/textures/awesomeface.png</file>
     </qresource>
 </RCC>

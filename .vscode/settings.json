@@ -82,7 +82,8 @@
         "xmemory": "cpp",
         "xstring": "cpp",
         "xtr1common": "cpp",
-        "xtree": "cpp"
+        "xtree": "cpp",
+        "qopengltexture": "cpp"
     },
     "workbench.editor.wrapTabs": true
 }

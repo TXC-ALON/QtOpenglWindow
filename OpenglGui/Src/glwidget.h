@@ -6,6 +6,8 @@
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLBuffer>
+#include <QOpenGLTexture>
+#include <memory>
 
 
 class GLWidget : public QOpenGLWidget,protected QOpenGLFunctions
@@ -29,7 +31,7 @@ private:
 
     int m_attr;
     int m_color;
-
+    std::unique_ptr<QOpenGLTexture> m_texture[2];
 
 };
 

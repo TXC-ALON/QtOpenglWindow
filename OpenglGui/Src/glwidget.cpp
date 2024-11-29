@@ -2,13 +2,14 @@
 #include <QDebug>
 #include <iostream>
 
-static GLfloat vertices[] = {//我们所准备的需要提供给openGL的顶点数据
-    // 位置              // 颜色
-     0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // 右下
-    -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // 左下
-     0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // 顶部
-};
 
+static GLfloat vertices[] = {
+//     ---- 位置 ----       ---- 颜色 ----     - 纹理坐标 -
+     0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,   // 右上
+     0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,   // 右下
+    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,   // 左下
+    -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f    // 左上
+};
 
 
 GLWidget::GLWidget(QWidget* parent)
@@ -40,13 +41,13 @@ void GLWidget::initializeGL()
     program->bind();
     std::cout<<"bind"<<std::endl;
     //向program中添加顶点着色器
-    if(!program->addShaderFromSourceFile(QOpenGLShader::Fragment,":/Resources/shaders/triangle.frag"))
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Fragment,":/Resources/shaders/textures.frag"))
     {
         qDebug()<< (program->log());
         return;
     }
     //向program中添加片段着色器
-    if(!program->addShaderFromSourceFile(QOpenGLShader::Vertex,":/Resources/shaders/triangle.vert"))
+    if(!program->addShaderFromSourceFile(QOpenGLShader::Vertex,":/Resources/shaders/textures.vert"))
     {
         qDebug()<< (program->log());
         return;
@@ -66,35 +67,50 @@ void GLWidget::initializeGL()
     m_vbo.bind();
     m_vbo.allocate(vertices, sizeof(vertices));//向VBO传递我们准备好的数据(本文件起始部分的静态数组)
 
-    //向顶点着色器传递其中定义为"aPos"的变量所需的数据
-    m_attr=program->attributeLocation("aPos");
-    program->setAttributeBuffer(m_attr,GL_FLOAT, 0, 3,6*sizeof(GLfloat));
-    program->enableAttributeArray(m_attr);
+    //3.1 位置
+    program->setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 8);
+    program->enableAttributeArray(0);
+        //3.2 颜色
+    program->setAttributeBuffer(1, GL_FLOAT, sizeof(GLfloat) * 3, 3, sizeof(GLfloat) * 8);
+    program->enableAttributeArray(1);
+        //3.3 纹理
+    program->setAttributeBuffer(2, GL_FLOAT, sizeof(GLfloat) * 6, 2, sizeof(GLfloat) * 8);
+    program->enableAttributeArray(2);
 
-    //向顶点着色器传递其中定义为"aColor"的变量所需的数据
-    m_color=program->attributeLocation("aColor");
-    program->setAttributeBuffer(m_color,GL_FLOAT,3*sizeof(GLfloat),3,6*sizeof(GLfloat));
-    program->enableAttributeArray(m_color);
-
-    program->release();//解绑程序
+    //texture
+    m_texture[0] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/awesomeface.png").mirrored());
+    m_texture[1] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/container.jpg").mirrored());
+    for(int i = 0; i < 2; ++i){
+        m_texture[i]->create();
+        //纹理环绕方式
+        m_texture[i]->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::Repeat);
+        m_texture[i]->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::Repeat);
+        //纹理过滤
+        m_texture[i]->setMinMagFilters(QOpenGLTexture::Nearest, QOpenGLTexture::Linear);
+        //多级渐远纹理
+        m_texture[i]->generateMipMaps();
+        m_texture[i]->setMinMagFilters(QOpenGLTexture::LinearMipMapLinear, QOpenGLTexture::Linear);
+    }
 
 }
 
 void GLWidget::paintGL()
 {
-    //glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    //glClear(GL_COLOR_BUFFER_BIT);
+    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
 
 
     program->bind();//绑定绘制所要使用的openGL程序
-    m_vao.bind();//绑定包含openGL程序所需信息的VAO
-
-    glDrawArrays(GL_TRIANGLES, 0, 3);//绘制
+    m_texture[0]->bind(0);
+    program->setUniformValue("texture1", 0);
+    m_texture[1]->bind(1);
+    program->setUniformValue("texture2", 1);
+    QOpenGLVertexArrayObject::Binder vaoBinder(&m_vao);
+    glDrawArrays(GL_TRIANGLE_FAN, 0, 4);//GL_POLYGON在3.x版本已弃用
+    m_texture[0]->release();
+    m_texture[1]->release();
     m_vao.release();//解绑VAO
-    program->release();//解绑程序
-
-    //update();//调用update()函数会执行paintGL，现在绘制一个静态的三角形可以不使用
-    //也可以用定时器连接update()函数来控制帧率，直接在paintGL函数中调用update()大概是60帧
+    program->release();
 }
 
 void GLWidget::resizeGL(int width, int height)

@@ -7,6 +7,7 @@ SET (ProName OpenglGui)
 project(${ProName} LANGUAGES CXX)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui OpenGL OpenGLWidgets Widgets)
 qt_standard_project_setup()
+
 INCLUDE_DIRECTORIES(
 	Src
 )
@@ -34,6 +35,8 @@ SET(SRC
 	)
 SET(UI_FILES
 	Src/mainwindow.ui
+	Src/Chapter01_Bird/2.1hello_triangle/hellotriangle.ui
+
 )
 qt6_add_resources(RESOURCE_FILES res.qrc)
 #设置输出的格式 exe  

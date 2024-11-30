@@ -89,7 +89,9 @@
         "qstackedwidget": "cpp",
         "expected": "cpp",
         "set": "cpp",
-        "qobject": "cpp"
+        "qobject": "cpp",
+        "qdockwidget": "cpp",
+        "qpushbutton": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true

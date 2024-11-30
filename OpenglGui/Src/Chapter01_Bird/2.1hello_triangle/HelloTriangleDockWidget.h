@@ -5,40 +5,23 @@
 #include <Example_DockWidget.h>
 #include <Manager.h>
 #include <QObject>
+#include <ui_hellotriangle.h>
 namespace Ui
 {
-    class HelloTriangleDockWidget : public Example_DockWidget
-    {
-    public:
-        HelloTriangleDockWidget(QMainWindow *parent = nullptr) : Example_DockWidget(parent)
-        {
-            setupUi(parent);
-        }
-        QPushButton *pb_hello_triangle;
-        QPushButton *pb_hello_triangle_index;
-        QPushButton *pb_hello_triangle_exersice1;
-        QPushButton *pb_hello_triangle_exersice2;
-        QPushButton *pb_hello_triangle_exersice3;
-        QToolBox *toolBox2 = nullptr;
-        QWidget *tool_show2 = nullptr;
-        void setupUi(QMainWindow *dockWidget);
-        void New_dw_examples();
-    };
+    class hellotriangle;
 }
-class HelloTriangleDockWidget : public Example_DockWidget
+class HelloTriangleDockWidget : public QWidget
 {
     Q_OBJECT
 public:
-    HelloTriangleDockWidget(QMainWindow *parent = nullptr);
+    HelloTriangleDockWidget(QWidget *parent = nullptr);
     ~HelloTriangleDockWidget();
 
 private:
-    void setupWidget(QMainWindow *widget);
-    void setupWidgetLayoutAndStyle(QMainWindow *widget);
-    void connectSignals(QMainWindow *widget);
+    void setupWidget(QWidget *widget);
+    void setupWidgetLayoutAndStyle(QWidget *widget);
+    void connectSignals(QWidget *widget);
 
 public:
-    Ui::HelloTriangleDockWidget *ui;
-
-private:
+    Ui::hellotriangle *ui;
 };

@@ -5,11 +5,12 @@
 #define MAINWINDOW_H
 #include <QMainWindow>
 #include <QDir>
-
+#include <Manager.h>
 
 QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
+namespace Ui
+{
+    class MainWindow;
 }
 QT_END_NAMESPACE
 
@@ -21,14 +22,15 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
     std::unique_ptr<Ui::MainWindow> ui;
+
 private:
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
-    void connectSignals(QWidget* widget);
+    void connectSignals(QWidget *widget);
 private slots:
-	//01 01 你好三角形
-	void hellotriangle();
-    //01 02 glsl
+    // 01 01 你好三角形
+    void hellotriangle();
+    // 01 02 glsl
     void glsl();
 };
 

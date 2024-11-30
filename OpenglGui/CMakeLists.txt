@@ -8,6 +8,7 @@ project(${ProName} LANGUAGES CXX)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui OpenGL OpenGLWidgets Widgets)
 qt_standard_project_setup()
 INCLUDE_DIRECTORIES(
+	Src
 )
 SET(SRC
 	Src/Chapter_headers.h
@@ -16,11 +17,20 @@ SET(SRC
 	Src/openglwindow.cpp
 	Src/mainwindow.h
 	Src/mainwindow.cpp
+	Src/Manager.h
+	Src/Manager.cpp
+
 	#第一章 入门
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.cpp
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.cpp
 	Src/Chapter01_Bird/2.2glsl/glwidget.h
 	Src/Chapter01_Bird/2.2glsl/glwidget.cpp
+
+	#自定义部件
+	Src/Example_DockWidget.h
+	Src/Example_DockWidget.cpp
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

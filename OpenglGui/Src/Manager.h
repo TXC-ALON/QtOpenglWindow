@@ -1,0 +1,62 @@
+#pragma once
+
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include <QFileDialog>
+#include <QToolButton>
+#include <QMessageBox>
+#include <QDir>
+#include <QSettings>
+#include <iostream>
+#include "Chapter_headers.h"
+
+#include <QObject>
+#include <QMutex>
+#include <QMutexLocker>
+#include <QDebug>
+class MainWindow;
+class Manager : public QObject
+{
+    Q_OBJECT
+
+private:
+    // 私有构造函数
+    Manager(QObject *parent = nullptr) : QObject(parent)
+    {
+        // 初始化代码
+    }
+
+    // 删除拷贝构造函数和赋值操作符
+    Manager(const Manager &) = delete;
+    Manager &operator=(const Manager &) = delete;
+    // 存储QMainWindow的指针
+
+public:
+    MainWindow *mainWindow;
+    // 静态方法来获取单例实例
+    static Manager *get_instance()
+    {
+        static QMutex mutex;                  // 用于线程安全
+        static Manager *m_instance = nullptr; // 单例实例
+
+        QMutexLocker locker(&mutex); // 自动锁定和解锁
+        if (m_instance == nullptr)
+        {
+            m_instance = new Manager();
+        }
+        return m_instance;
+    }
+    void setMainWindow(MainWindow *window)
+    {
+        mainWindow = window;
+    }
+    void ClearGL();
+    void UpdateGL();
+public slots:
+    // 定义槽函数来处理接收到的信号
+    void hellotriangle();
+
+signals:
+    // 如果需要，可以定义自己的信号
+    void dataProcessed(const QString &processedData);
+};

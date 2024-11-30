@@ -83,7 +83,13 @@
         "xstring": "cpp",
         "xtr1common": "cpp",
         "xtree": "cpp",
-        "qopengltexture": "cpp"
+        "qopengltexture": "cpp",
+        "qgridlayout": "cpp",
+        "qspaceritem": "cpp",
+        "qstackedwidget": "cpp",
+        "expected": "cpp",
+        "set": "cpp",
+        "qobject": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true

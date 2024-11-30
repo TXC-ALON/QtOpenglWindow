@@ -13,6 +13,7 @@ class HelloTriangle : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
 public:
     Q_INVOKABLE HelloTriangle(QWidget *parent = nullptr);
     ~HelloTriangle();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
@@ -21,8 +22,6 @@ protected:
 private:
     QOpenGLVertexArrayObject m_VAO;
     QOpenGLBuffer m_VBO;
-
     QOpenGLShaderProgram m_program;
 };
-
 #endif // HELLOTRIANGLE_H

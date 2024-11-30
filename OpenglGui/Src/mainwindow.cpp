@@ -11,6 +11,7 @@
 #include <QSettings>
 #include <iostream>
 #include "Chapter_headers.h"
+#include <Manager.h>
 using namespace Qt::StringLiterals;
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent),
@@ -41,15 +42,6 @@ void MainWindow::connectSignals(QWidget *widget)
 
 void MainWindow::hellotriangle()
 {
-    if (ui->openGLWidget)
-    {
-        ui->gridLayout_3->removeWidget(ui->openGLWidget);
-        delete ui->openGLWidget;
-        ui->openGLWidget = nullptr;
-    }
-    HelloTriangle *openGLWidget = new HelloTriangle(this);
-    openGLWidget->setMinimumSize(QSize(800, 600));
-    ui->gridLayout_3->addWidget(openGLWidget, 2, 0, 1, 1); // 假设你有一个布局layout
     if (ui->dw_example)
     {
         std::cout << "ui->dw_example" << std::endl;

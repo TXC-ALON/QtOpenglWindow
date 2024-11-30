@@ -5,7 +5,6 @@
 #define MAINWINDOW_H
 #include <QMainWindow>
 #include <QDir>
-#include <Manager.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -13,7 +12,7 @@ namespace Ui
     class MainWindow;
 }
 QT_END_NAMESPACE
-
+class Manager;
 class MainWindow : public QMainWindow
 {
     Q_OBJECT

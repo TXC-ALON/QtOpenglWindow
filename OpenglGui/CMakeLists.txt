@@ -26,6 +26,14 @@ SET(SRC
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.cpp
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.cpp
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleIndexed.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleIndexed.cpp
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise1.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise1.cpp
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise2.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise2.cpp
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.h
+	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.cpp
 	Src/Chapter01_Bird/2.2glsl/glwidget.h
 	Src/Chapter01_Bird/2.2glsl/glwidget.cpp
 

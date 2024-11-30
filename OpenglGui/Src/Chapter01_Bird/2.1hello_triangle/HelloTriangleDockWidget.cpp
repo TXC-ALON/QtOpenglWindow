@@ -24,9 +24,9 @@ void HelloTriangleDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void HelloTriangleDockWidget::connectSignals(QWidget *widget)
 {
-    QObject::connect(ui->pb_hello_triangle, &QPushButton::clicked, Manager::get_instance(), &Manager::hellotriangle);
-    // connect(ui->pb_hello_triangle_index, &QPushButton::clicked, this, &Manager::hello_triangle_index);
-    // connect(ui->pb_hello_triangle_exersice1, &QPushButton::clicked, this, &Manager::hello_triangle_exersice1);
-    // connect(ui->pb_hello_triangle_exersice2, &QPushButton::clicked, this, &Manager::hello_triangle_exersice2);
-    // connect(ui->pb_hello_triangle_exersice3, &QPushButton::clicked, this, &Manager::hello_triangle_exersice3);
+    connect(ui->pb_hello_triangle, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle);
+    connect(ui->pb_hello_triangle_index, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle_index);
+    connect(ui->pb_hello_triangle_exercise1, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle_exersice1);
+    connect(ui->pb_hello_triangle_exercise2, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle_exersice2);
+    connect(ui->pb_hello_triangle_exercise3, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle_exersice3);
 }

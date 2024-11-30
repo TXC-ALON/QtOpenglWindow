@@ -14,6 +14,7 @@
 #include <QMutex>
 #include <QMutexLocker>
 #include <QDebug>
+
 class MainWindow;
 class Manager : public QObject
 {
@@ -52,9 +53,22 @@ public:
     }
     void ClearGL();
     void UpdateGL();
+    template <typename T>
+    void addOpenGLWidgetToLayout(T *&widget)
+    {
+        ClearGL();
+        widget = new T(mainWindow);
+        widget->setMinimumSize(QSize(800, 600));
+        mainWindow->ui->gridLayout_3->addWidget(widget, 2, 0, 1, 1);
+        UpdateGL();
+    }
 public slots:
     // 定义槽函数来处理接收到的信号
-    void hellotriangle();
+    void hello_triangle();
+    void hello_triangle_index();
+    void hello_triangle_exersice1();
+    void hello_triangle_exersice2();
+    void hello_triangle_exersice3();
 
 signals:
     // 如果需要，可以定义自己的信号

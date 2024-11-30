@@ -1,5 +1,5 @@
 #include "Manager.h"
-
+#include "mainwindow.h"
 void Manager::ClearGL()
 {
     if (mainWindow->ui->openGLWidget)
@@ -13,12 +13,35 @@ void Manager::UpdateGL()
 {
     mainWindow->update();
 }
-void Manager::hellotriangle()
+
+void Manager::hello_triangle()
 {
-    ClearGL();
-    qDebug() << "Manager -- hellotriangle";
-    HelloTriangle *openGLWidget = new HelloTriangle(mainWindow);
-    openGLWidget->setMinimumSize(QSize(800, 600));
-    mainWindow->ui->gridLayout_3->addWidget(openGLWidget, 2, 0, 1, 1); // 假设你有一个布局layout
-    UpdateGL();
+    qDebug() << "Manager -- hello_triangle";
+    HelloTriangle *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::hello_triangle_index()
+{
+    qDebug() << "Manager -- hello_triangle_index";
+    HelloTriangleIndexed *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::hello_triangle_exersice1()
+{
+    qDebug() << "Manager -- hello_triangle_exersice1";
+    HelloTriangleExercise1 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::hello_triangle_exersice2()
+{
+    qDebug() << "Manager -- hello_triangle_exersice2";
+    HelloTriangleExercise2 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::hello_triangle_exersice3()
+{
+    qDebug() << "Manager -- hello_triangle_exersice3";
+    HelloTriangleExercise3 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
 }

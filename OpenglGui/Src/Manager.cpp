@@ -1,6 +1,7 @@
 #include "Manager.h"
 #include "mainwindow.h"
-void Manager::ClearDockWidget(){
+void Manager::ClearDockWidget()
+{
     if (mainWindow->ui->dw_example)
     {
         std::cout << "ui->dw_example" << std::endl;
@@ -9,7 +10,8 @@ void Manager::ClearDockWidget(){
         mainWindow->ui->dw_example = nullptr;
     }
 }
-void Manager::UpdateDockWidget(){
+void Manager::UpdateDockWidget()
+{
     mainWindow->update();
 }
 void Manager::ClearGL()
@@ -64,7 +66,6 @@ void Manager::hello_triangle()
     qDebug() << "Manager -- hello_triangle";
     HelloTriangle *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
-
 }
 void Manager::hello_triangle_index()
 {
@@ -107,8 +108,8 @@ void Manager::texture()
 }
 void Manager::texture_exercise1()
 {
-    qDebug() << "Manager -- texture_exercise1 glwidget";
-    GLWidget *openGLWidget;
+    qDebug() << "Manager -- textureWidget ";
+    TextureWidget *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }
 void Manager::texture_exercise2()
@@ -178,4 +179,8 @@ void Manager::camera_class()
     qDebug() << "Manager -- camera_class";
     CameraClass *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::updateDepthTest(bool checked)
+{
 }

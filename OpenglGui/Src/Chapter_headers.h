@@ -9,7 +9,7 @@
 #include "Chapter01_Bird\3.1shaders_interpolation\ShadersInterpolation.h"
 #include "Chapter01_Bird\4.1texture\TextureDockWidget.h"
 #include "Chapter01_Bird\4.1texture\Textures.h"
-#include "Chapter01_Bird\4.1texture\glwidget.h"
+#include "Chapter01_Bird\4.1texture\TextureWidget.h"
 #include "Chapter01_Bird\4.1texture\TexturesExercise2.h"
 #include "Chapter01_Bird\4.1texture\TexturesExercise3.h"
 #include "Chapter01_Bird\4.1texture\TexturesExercise4.h"
@@ -23,8 +23,3 @@
 #include "Chapter01_Bird\7.1camera\CameraInteract.h"
 #include "Chapter01_Bird\7.1camera\CameraClass.h"
 #include "Chapter01_Bird\7.1camera\\CameraDockWidget.h"
-
-
-
-
-

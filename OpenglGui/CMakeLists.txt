@@ -21,7 +21,8 @@ SET(SRC
 	Src/mainwindow.cpp
 	Src/Manager.h
 	Src/Manager.cpp
-
+	Src/glWidget.h
+	Src/glWidget.cpp
 	#第一章 入门
 	#2.1 三角形triangle
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.h
@@ -46,8 +47,8 @@ SET(SRC
 	Src/Chapter01_Bird/4.1texture/TextureDockWidget.cpp
 	Src/Chapter01_Bird/4.1texture/Textures.h
 	Src/Chapter01_Bird/4.1texture/Textures.cpp
-	Src/Chapter01_Bird/4.1texture/glwidget.h
-	Src/Chapter01_Bird/4.1texture/glwidget.cpp
+	Src/Chapter01_Bird/4.1texture/TextureWidget.h
+	Src/Chapter01_Bird/4.1texture/TextureWidget.cpp
 	Src/Chapter01_Bird/4.1texture/TexturesExercise2.h
 	Src/Chapter01_Bird/4.1texture/TexturesExercise2.cpp
 	Src/Chapter01_Bird/4.1texture/TexturesExercise3.h

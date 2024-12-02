@@ -61,8 +61,37 @@ public:
         ClearGL();
         widget = new T(mainWindow);
         widget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->gridLayout_3->addWidget(widget, 2, 0, 1, 1);
+        mainWindow->ui->openGLWidget = widget;
+        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
         UpdateGL();
+    }
+    void PrintCurrentOpenGLWidgetType(QOpenGLWidget *widget)
+    {
+        if (widget)
+        {
+            // 使用typeid获取widget的类型信息
+            const std::type_info &typeInfo = typeid(*widget);
+            // 获取类型名称
+            const char *typeName = typeInfo.name();
+            // 打印类型名称
+            std::cout << "Current OpenGL widget type: " << typeName << std::endl;
+        }
+        else
+        {
+            std::cout << "Widget pointer is null." << std::endl;
+        }
+    }
+    template <typename T>
+    T *GetCurrentOpenGLWidget()
+    {
+        QOpenGLWidget *widget = mainWindow->ui->openGLWidget;
+        if (widget)
+        {
+            PrintCurrentOpenGLWidgetType(widget);
+            // 使用dynamic_cast尝试将基类指针转换为子类指针
+            return dynamic_cast<T *>(widget);
+        }
+        return nullptr;
     }
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
@@ -76,9 +105,10 @@ public:
         mainWindow->addDockWidget(Qt::DockWidgetArea::RightDockWidgetArea, mainWindow->ui->dw_example);
         UpdateDockWidget();
     }
+
 public slots:
     // 定义槽函数来处理接收到的信号
-    //dockwidget
+    // dockwidget
     void hello_triangle_dockwidget();
     void hello_shader_dockwidget();
     void texture_dockwidget();
@@ -87,7 +117,7 @@ public slots:
     void camera_dockwidget();
 
 public slots:
-//opengl
+    // opengl
     void hello_triangle();
     void hello_triangle_index();
     void hello_triangle_exersice1();
@@ -107,12 +137,8 @@ public slots:
     void camera_interact();
     void camera_class();
 
-
-
-
-
-
-
+public:
+    void updateDepthTest(bool checked);
 signals:
     // 如果需要，可以定义自己的信号
     void dataProcessed(const QString &processedData);

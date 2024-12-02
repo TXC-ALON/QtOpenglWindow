@@ -95,8 +95,10 @@
         "qrandomgenerator": "cpp",
         "fstream": "cpp",
         "regex": "cpp",
-        "qtoolbox": "cpp"
+        "qtoolbox": "cpp",
+        "qdebug": "cpp"
     },
     "workbench.editor.wrapTabs": true,
-    "workbench.editor.pinnedTabsOnSeparateRow": true
+    "workbench.editor.pinnedTabsOnSeparateRow": true,
+    "cmake.options.statusBarVisibility": "visible"
 }

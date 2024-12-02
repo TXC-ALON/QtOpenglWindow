@@ -1,5 +1,17 @@
 #include "Manager.h"
 #include "mainwindow.h"
+void Manager::ClearDockWidget(){
+    if (mainWindow->ui->dw_example)
+    {
+        std::cout << "ui->dw_example" << std::endl;
+        mainWindow->removeDockWidget(mainWindow->ui->dw_example);
+        delete mainWindow->ui->dw_example;
+        mainWindow->ui->dw_example = nullptr;
+    }
+}
+void Manager::UpdateDockWidget(){
+    mainWindow->update();
+}
 void Manager::ClearGL()
 {
     if (mainWindow->ui->openGLWidget)
@@ -14,11 +26,25 @@ void Manager::UpdateGL()
     mainWindow->update();
 }
 
+////Dockwidget
+void Manager::hello_triangle_dockwidget()
+{
+    HelloTriangleDockWidget *openGLDockWidget;
+    addDockWidgetToLayout(openGLDockWidget);
+}
+void Manager::hello_shader_dockwidget()
+{
+    ShadersDockWidget *openGLDockWidget;
+    addDockWidgetToLayout(openGLDockWidget);
+}
+//// OpenglWidget
+
 void Manager::hello_triangle()
 {
     qDebug() << "Manager -- hello_triangle";
     HelloTriangle *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
+
 }
 void Manager::hello_triangle_index()
 {
@@ -43,5 +69,12 @@ void Manager::hello_triangle_exersice3()
 {
     qDebug() << "Manager -- hello_triangle_exersice3";
     HelloTriangleExercise3 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::shaders_interpolation()
+{
+    qDebug() << "Manager -- shaders_interpolation";
+    ShadersInterpolation *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }

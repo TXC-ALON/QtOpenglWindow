@@ -3,6 +3,10 @@
         <file>Resources/shaders/01_01_hellotriangle/hello_triangle.frag</file>
         <file>Resources/shaders/01_01_hellotriangle/hello_triangle1.frag</file>
         <file>Resources/shaders/01_01_hellotriangle/hello_triangle.vert</file>
+        <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation.frag</file>
+        <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation.vert</file>
+        <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.frag</file>
+        <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.vert</file>
         <file>Resources/shaders/textures.frag</file>
         <file>Resources/shaders/textures.vert</file>
         <file>Resources/textures/container.jpg</file>

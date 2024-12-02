@@ -34,6 +34,13 @@ SET(SRC
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise2.cpp
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.cpp
+
+	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersInterpolation.h
+	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersInterpolation.cpp
+	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersDockWidget.h
+	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersDockWidget.cpp
+
+
 	Src/Chapter01_Bird/2.2glsl/glwidget.h
 	Src/Chapter01_Bird/2.2glsl/glwidget.cpp
 
@@ -44,6 +51,7 @@ SET(SRC
 SET(UI_FILES
 	Src/mainwindow.ui
 	Src/Chapter01_Bird/2.1hello_triangle/hellotriangle.ui
+	Src/Chapter01_Bird/2.2shaders_interpolation/shaders_interpolation.ui
 
 )
 qt6_add_resources(RESOURCE_FILES res.qrc)

@@ -36,8 +36,8 @@ void MainWindow::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void MainWindow::connectSignals(QWidget *widget)
 {
-    connect(ui->pb_hellotriangle, &QPushButton::clicked, this, &MainWindow::hellotriangle);
-    connect(ui->pb_glsl, &QPushButton::clicked, this, &MainWindow::glsl);
+    connect(ui->pb_hellotriangle, &QPushButton::clicked,  Manager::get_instance(), &Manager::hello_triangle_dockwidget);
+    connect(ui->pb_glsl, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_shader_dockwidget);
 }
 
 void MainWindow::hellotriangle()

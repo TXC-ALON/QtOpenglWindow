@@ -91,7 +91,10 @@
         "set": "cpp",
         "qobject": "cpp",
         "qdockwidget": "cpp",
-        "qpushbutton": "cpp"
+        "qpushbutton": "cpp",
+        "qrandomgenerator": "cpp",
+        "fstream": "cpp",
+        "regex": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true

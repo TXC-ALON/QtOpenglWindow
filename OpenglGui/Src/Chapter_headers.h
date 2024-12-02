@@ -5,5 +5,7 @@
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleExercise1.h"
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleExercise2.h"
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleExercise3.h"
+#include "Chapter01_Bird\2.2shaders_interpolation\ShadersDockWidget.h"
+#include "Chapter01_Bird\2.2shaders_interpolation\ShadersInterpolation.h"
 
 #include "Chapter01_Bird\2.2glsl\glwidget.h"

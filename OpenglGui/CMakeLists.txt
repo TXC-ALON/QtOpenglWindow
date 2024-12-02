@@ -22,7 +22,7 @@ SET(SRC
 	Src/Manager.cpp
 
 	#第一章 入门
-	#2.1 三角形
+	#2.1 三角形triangle
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.cpp
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangle.h
@@ -35,12 +35,12 @@ SET(SRC
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise2.cpp
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.cpp
-	#2.2 shader
+	#3.1 着色器shader
 	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersInterpolation.h
 	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersInterpolation.cpp
 	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersDockWidget.h
 	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersDockWidget.cpp
-	#3.1 纹理Texture
+	#4.1 纹理Texture
 	Src/Chapter01_Bird/4.1texture/TextureDockWidget.h
 	Src/Chapter01_Bird/4.1texture/TextureDockWidget.cpp
 	Src/Chapter01_Bird/4.1texture/Textures.h
@@ -53,10 +53,14 @@ SET(SRC
 	Src/Chapter01_Bird/4.1texture/TexturesExercise3.cpp
 	Src/Chapter01_Bird/4.1texture/TexturesExercise4.h
 	Src/Chapter01_Bird/4.1texture/TexturesExercise4.cpp
+	#5.1 变换 transformation
+	Src/Chapter01_Bird/5.1transformations/Transformations.h
+	Src/Chapter01_Bird/5.1transformations/Transformations.cpp
+	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
+	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.h
+	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.cpp
 
-	#自定义部件
-	Src/Example_DockWidget.h
-	Src/Example_DockWidget.cpp
+
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

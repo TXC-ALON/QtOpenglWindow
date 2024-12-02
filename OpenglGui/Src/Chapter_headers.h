@@ -13,4 +13,8 @@
 #include "Chapter01_Bird\4.1texture\TexturesExercise2.h"
 #include "Chapter01_Bird\4.1texture\TexturesExercise3.h"
 #include "Chapter01_Bird\4.1texture\TexturesExercise4.h"
+#include "Chapter01_Bird\5.1transformations\Transformations.h"
+#include "Chapter01_Bird\5.1transformations\TransformationsDockwidget.h"
+
+
 

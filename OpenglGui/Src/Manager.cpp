@@ -42,6 +42,11 @@ void Manager::texture_dockwidget()
     TextureDockWidget *DockWidget;
     addDockWidgetToLayout(DockWidget);
 }
+void Manager::transform_dockwidget()
+{
+    TransformationsDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
+}
 //// OpenglWidget
 
 void Manager::hello_triangle()
@@ -113,5 +118,12 @@ void Manager::texture_exercise4()
 {
     qDebug() << "Manager -- texture_exercise4";
     TexturesExercise4 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::transformations()
+{
+    qDebug() << "Manager -- transformations";
+    Transformations *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }

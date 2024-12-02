@@ -84,6 +84,8 @@ public slots:
     void texture_dockwidget();
     void transform_dockwidget();
     void corrdinate_dockwidget();
+    void camera_dockwidget();
+
 public slots:
 //opengl
     void hello_triangle();
@@ -101,6 +103,10 @@ public slots:
     void coordinatesystems();
     void coordinatesystems_depth();
     void coordinatesystems_exercise();
+    void camera_circle();
+    void camera_interact();
+    void camera_class();
+
 
 
 

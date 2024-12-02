@@ -41,6 +41,8 @@ void MainWindow::connectSignals(QWidget *widget)
     connect(ui->pb_texture, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_dockwidget);
     connect(ui->pb_transform, &QPushButton::clicked, Manager::get_instance(), &Manager::transform_dockwidget);
     connect(ui->pb_coord, &QPushButton::clicked, Manager::get_instance(), &Manager::corrdinate_dockwidget);
+    connect(ui->pb_camera, &QPushButton::clicked, Manager::get_instance(), &Manager::camera_dockwidget);
+
 
 
 

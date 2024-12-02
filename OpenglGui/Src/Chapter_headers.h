@@ -19,6 +19,11 @@
 #include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDepth.h"
 #include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsExercise.h"
 #include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDockWidget.h"
+#include "Chapter01_Bird\7.1camera\CameraCircle.h"
+#include "Chapter01_Bird\7.1camera\CameraInteract.h"
+#include "Chapter01_Bird\7.1camera\CameraClass.h"
+#include "Chapter01_Bird\7.1camera\\CameraDockWidget.h"
+
 
 
 

@@ -10,6 +10,7 @@ qt_standard_project_setup()
 
 INCLUDE_DIRECTORIES(
 	Src
+	Src/utils
 )
 SET(SRC
 	Src/Chapter_headers.h
@@ -66,6 +67,16 @@ SET(SRC
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsExercise.cpp
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.h
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.cpp
+	#7.1 照相机
+	Src/Chapter01_Bird/7.1camera/CameraDockWidget.ui
+	Src/Chapter01_Bird/7.1camera/CameraDockWidget.h
+	Src/Chapter01_Bird/7.1camera/CameraDockWidget.cpp
+	Src/Chapter01_Bird/7.1camera/CameraCircle.h
+	Src/Chapter01_Bird/7.1camera/CameraCircle.cpp
+	Src/Chapter01_Bird/7.1camera/CameraInteract.h
+	Src/Chapter01_Bird/7.1camera/CameraInteract.cpp
+	Src/Chapter01_Bird/7.1camera/CameraClass.h
+	Src/Chapter01_Bird/7.1camera/CameraClass.cpp
 
 	)
 SET(UI_FILES
@@ -75,13 +86,15 @@ SET(UI_FILES
 	Src/Chapter01_Bird/4.1texture/texture.ui
 	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.ui
-
-
+)
+SET(UTILS_FILES
+	Src/utils/CameraUtil.h
+	Src/utils/CameraUtil.cpp
 )
 qt6_add_resources(RESOURCE_FILES res.qrc)
 #设置输出的格式 exe  
 qt_add_executable(${ProName}
-	${SRC} ${UI_FILES}
+	${SRC} ${UI_FILES} ${UTILS_FILES}
 )
 target_sources(${ProName} PRIVATE ${RESOURCE_FILES})
 set_target_properties(${ProName} PROPERTIES

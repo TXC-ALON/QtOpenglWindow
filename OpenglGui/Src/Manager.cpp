@@ -52,6 +52,11 @@ void Manager::corrdinate_dockwidget()
     CoordinateSystemsDockWidget *DockWidget;
     addDockWidgetToLayout(DockWidget);
 }
+void Manager::camera_dockwidget()
+{
+    CameraDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
+}
 //// OpenglWidget
 
 void Manager::hello_triangle()
@@ -151,5 +156,26 @@ void Manager::coordinatesystems_exercise()
 {
     qDebug() << "Manager -- coordinatesystems_exercise";
     CoordinateSystemsExercise *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::camera_circle()
+{
+    qDebug() << "Manager -- camera_circle";
+    CameraCircle *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::camera_interact()
+{
+    qDebug() << "Manager -- camera_interact";
+    CameraInteract *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::camera_class()
+{
+    qDebug() << "Manager -- camera_class";
+    CameraClass *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }

@@ -68,7 +68,6 @@ SET(SRC
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.h
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.cpp
 	#7.1 照相机
-	Src/Chapter01_Bird/7.1camera/CameraDockWidget.ui
 	Src/Chapter01_Bird/7.1camera/CameraDockWidget.h
 	Src/Chapter01_Bird/7.1camera/CameraDockWidget.cpp
 	Src/Chapter01_Bird/7.1camera/CameraCircle.h
@@ -86,6 +85,9 @@ SET(UI_FILES
 	Src/Chapter01_Bird/4.1texture/texture.ui
 	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.ui
+	Src/Chapter01_Bird/7.1camera/CameraDockWidget.ui
+
+
 )
 SET(UTILS_FILES
 	Src/utils/CameraUtil.h

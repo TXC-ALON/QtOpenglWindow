@@ -27,6 +27,63 @@ void CoordinateSystemsDockWidget::connectSignals(QWidget *widget)
     connect(ui->pb_CoordinateSystems, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems);
     connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_depth);
     connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_exercise);
+    connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::on_pb_CoordinateSystemsDepth_clicked);
+    connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::on_pb_CoordinateSystemsExercise_clicked);
+}
+void CoordinateSystemsDockWidget::clearControlLayout()
+{
+    int index = ui->toolBox->indexOf(ui->tool_control);
+    ui->toolBox->removeItem(index);
+    delete ui->tool_control;
+    ui->tool_control = nullptr;
+}
 
+void CoordinateSystemsDockWidget::setupDepthControls()
+{
+    clearControlLayout();
+    ui->tool_control = new QWidget();
+    ui->tool_control->setObjectName("tool_control");
+    ui->tool_control->setGeometry(QRect(0, 0, 98, 41));
+    ui->verticalLayout_2 = new QVBoxLayout(ui->tool_control);
+    ui->verticalLayout_2->setObjectName("verticalLayout_2");
+    QPushButton *button1 = new QPushButton("Button 1");
+    QPushButton *button2 = new QPushButton("Button 2");
+    QPushButton *button3 = new QPushButton("Button 3");
+    QSlider *slider1 = new QSlider(Qt::Horizontal);
+    QSlider *slider2 = new QSlider(Qt::Horizontal);
+    ui->verticalLayout_2->addWidget(button1);
+    ui->verticalLayout_2->addWidget(button2);
+    ui->verticalLayout_2->addWidget(button3);
+    ui->verticalLayout_2->addWidget(slider1);
+    ui->verticalLayout_2->addWidget(slider2);
 
+    ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
+
+}
+
+void CoordinateSystemsDockWidget::setupExerciseControls()
+{
+    clearControlLayout();
+    ui->tool_control = new QWidget();
+    ui->tool_control->setObjectName("tool_control");
+    ui->tool_control->setGeometry(QRect(0, 0, 98, 41));
+    ui->verticalLayout_2 = new QVBoxLayout(ui->tool_control);
+    ui->verticalLayout_2->setObjectName("verticalLayout_2");
+    ui->pushButton_7 = new QPushButton(ui->tool_control);
+    ui->pushButton_7->setObjectName("dddd");
+    ui->verticalLayout_2->addWidget(ui->pushButton_7);
+    ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
+
+}
+
+void CoordinateSystemsDockWidget::on_pb_CoordinateSystemsDepth_clicked()
+{
+    clearControlLayout();
+    setupDepthControls();
+}
+
+void CoordinateSystemsDockWidget::on_pb_CoordinateSystemsExercise_clicked()
+{
+    clearControlLayout();
+    setupExerciseControls();
 }

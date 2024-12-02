@@ -131,9 +131,11 @@ void Transformations::mouseMoveEvent(QMouseEvent *event)
     float dy = event->y() - m_mousePos.y();
     qDebug() << "mouse move : (" << dx << ", " << dy << ")";
     if(event->buttons() == Qt::LeftButton){
-        m_transform.translate(dx/2000, -dy/2000, 0);
+        m_transform.translate(dx/800, -dy/200, 0);
         update();
     }
+    m_mousePos.setX( event->x());
+    m_mousePos.setY( event->y());
 }
 
 void Transformations::wheelEvent(QWheelEvent *event)

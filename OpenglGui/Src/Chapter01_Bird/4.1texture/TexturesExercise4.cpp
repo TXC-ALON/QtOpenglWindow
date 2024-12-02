@@ -1,15 +1,20 @@
-#include "TexturesExercise2.h"
+#include "TexturesExercise4.h"
 
 #include <QDebug>
+#include <QSlider>
 
-TexturesExercise2::TexturesExercise2(QWidget *parent)
+TexturesExercise4::TexturesExercise4(QWidget *parent)
     : QOpenGLWidget(parent),
-      m_VBO(QOpenGLBuffer::VertexBuffer)
+      m_VBO(QOpenGLBuffer::VertexBuffer),
+      m_percent(0.0)
 {
-
+    QSlider* sliderPercent = new QSlider(Qt::Horizontal, this);
+    sliderPercent->setGeometry(0, 0, 360, 20);
+    sliderPercent->setMaximum(100);
+    connect(sliderPercent, &QSlider::valueChanged, this, &TexturesExercise4::handleValueChanged);
 }
 
-TexturesExercise2::~TexturesExercise2()
+TexturesExercise4::~TexturesExercise4()
 {
     makeCurrent();
 
@@ -21,7 +26,7 @@ TexturesExercise2::~TexturesExercise2()
     doneCurrent();
 }
 
-void TexturesExercise2::initializeGL()
+void TexturesExercise4::initializeGL()
 {
     if(!context()){
         qCritical() << "Cant't get OpenGL contex";
@@ -33,11 +38,11 @@ void TexturesExercise2::initializeGL()
     //shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_03_texture/textures_exercise2.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_04_texture/textures_exercise4.vert");
         if(!result){
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_03_texture/textures_exercise2.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_04_texture/textures_exercise4.frag");
         if(!result){
             qDebug() << m_program.log();
         }
@@ -51,10 +56,10 @@ void TexturesExercise2::initializeGL()
         //2D rect
         GLfloat vertices[] = {
             // 位置              // 颜色               //纹理坐标
-             0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,    2.0f, 0.0f,   // 右下
+             0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,    1.0f, 0.0f,   // 右下
             -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,    0.0f, 0.0f,   // 左下
-            -0.5f,  0.5f, 0.0f,  0.0f, 1.0f, 1.0f,    0.0f, 2.0f,   // 左上
-             0.5f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f,    2.0f, 2.0f,   // 右上
+            -0.5f,  0.5f, 0.0f,  0.0f, 1.0f, 1.0f,    0.0f, 1.0f,   // 左上
+             0.5f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f,    1.0f, 1.0f,   // 右上
         };
         //1. 绑定顶点数组对象
         m_VAO.create();
@@ -79,26 +84,23 @@ void TexturesExercise2::initializeGL()
     m_texture[1] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/container.jpg").mirrored());
     for(int i = 0; i < 2; ++i){
         m_texture[i]->create();
+        //纹理环绕方式
+        m_texture[i]->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::Repeat);
+        m_texture[i]->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::Repeat);
         //纹理过滤
-        m_texture[i]->setMinMagFilters(QOpenGLTexture::Linear, QOpenGLTexture::Linear);
+        m_texture[i]->setMinMagFilters(QOpenGLTexture::Nearest, QOpenGLTexture::Nearest);
         //多级渐远纹理
         m_texture[i]->generateMipMaps();
         m_texture[i]->setMinMagFilters(QOpenGLTexture::LinearMipMapLinear, QOpenGLTexture::Linear);
     }
-    //纹理环绕方式
-    m_texture[0]->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::Repeat);// we want to repeat the awesomeface pattern so we kept it at GL_REPEAT
-    m_texture[0]->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::Repeat);
-    //纹理环绕方式
-    m_texture[1]->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::ClampToEdge);// note that we set the container wrapping method to GL_CLAMP_TO_EDGE
-    m_texture[1]->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::ClampToEdge);
 }
 
-void TexturesExercise2::resizeGL(int w, int h)
+void TexturesExercise4::resizeGL(int w, int h)
 {
     glViewport(0, 0, w, h);
 }
 
-void TexturesExercise2::paintGL()
+void TexturesExercise4::paintGL()
 {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
@@ -108,10 +110,17 @@ void TexturesExercise2::paintGL()
     m_program.setUniformValue("texture1", 0);
     m_texture[1]->bind(1);
     m_program.setUniformValue("texture2", 1);
+    m_program.setUniformValue("percent", m_percent);
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
     glDrawArrays(GL_TRIANGLE_FAN, 0, 4);//GL_POLYGON在3.x版本已弃用
     m_texture[0]->release();
     m_texture[1]->release();
     m_program.release();
+}
+
+void TexturesExercise4::handleValueChanged(int value)
+{
+    m_percent = value / 100.0;
+    update();
 }
 

@@ -36,23 +36,23 @@ SET(SRC
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.h
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleExercise3.cpp
 	#2.2 shader
-	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersInterpolation.h
-	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersInterpolation.cpp
-	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersDockWidget.h
-	Src/Chapter01_Bird/2.2shaders_interpolation/ShadersDockWidget.cpp
+	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersInterpolation.h
+	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersInterpolation.cpp
+	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersDockWidget.h
+	Src/Chapter01_Bird/3.1shaders_interpolation/ShadersDockWidget.cpp
 	#3.1 纹理Texture
-	Src/Chapter01_Bird/3.1texture/TextureDockWidget.h
-	Src/Chapter01_Bird/3.1texture/TextureDockWidget.cpp
-	Src/Chapter01_Bird/3.1texture/Textures.h
-	Src/Chapter01_Bird/3.1texture/Textures.cpp
-	Src/Chapter01_Bird/3.1texture/glwidget.h
-	Src/Chapter01_Bird/3.1texture/glwidget.cpp
-	Src/Chapter01_Bird/3.1texture/TexturesExercise2.h
-	Src/Chapter01_Bird/3.1texture/TexturesExercise2.cpp
-	Src/Chapter01_Bird/3.1texture/TexturesExercise3.h
-	Src/Chapter01_Bird/3.1texture/TexturesExercise3.cpp
-	Src/Chapter01_Bird/3.1texture/TexturesExercise4.h
-	Src/Chapter01_Bird/3.1texture/TexturesExercise4.cpp
+	Src/Chapter01_Bird/4.1texture/TextureDockWidget.h
+	Src/Chapter01_Bird/4.1texture/TextureDockWidget.cpp
+	Src/Chapter01_Bird/4.1texture/Textures.h
+	Src/Chapter01_Bird/4.1texture/Textures.cpp
+	Src/Chapter01_Bird/4.1texture/glwidget.h
+	Src/Chapter01_Bird/4.1texture/glwidget.cpp
+	Src/Chapter01_Bird/4.1texture/TexturesExercise2.h
+	Src/Chapter01_Bird/4.1texture/TexturesExercise2.cpp
+	Src/Chapter01_Bird/4.1texture/TexturesExercise3.h
+	Src/Chapter01_Bird/4.1texture/TexturesExercise3.cpp
+	Src/Chapter01_Bird/4.1texture/TexturesExercise4.h
+	Src/Chapter01_Bird/4.1texture/TexturesExercise4.cpp
 
 	#自定义部件
 	Src/Example_DockWidget.h
@@ -61,8 +61,8 @@ SET(SRC
 SET(UI_FILES
 	Src/mainwindow.ui
 	Src/Chapter01_Bird/2.1hello_triangle/hellotriangle.ui
-	Src/Chapter01_Bird/2.2shaders_interpolation/shaders_interpolation.ui
-	Src/Chapter01_Bird/3.1texture/texture.ui
+	Src/Chapter01_Bird/3.1shaders_interpolation/shaders_interpolation.ui
+	Src/Chapter01_Bird/4.1texture/texture.ui
 
 
 )

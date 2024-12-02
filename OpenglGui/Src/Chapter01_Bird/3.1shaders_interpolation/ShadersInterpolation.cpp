@@ -44,11 +44,11 @@ void ShadersInterpolation::initializeGL()
     {
         bool result = true;
         //uniform
-        result = m_program[0].addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_02_shaders_interpolation/shaders_interpolation.vert");
+        result = m_program[0].addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_03_shaders_interpolation/shaders_interpolation.vert");
         if(!result){
             qDebug() << m_program[0].log();
         }
-        result = m_program[0].addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_02_shaders_interpolation/shaders_interpolation.frag");
+        result = m_program[0].addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_03_shaders_interpolation/shaders_interpolation.frag");
         if(!result){
             qDebug() << m_program[0].log();
         }
@@ -57,11 +57,11 @@ void ShadersInterpolation::initializeGL()
             qDebug() << m_program[0].log();
         }
         //no uniform
-        result = m_program[1].addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.vert");
+        result = m_program[1].addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_03_shaders_interpolation/shaders_interpolation1.vert");
         if(!result){
             qDebug() << m_program[1].log();
         }
-        result = m_program[1].addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.frag");
+        result = m_program[1].addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_03_shaders_interpolation/shaders_interpolation1.frag");
         if(!result){
             qDebug() << m_program[1].log();
         }

@@ -1,15 +1,15 @@
-#include "Textures.h"
+#include "TexturesExercise3.h"
 
 #include <QDebug>
 
-Textures::Textures(QWidget *parent)
+TexturesExercise3::TexturesExercise3(QWidget *parent)
     : QOpenGLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer)
 {
 
 }
 
-Textures::~Textures()
+TexturesExercise3::~TexturesExercise3()
 {
     makeCurrent();
 
@@ -21,7 +21,7 @@ Textures::~Textures()
     doneCurrent();
 }
 
-void Textures::initializeGL()
+void TexturesExercise3::initializeGL()
 {
     if(!context()){
         qCritical() << "Cant't get OpenGL contex";
@@ -33,11 +33,11 @@ void Textures::initializeGL()
     //shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_03_texture/textures.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_04_texture/textures_exercise2.vert");
         if(!result){
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_03_texture/textures.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_04_texture/textures_exercise2.frag");
         if(!result){
             qDebug() << m_program.log();
         }
@@ -51,10 +51,10 @@ void Textures::initializeGL()
         //2D rect
         GLfloat vertices[] = {
             // 位置              // 颜色               //纹理坐标
-             0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,    1.0f, 0.0f,   // 右下
-            -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,    0.0f, 0.0f,   // 左下
-            -0.5f,  0.5f, 0.0f,  0.0f, 1.0f, 1.0f,    0.0f, 1.0f,   // 左下
-             0.5f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f,    1.0f, 1.0f,   // 右上
+             0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,    0.55f, 0.45f,   // 右下
+            -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,    0.45f, 0.45f,   // 左下
+            -0.5f,  0.5f, 0.0f,  0.0f, 1.0f, 1.0f,    0.45f, 0.55f,   // 左上
+             0.5f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f,    0.55f, 0.55f,   // 右上
         };
         //1. 绑定顶点数组对象
         m_VAO.create();
@@ -83,19 +83,19 @@ void Textures::initializeGL()
         m_texture[i]->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::Repeat);
         m_texture[i]->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::Repeat);
         //纹理过滤
-        m_texture[i]->setMinMagFilters(QOpenGLTexture::Nearest, QOpenGLTexture::Linear);
+        m_texture[i]->setMinMagFilters(QOpenGLTexture::Nearest, QOpenGLTexture::Nearest);
         //多级渐远纹理
         m_texture[i]->generateMipMaps();
         m_texture[i]->setMinMagFilters(QOpenGLTexture::LinearMipMapLinear, QOpenGLTexture::Linear);
     }
 }
 
-void Textures::resizeGL(int w, int h)
+void TexturesExercise3::resizeGL(int w, int h)
 {
     glViewport(0, 0, w, h);
 }
 
-void Textures::paintGL()
+void TexturesExercise3::paintGL()
 {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);

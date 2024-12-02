@@ -2,6 +2,7 @@
 #include <QToolBox>
 #include <iostream>
 #include <QLabel>
+#include <Manager.h>
 HelloTriangleDockWidget::HelloTriangleDockWidget(QWidget *parent)
     : QWidget(parent),
       ui(new Ui::hellotriangle)

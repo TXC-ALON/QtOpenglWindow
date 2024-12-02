@@ -106,6 +106,14 @@ public:
         UpdateDockWidget();
     }
 
+public:
+    HelloTriangleDockWidget *HelloTriangleDockWidget;
+    ShadersDockWidget *ShadersDockWidget;
+    TextureDockWidget *TextureDockWidget;
+    TransformationsDockWidget *TransformationsDockWidget;
+    CoordinateSystemsDockWidget *CoordinateSystemsDockWidget;
+    CameraDockWidget *CameraDockWidget;
+
 public slots:
     // 定义槽函数来处理接收到的信号
     // dockwidget

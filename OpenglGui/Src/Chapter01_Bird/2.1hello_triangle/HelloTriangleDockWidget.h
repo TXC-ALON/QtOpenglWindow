@@ -2,7 +2,7 @@
 #include <QDockWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <Manager.h>
+
 #include <QObject>
 #include <ui_hellotriangle.h>
 namespace Ui

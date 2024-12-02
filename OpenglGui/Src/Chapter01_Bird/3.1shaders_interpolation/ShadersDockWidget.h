@@ -2,14 +2,12 @@
 #include <QDockWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <Manager.h>
 #include <QObject>
 #include <ui_shaders_interpolation.h>
 
-
 namespace Ui
 {
-    class  helloshaders;
+    class helloshaders;
 }
 class ShadersDockWidget : public QWidget
 {

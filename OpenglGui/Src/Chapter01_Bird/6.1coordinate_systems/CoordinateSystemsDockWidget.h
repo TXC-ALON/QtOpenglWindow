@@ -2,14 +2,12 @@
 #include <QDockWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <Manager.h>
 #include <QObject>
 #include <ui_CoordinateSystemsDockWidget.h>
 
-
 namespace Ui
 {
-    class  CoordinateSystemsDockWidget;
+    class CoordinateSystemsDockWidget;
 }
 class CoordinateSystemsDockWidget : public QWidget
 {
@@ -17,9 +15,9 @@ class CoordinateSystemsDockWidget : public QWidget
 public:
     CoordinateSystemsDockWidget(QWidget *parent = nullptr);
     ~CoordinateSystemsDockWidget();
-    QVBoxLayout *controlLayout; // 用于保存 tool_control 的布局
-    void clearControlLayout(); // 清除 controlLayout 中的所有控件
-    void setupDepthControls(); // 设置深度控制相关的控件
+    QVBoxLayout *controlLayout;   // 用于保存 tool_control 的布局
+    void clearControlLayout();    // 清除 controlLayout 中的所有控件
+    void setupDepthControls();    // 设置深度控制相关的控件
     void setupExerciseControls(); // 设置练习控制相关的控件
 private:
     void setupWidget(QWidget *widget);
@@ -28,6 +26,7 @@ private:
 private slots:
     void on_pb_CoordinateSystemsDepth_clicked();
     void on_pb_CoordinateSystemsExercise_clicked();
+
 public:
     Ui::CoordinateSystemsDockWidget *ui;
 };

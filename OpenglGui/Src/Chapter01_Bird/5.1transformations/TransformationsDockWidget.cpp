@@ -2,6 +2,8 @@
 #include <QToolBox>
 #include <iostream>
 #include <QLabel>
+#include <Manager.h>
+
 TransformationsDockWidget::TransformationsDockWidget(QWidget *parent)
     : QWidget(parent),
       ui(new Ui::TransformationsDockWidget)

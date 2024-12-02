@@ -31,33 +31,27 @@ void Manager::UpdateGL()
 ////Dockwidget
 void Manager::hello_triangle_dockwidget()
 {
-    HelloTriangleDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(HelloTriangleDockWidget);
 }
 void Manager::hello_shader_dockwidget()
 {
-    ShadersDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(ShadersDockWidget);
 }
 void Manager::texture_dockwidget()
 {
-    TextureDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(TextureDockWidget);
 }
 void Manager::transform_dockwidget()
 {
-    TransformationsDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(TransformationsDockWidget);
 }
 void Manager::corrdinate_dockwidget()
 {
-    CoordinateSystemsDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(CoordinateSystemsDockWidget);
 }
 void Manager::camera_dockwidget()
 {
-    CameraDockWidget *DockWidget;
-    addDockWidgetToLayout(DockWidget);
+    addDockWidgetToLayout(CameraDockWidget);
 }
 //// OpenglWidget
 

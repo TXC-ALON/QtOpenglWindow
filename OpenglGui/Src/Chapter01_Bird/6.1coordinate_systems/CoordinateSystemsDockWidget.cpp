@@ -2,6 +2,8 @@
 #include <QToolBox>
 #include <iostream>
 #include <QLabel>
+#include <Manager.h>
+
 CoordinateSystemsDockWidget::CoordinateSystemsDockWidget(QWidget *parent)
     : QWidget(parent),
       ui(new Ui::CoordinateSystemsDockWidget)
@@ -58,7 +60,6 @@ void CoordinateSystemsDockWidget::setupDepthControls()
     ui->verticalLayout_2->addWidget(slider2);
 
     ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
-
 }
 
 void CoordinateSystemsDockWidget::setupExerciseControls()
@@ -73,7 +74,6 @@ void CoordinateSystemsDockWidget::setupExerciseControls()
     ui->pushButton_7->setObjectName("dddd");
     ui->verticalLayout_2->addWidget(ui->pushButton_7);
     ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
-
 }
 
 void CoordinateSystemsDockWidget::on_pb_CoordinateSystemsDepth_clicked()

@@ -2,14 +2,12 @@
 #include <QDockWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <Manager.h>
 #include <QObject>
 #include <ui_TransformationsDockWidget.h>
 
-
 namespace Ui
 {
-    class  TransformationsDockWidget;
+    class TransformationsDockWidget;
 }
 class TransformationsDockWidget : public QWidget
 {

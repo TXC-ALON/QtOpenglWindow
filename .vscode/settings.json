@@ -94,7 +94,8 @@
         "qpushbutton": "cpp",
         "qrandomgenerator": "cpp",
         "fstream": "cpp",
-        "regex": "cpp"
+        "regex": "cpp",
+        "qtoolbox": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true

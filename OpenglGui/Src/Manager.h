@@ -78,15 +78,26 @@ public:
     }
 public slots:
     // 定义槽函数来处理接收到的信号
+    //dockwidget
     void hello_triangle_dockwidget();
     void hello_shader_dockwidget();
-
+    void texture_dockwidget();
+public slots:
+//opengl
     void hello_triangle();
     void hello_triangle_index();
     void hello_triangle_exersice1();
     void hello_triangle_exersice2();
     void hello_triangle_exersice3();
     void shaders_interpolation();
+    void texture();
+    void texture_exercise1();
+    void texture_exercise2();
+    void texture_exercise3();
+    void texture_exercise4();
+
+
+
 
 signals:
     // 如果需要，可以定义自己的信号

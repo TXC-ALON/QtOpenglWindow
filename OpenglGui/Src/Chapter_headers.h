@@ -7,5 +7,10 @@
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleExercise3.h"
 #include "Chapter01_Bird\2.2shaders_interpolation\ShadersDockWidget.h"
 #include "Chapter01_Bird\2.2shaders_interpolation\ShadersInterpolation.h"
+#include "Chapter01_Bird\3.1texture\TextureDockWidget.h"
+#include "Chapter01_Bird\3.1texture\Textures.h"
+#include "Chapter01_Bird\3.1texture\glwidget.h"
+#include "Chapter01_Bird\3.1texture\TexturesExercise2.h"
+#include "Chapter01_Bird\3.1texture\TexturesExercise3.h"
+#include "Chapter01_Bird\3.1texture\TexturesExercise4.h"
 
-#include "Chapter01_Bird\2.2glsl\glwidget.h"

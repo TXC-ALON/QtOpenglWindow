@@ -38,35 +38,7 @@ void MainWindow::connectSignals(QWidget *widget)
 {
     connect(ui->pb_hellotriangle, &QPushButton::clicked,  Manager::get_instance(), &Manager::hello_triangle_dockwidget);
     connect(ui->pb_glsl, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_shader_dockwidget);
+    connect(ui->pb_texture, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_dockwidget);
+
 }
 
-void MainWindow::hellotriangle()
-{
-    if (ui->dw_example)
-    {
-        std::cout << "ui->dw_example" << std::endl;
-        this->removeDockWidget(ui->dw_example);
-        delete ui->dw_example;
-        ui->dw_example = nullptr;
-    }
-    this->update();
-    HelloTriangleDockWidget *dwWidget = new HelloTriangleDockWidget(this);
-    ui->dw_example = dwWidget->ui->dw_example;
-    ui->dw_example->setObjectName("dw_example");
-    ui->dw_example->setMinimumSize(QSize(200, 170));
-    this->addDockWidget(Qt::DockWidgetArea::RightDockWidgetArea, dwWidget->ui->dw_example);
-}
-
-void MainWindow::glsl()
-{
-    std::cout << "hellotriangle" << std::endl;
-    if (ui->openGLWidget)
-    {
-        ui->gridLayout_3->removeWidget(ui->openGLWidget);
-        delete ui->openGLWidget;
-        ui->openGLWidget = nullptr;
-    }
-    GLWidget *openGLWidget = new GLWidget(this);
-    openGLWidget->setMinimumSize(QSize(800, 600));
-    ui->gridLayout_3->addWidget(openGLWidget, 2, 0, 1, 1); // 假设你有一个布局layout
-}

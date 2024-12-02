@@ -29,13 +29,18 @@ void Manager::UpdateGL()
 ////Dockwidget
 void Manager::hello_triangle_dockwidget()
 {
-    HelloTriangleDockWidget *openGLDockWidget;
-    addDockWidgetToLayout(openGLDockWidget);
+    HelloTriangleDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
 }
 void Manager::hello_shader_dockwidget()
 {
-    ShadersDockWidget *openGLDockWidget;
-    addDockWidgetToLayout(openGLDockWidget);
+    ShadersDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
+}
+void Manager::texture_dockwidget()
+{
+    TextureDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
 }
 //// OpenglWidget
 
@@ -76,5 +81,37 @@ void Manager::shaders_interpolation()
 {
     qDebug() << "Manager -- shaders_interpolation";
     ShadersInterpolation *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::texture()
+{
+    qDebug() << "Manager -- texture";
+    Textures *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::texture_exercise1()
+{
+    qDebug() << "Manager -- texture_exercise1 glwidget";
+    GLWidget *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::texture_exercise2()
+{
+    qDebug() << "Manager -- texture_exercise2";
+    TexturesExercise2 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::texture_exercise3()
+{
+    qDebug() << "Manager -- texture_exercise3";
+    TexturesExercise3 *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+void Manager::texture_exercise4()
+{
+    qDebug() << "Manager -- texture_exercise4";
+    TexturesExercise4 *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }

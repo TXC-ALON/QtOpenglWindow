@@ -7,6 +7,14 @@
         <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation.vert</file>
         <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.frag</file>
         <file>Resources/shaders/01_02_shaders_interpolation/shaders_interpolation1.vert</file>
+
+        <file>Resources/shaders/01_03_texture/textures.frag</file>
+        <file>Resources/shaders/01_03_texture/textures.vert</file>
+        <file>Resources/shaders/01_03_texture/textures_exercise2.frag</file>
+        <file>Resources/shaders/01_03_texture/textures_exercise2.vert</file>
+        <file>Resources/shaders/01_03_texture/textures_exercise4.frag</file>
+        <file>Resources/shaders/01_03_texture/textures_exercise4.vert</file>
+
         <file>Resources/shaders/textures.frag</file>
         <file>Resources/shaders/textures.vert</file>
         <file>Resources/textures/container.jpg</file>

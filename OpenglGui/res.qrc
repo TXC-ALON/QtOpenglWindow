@@ -19,6 +19,11 @@
         <file>Resources/shaders/01_05_transformations/transformations.frag</file>
         <file>Resources/shaders/01_05_transformations/transformations.vert</file>
 
+        <file>Resources/shaders/01_06_coordinate/CoordinateSystems.frag</file>
+        <file>Resources/shaders/01_06_coordinate/CoordinateSystems.vert</file>
+        <file>Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.frag</file>
+        <file>Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.vert</file>
+        
         <file>Resources/shaders/textures.frag</file>
         <file>Resources/shaders/textures.vert</file>
         <file>Resources/textures/container.jpg</file>

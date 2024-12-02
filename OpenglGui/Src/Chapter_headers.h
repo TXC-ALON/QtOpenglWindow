@@ -15,6 +15,11 @@
 #include "Chapter01_Bird\4.1texture\TexturesExercise4.h"
 #include "Chapter01_Bird\5.1transformations\Transformations.h"
 #include "Chapter01_Bird\5.1transformations\TransformationsDockwidget.h"
+#include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystems.h"
+#include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDepth.h"
+#include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsExercise.h"
+#include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDockWidget.h"
+
 
 
 

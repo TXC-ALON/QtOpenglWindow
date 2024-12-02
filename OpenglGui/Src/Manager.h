@@ -83,7 +83,7 @@ public slots:
     void hello_shader_dockwidget();
     void texture_dockwidget();
     void transform_dockwidget();
-
+    void corrdinate_dockwidget();
 public slots:
 //opengl
     void hello_triangle();
@@ -98,6 +98,10 @@ public slots:
     void texture_exercise3();
     void texture_exercise4();
     void transformations();
+    void coordinatesystems();
+    void coordinatesystems_depth();
+    void coordinatesystems_exercise();
+
 
 
 

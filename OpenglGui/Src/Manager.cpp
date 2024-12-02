@@ -47,6 +47,11 @@ void Manager::transform_dockwidget()
     TransformationsDockWidget *DockWidget;
     addDockWidgetToLayout(DockWidget);
 }
+void Manager::corrdinate_dockwidget()
+{
+    CoordinateSystemsDockWidget *DockWidget;
+    addDockWidgetToLayout(DockWidget);
+}
 //// OpenglWidget
 
 void Manager::hello_triangle()
@@ -125,5 +130,26 @@ void Manager::transformations()
 {
     qDebug() << "Manager -- transformations";
     Transformations *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::coordinatesystems()
+{
+    qDebug() << "Manager -- coordinatesystems";
+    CoordinateSystems *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::coordinatesystems_depth()
+{
+    qDebug() << "Manager -- coordinatesystems_depth";
+    CoordinateSystemsDepth *openGLWidget;
+    addOpenGLWidgetToLayout(openGLWidget);
+}
+
+void Manager::coordinatesystems_exercise()
+{
+    qDebug() << "Manager -- coordinatesystems_exercise";
+    CoordinateSystemsExercise *openGLWidget;
     addOpenGLWidgetToLayout(openGLWidget);
 }

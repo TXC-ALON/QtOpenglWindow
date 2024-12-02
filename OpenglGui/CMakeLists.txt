@@ -56,10 +56,16 @@ SET(SRC
 	#5.1 变换 transformation
 	Src/Chapter01_Bird/5.1transformations/Transformations.h
 	Src/Chapter01_Bird/5.1transformations/Transformations.cpp
-	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
 	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.h
 	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.cpp
-
+	#6.1 坐标系
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystems.cpp
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDepth.h
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDepth.cpp
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsExercise.h
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsExercise.cpp
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.h
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.cpp
 
 	)
 SET(UI_FILES
@@ -67,6 +73,8 @@ SET(UI_FILES
 	Src/Chapter01_Bird/2.1hello_triangle/hellotriangle.ui
 	Src/Chapter01_Bird/3.1shaders_interpolation/shaders_interpolation.ui
 	Src/Chapter01_Bird/4.1texture/texture.ui
+	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
+	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.ui
 
 
 )

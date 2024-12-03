@@ -31,27 +31,27 @@ void Manager::UpdateGL()
 ////Dockwidget
 void Manager::hello_triangle_dockwidget()
 {
-    addDockWidgetToLayout(HelloTriangleDockWidget);
+    addDockWidgetToLayout(pHelloTriangleDockWidget);
 }
 void Manager::hello_shader_dockwidget()
 {
-    addDockWidgetToLayout(ShadersDockWidget);
+    addDockWidgetToLayout(pShadersDockWidget);
 }
 void Manager::texture_dockwidget()
 {
-    addDockWidgetToLayout(TextureDockWidget);
+    addDockWidgetToLayout(pTextureDockWidget);
 }
 void Manager::transform_dockwidget()
 {
-    addDockWidgetToLayout(TransformationsDockWidget);
+    addDockWidgetToLayout(pTransformationsDockWidget);
 }
 void Manager::corrdinate_dockwidget()
 {
-    addDockWidgetToLayout(CoordinateSystemsDockWidget);
+    addDockWidgetToLayout(pCoordinateSystemsDockWidget);
 }
 void Manager::camera_dockwidget()
 {
-    addDockWidgetToLayout(CameraDockWidget);
+    addDockWidgetToLayout(pCameraDockWidget);
 }
 //// OpenglWidget
 
@@ -136,22 +136,19 @@ void Manager::transformations()
 void Manager::coordinatesystems()
 {
     qDebug() << "Manager -- coordinatesystems";
-    CoordinateSystems *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCoordinateSystemsDockWidget->pCoordinateSystems);
 }
 
 void Manager::coordinatesystems_depth()
 {
     qDebug() << "Manager -- coordinatesystems_depth";
-    CoordinateSystemsDepth *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCoordinateSystemsDockWidget->pCoordinateSystemsDepth);
 }
 
 void Manager::coordinatesystems_exercise()
 {
     qDebug() << "Manager -- coordinatesystems_exercise";
-    CoordinateSystemsExercise *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCoordinateSystemsDockWidget->pCoordinateSystemsExercise);
 }
 
 void Manager::camera_circle()

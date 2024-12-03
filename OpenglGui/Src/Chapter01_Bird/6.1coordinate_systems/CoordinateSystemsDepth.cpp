@@ -5,7 +5,7 @@
 #include <QMessageBox>
 
 CoordinateSystemsDepth::CoordinateSystemsDepth(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_depthEnabled(false)
 {

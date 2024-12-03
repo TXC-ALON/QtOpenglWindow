@@ -5,7 +5,7 @@
 #include <QLabel>
 
 CoordinateSystemsExercise::CoordinateSystemsExercise(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_fov(45.0),
       m_aspectRatio(1.0),

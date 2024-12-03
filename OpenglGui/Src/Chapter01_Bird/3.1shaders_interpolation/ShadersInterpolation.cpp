@@ -3,7 +3,7 @@
 #include <QDebug>
 
 ShadersInterpolation::ShadersInterpolation(QWidget *parent)
-    : QOpenGLWidget(parent)
+    : GLWidget(parent)
 {
 }
 

@@ -11,8 +11,9 @@
 #include <QWheelEvent>
 #include <QMouseEvent>
 #include <memory>
+#include "glWidget.h"
 
-class Transformations : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class Transformations : public GLWidget
 {
     Q_OBJECT
 public:

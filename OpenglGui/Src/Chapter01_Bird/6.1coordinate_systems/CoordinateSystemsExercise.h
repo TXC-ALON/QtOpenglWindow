@@ -13,8 +13,8 @@
 #include <QTimer>
 #include <QSlider>
 #include <memory>
-
-class CoordinateSystemsExercise : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+#include "glwidget.h"
+class CoordinateSystemsExercise : public GLWidget
 {
     Q_OBJECT
 public:

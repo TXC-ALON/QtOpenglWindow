@@ -8,8 +8,9 @@
 #include <QOpenGLShaderProgram>
 #include <QOpenGLTexture>
 #include <memory>
+#include "glWidget.h"
 
-class TexturesExercise4 : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class TexturesExercise4 : public GLWidget
 {
     Q_OBJECT
 public:

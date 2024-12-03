@@ -12,8 +12,9 @@
 #include <QMouseEvent>
 #include <QTimer>
 #include <memory>
+#include "glWidget.h"
 
-class CameraCircle : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class CameraCircle : public GLWidget
 {
     Q_OBJECT
 public:

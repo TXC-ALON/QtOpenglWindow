@@ -55,6 +55,8 @@ public:
     void UpdateGL();
     void ClearDockWidget();
     void UpdateDockWidget();
+
+
     template <typename T>
     void addOpenGLWidgetToLayout(T *&widget)
     {
@@ -65,34 +67,7 @@ public:
         mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
         UpdateGL();
     }
-    void PrintCurrentOpenGLWidgetType(QOpenGLWidget *widget)
-    {
-        if (widget)
-        {
-            // 使用typeid获取widget的类型信息
-            const std::type_info &typeInfo = typeid(*widget);
-            // 获取类型名称
-            const char *typeName = typeInfo.name();
-            // 打印类型名称
-            std::cout << "Current OpenGL widget type: " << typeName << std::endl;
-        }
-        else
-        {
-            std::cout << "Widget pointer is null." << std::endl;
-        }
-    }
-    template <typename T>
-    T *GetCurrentOpenGLWidget()
-    {
-        QOpenGLWidget *widget = mainWindow->ui->openGLWidget;
-        if (widget)
-        {
-            PrintCurrentOpenGLWidgetType(widget);
-            // 使用dynamic_cast尝试将基类指针转换为子类指针
-            return dynamic_cast<T *>(widget);
-        }
-        return nullptr;
-    }
+    
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
     {
@@ -107,12 +82,12 @@ public:
     }
 
 public:
-    HelloTriangleDockWidget *HelloTriangleDockWidget;
-    ShadersDockWidget *ShadersDockWidget;
-    TextureDockWidget *TextureDockWidget;
-    TransformationsDockWidget *TransformationsDockWidget;
-    CoordinateSystemsDockWidget *CoordinateSystemsDockWidget;
-    CameraDockWidget *CameraDockWidget;
+    HelloTriangleDockWidget *pHelloTriangleDockWidget;
+    ShadersDockWidget *pShadersDockWidget;
+    TextureDockWidget *pTextureDockWidget;
+    TransformationsDockWidget *pTransformationsDockWidget;
+    CoordinateSystemsDockWidget *pCoordinateSystemsDockWidget;
+    CameraDockWidget *pCameraDockWidget;
 
 public slots:
     // 定义槽函数来处理接收到的信号

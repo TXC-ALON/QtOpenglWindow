@@ -9,7 +9,9 @@
 #include <QTimer>
 #include <QRandomGenerator>
 #include <QtGlobal>
-class ShadersInterpolation : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+#include "glWidget.h"
+
+class ShadersInterpolation : public GLWidget
 {
     Q_OBJECT
 public:

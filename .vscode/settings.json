@@ -96,7 +96,11 @@
         "fstream": "cpp",
         "regex": "cpp",
         "qtoolbox": "cpp",
-        "qdebug": "cpp"
+        "qdebug": "cpp",
+        "memory_resource": "cpp",
+        "source_location": "cpp",
+        "qopenglvertexarrayobject": "cpp",
+        "qopenglfunctions_3_3_core": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

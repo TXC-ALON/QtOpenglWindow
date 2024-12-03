@@ -6,8 +6,9 @@
 #include <QOpenGLVertexArrayObject>
 #include <QOpenGLBuffer>
 #include <QOpenGLShaderProgram>
+#include "glWidget.h"
 
-class HelloTriangleIndexed : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class HelloTriangleIndexed : public GLWidget
 {
     Q_OBJECT
 public:

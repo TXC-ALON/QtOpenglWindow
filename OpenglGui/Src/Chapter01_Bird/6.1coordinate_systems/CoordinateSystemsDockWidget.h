@@ -4,6 +4,9 @@
 #include <QVBoxLayout>
 #include <QObject>
 #include <ui_CoordinateSystemsDockWidget.h>
+#include "CoordinateSystems.h"
+#include "CoordinateSystemsDepth.h"
+#include "CoordinateSystemsExercise.h"
 
 namespace Ui
 {
@@ -23,6 +26,11 @@ private:
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
+public:
+    CoordinateSystems* pCoordinateSystems = nullptr;
+    CoordinateSystemsDepth*  pCoordinateSystemsDepth = nullptr;
+    CoordinateSystemsExercise*  pCoordinateSystemsExercise = nullptr;
+
 private slots:
     void on_pb_CoordinateSystemsDepth_clicked();
     void on_pb_CoordinateSystemsExercise_clicked();

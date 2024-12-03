@@ -11,7 +11,7 @@ static GLfloat vertices[] = {
 };
 
 TextureWidget::TextureWidget(QWidget *parent)
-    : QOpenGLWidget(parent)
+    : GLWidget(parent)
 {
     std::cout << "TextureWidget start" << std::endl;
 }

@@ -16,7 +16,7 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout_3">
     <item row="2" column="0">
-     <widget class="QOpenGLWidget" name="openGLWidget">
+     <widget class="GLWidget" name="openGLWidget">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
         <horstretch>0</horstretch>
@@ -369,8 +369,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>671</height>
+              <width>98</width>
+              <height>76</height>
              </rect>
             </property>
             <attribute name="label">
@@ -411,8 +411,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>671</height>
+              <width>98</width>
+              <height>41</height>
              </rect>
             </property>
             <attribute name="label">
@@ -429,6 +429,14 @@
             </layout>
            </widget>
            <widget class="QWidget" name="page">
+            <property name="geometry">
+             <rect>
+              <x>0</x>
+              <y>0</y>
+              <width>164</width>
+              <height>677</height>
+             </rect>
+            </property>
             <attribute name="label">
              <string>页</string>
             </attribute>
@@ -464,6 +472,13 @@
    </widget>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>GLWidget</class>
+   <extends>QOpenGLWidget</extends>
+   <header>glWidget.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

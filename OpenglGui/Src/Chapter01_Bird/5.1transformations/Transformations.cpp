@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Transformations::Transformations(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_scale(1.0)
 {

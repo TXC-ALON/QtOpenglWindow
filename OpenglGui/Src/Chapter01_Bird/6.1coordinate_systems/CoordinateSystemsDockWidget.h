@@ -26,10 +26,11 @@ private:
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
+
 public:
-    CoordinateSystems* pCoordinateSystems = nullptr;
-    CoordinateSystemsDepth*  pCoordinateSystemsDepth = nullptr;
-    CoordinateSystemsExercise*  pCoordinateSystemsExercise = nullptr;
+    CoordinateSystems *pCoordinateSystems = nullptr;
+    CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
+    CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
 
 private slots:
     void on_pb_CoordinateSystemsDepth_clicked();

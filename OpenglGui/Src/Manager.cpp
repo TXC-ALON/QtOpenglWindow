@@ -58,79 +58,68 @@ void Manager::camera_dockwidget()
 void Manager::hello_triangle()
 {
     qDebug() << "Manager -- hello_triangle";
-    HelloTriangle *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pHelloTriangleDockWidget->pHelloTriangle);
 }
 void Manager::hello_triangle_index()
 {
     qDebug() << "Manager -- hello_triangle_index";
-    HelloTriangleIndexed *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pHelloTriangleDockWidget->pHelloTriangleIndexed);
 }
 
 void Manager::hello_triangle_exersice1()
 {
     qDebug() << "Manager -- hello_triangle_exersice1";
-    HelloTriangleExercise1 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pHelloTriangleDockWidget->pHelloTriangleExercise1);
 }
 void Manager::hello_triangle_exersice2()
 {
     qDebug() << "Manager -- hello_triangle_exersice2";
-    HelloTriangleExercise2 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pHelloTriangleDockWidget->pHelloTriangleExercise2);
 }
 void Manager::hello_triangle_exersice3()
 {
     qDebug() << "Manager -- hello_triangle_exersice3";
-    HelloTriangleExercise3 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pHelloTriangleDockWidget->pHelloTriangleExercise3);
 }
 
 void Manager::shaders_interpolation()
 {
     qDebug() << "Manager -- shaders_interpolation";
-    ShadersInterpolation *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pShadersDockWidget->pShadersInterpolation);
 }
 
 void Manager::texture()
 {
     qDebug() << "Manager -- texture";
-    Textures *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pTextureDockWidget->pTextures);
 }
 void Manager::texture_exercise1()
 {
     qDebug() << "Manager -- textureWidget ";
-    TextureWidget *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pTextureDockWidget->pTextureWidget);
 }
 void Manager::texture_exercise2()
 {
     qDebug() << "Manager -- texture_exercise2";
-    TexturesExercise2 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+
+    addOpenGLWidgetToLayout(pTextureDockWidget->pTexturesExercise2);
 }
 
 void Manager::texture_exercise3()
 {
     qDebug() << "Manager -- texture_exercise3";
-    TexturesExercise3 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pTextureDockWidget->pTexturesExercise3);
 }
 void Manager::texture_exercise4()
 {
     qDebug() << "Manager -- texture_exercise4";
-    TexturesExercise4 *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pTextureDockWidget->pTexturesExercise4);
 }
 
 void Manager::transformations()
 {
     qDebug() << "Manager -- transformations";
-    Transformations *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pTransformationsDockWidget->pTransformations);
 }
 
 void Manager::coordinatesystems()
@@ -154,22 +143,19 @@ void Manager::coordinatesystems_exercise()
 void Manager::camera_circle()
 {
     qDebug() << "Manager -- camera_circle";
-    CameraCircle *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCameraDockWidget->pCameraCircle);
 }
 
 void Manager::camera_interact()
 {
     qDebug() << "Manager -- camera_interact";
-    CameraInteract *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCameraDockWidget->pCameraInteract);
 }
 
 void Manager::camera_class()
 {
     qDebug() << "Manager -- camera_class";
-    CameraClass *openGLWidget;
-    addOpenGLWidgetToLayout(openGLWidget);
+    addOpenGLWidgetToLayout(pCameraDockWidget->pCameraClass);
 }
 
 void Manager::updateDepthTest(bool checked)

@@ -5,6 +5,7 @@
 #include <QObject>
 #include <ui_TransformationsDockWidget.h>
 
+#include "Transformations.h"
 namespace Ui
 {
     class TransformationsDockWidget;
@@ -20,6 +21,9 @@ private:
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
+
+public:
+    Transformations *pTransformations = nullptr;
 
 public:
     Ui::TransformationsDockWidget *ui;

@@ -19,17 +19,19 @@ class CoordinateSystemsDepth : public GLWidget
 public:
     Q_INVOKABLE CoordinateSystemsDepth(QWidget *parent = nullptr);
     ~CoordinateSystemsDepth();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
 
-    virtual void mousePressEvent(QMouseEvent* event) override;
-    virtual void mouseMoveEvent(QMouseEvent* event) override;
-    virtual void wheelEvent(QWheelEvent* event) override;
+    virtual void mousePressEvent(QMouseEvent *event) override;
+    virtual void mouseMoveEvent(QMouseEvent *event) override;
+    virtual void wheelEvent(QWheelEvent *event) override;
 
 private:
     void handleTimeout();
+    void changedepth(bool checked);
 
 private:
     QOpenGLVertexArrayObject m_VAO;

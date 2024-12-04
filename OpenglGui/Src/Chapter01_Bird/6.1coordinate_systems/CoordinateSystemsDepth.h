@@ -29,6 +29,11 @@ protected:
     virtual void mouseMoveEvent(QMouseEvent *event) override;
     virtual void wheelEvent(QWheelEvent *event) override;
 
+public:
+    QWidget *createControlPanel() override;
+    void onButtonClicked();
+    void onSliderValueChanged();
+
 private:
     void handleTimeout();
     void changedepth(bool checked);

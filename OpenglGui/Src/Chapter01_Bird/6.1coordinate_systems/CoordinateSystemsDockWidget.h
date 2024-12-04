@@ -31,7 +31,8 @@ public:
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
-
+    QWidget *createControlPanel();
+    void refreshParameters(GLWidget *widget);
 private slots:
     void pb_CoordinateSystems_clicked();
     void pb_CoordinateSystemsDepth_clicked();

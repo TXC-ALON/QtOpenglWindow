@@ -3,7 +3,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QObject>
-#include <ui_CoordinateSystemsDockWidget.h>
+// #include <ui_CoordinateSystemsDockWidget.h>
 #include "CoordinateSystems.h"
 #include "CoordinateSystemsDepth.h"
 #include "CoordinateSystemsExercise.h"
@@ -31,6 +31,7 @@ public:
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
+    void create_tool_example(QWidget *widget);
     void refresh_tool_control(GLWidget *widget);
 private slots:
     void pb_CoordinateSystems_clicked();

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>defaultdockwidget</class>
- <widget class="QWidget" name="defaultdockwidget">
+ <class>glDockWidget</class>
+ <widget class="QWidget" name="glDockWidget">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -50,8 +50,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>675</height>
+              <width>98</width>
+              <height>47</height>
              </rect>
             </property>
             <attribute name="label">
@@ -106,8 +106,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>675</height>
+              <width>98</width>
+              <height>74</height>
              </rect>
             </property>
             <attribute name="label">

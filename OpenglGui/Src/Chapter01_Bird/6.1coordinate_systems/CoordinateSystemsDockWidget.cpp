@@ -6,9 +6,7 @@
 
 CoordinateSystemsDockWidget::CoordinateSystemsDockWidget(QWidget *parent)
     : glDockWidget(parent),
-      ui(new Ui::CoordinateSystemsDockWidget)
 {
-    ui->setupUi(this);
     setupWidget(this);
 }
 
@@ -18,6 +16,7 @@ CoordinateSystemsDockWidget::~CoordinateSystemsDockWidget()
 void CoordinateSystemsDockWidget::setupWidget(QWidget *widget)
 {
     // addToolBoxWithButtons();
+    create_tool_example(widget);
     setupWidgetLayoutAndStyle(widget);
     connectSignals(widget);
 }
@@ -29,9 +28,9 @@ void CoordinateSystemsDockWidget::connectSignals(QWidget *widget)
     // connect(ui->pb_CoordinateSystems, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems);
     // connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_depth);
     // connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_exercise);
-    connect(ui->pb_CoordinateSystems, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked);
-    connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked);
-    connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked);
+    connect(example_buttoms[1], &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked);
+    connect(example_buttoms[2], &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked);
 }
 void CoordinateSystemsDockWidget::clearControlLayout()
 {
@@ -75,6 +74,28 @@ void CoordinateSystemsDockWidget::setupExerciseControls()
     ui->pushButton_7->setObjectName("dddd");
     ui->verticalLayout_2->addWidget(ui->pushButton_7);
     ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
+}
+
+void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
+{
+    int index = ui->toolBox->indexOf(ui->tool_example);
+    ui->toolBox->removeItem(index);
+    ui->tool_example->deleteLater();
+    ui->tool_example = nullptr;
+    QVBoxLayout *layout = new QVBoxLayout(this);
+    example_buttoms.clear();
+    QStringList buttomlist = {"pb_CoordinateSystems", "pb_CoordinateSystemsDepth", "pb_CoordinateSystemsExercise"};
+    for (int i = 0; i < buttomlist.size(); i++)
+    {
+        example_buttoms.push_back(new QPushButton(ui->tool_example));
+        example_buttoms[i]->setObjectName(buttomlist[i]);
+        layout->addWidget(example_buttoms[i]);
+    }
+    if (ui->tool_example)
+    {
+        ui->toolBox->insertItem(0, ui->tool_example, QString::fromUtf8("示例"));
+    }
+    ui->toolBox->setCurrentIndex(0);
 }
 
 void CoordinateSystemsDockWidget::refresh_tool_control(GLWidget *widget)

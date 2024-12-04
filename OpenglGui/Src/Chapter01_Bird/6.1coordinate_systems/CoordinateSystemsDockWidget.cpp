@@ -13,9 +13,16 @@ CoordinateSystemsDockWidget::CoordinateSystemsDockWidget(QWidget *parent)
 CoordinateSystemsDockWidget::~CoordinateSystemsDockWidget()
 {
 }
+void CoordinateSystemsDockWidget::initDockWidget()
+{
+    DockWidgetName = "CoordinateSystemsDockWidget";
+    buttomlist = {"pb_CoordinateSystems", "pb_CoordinateSystemsDepth", "pb_CoordinateSystemsExercise"};
+    buttom_name_list = {"CoordinateSystems", "CoordinateSystemsDepth", "CoordinateSystemsExercise"};
+}
 void CoordinateSystemsDockWidget::setupWidget(QWidget *widget)
 {
     // addToolBoxWithButtons();
+    initDockWidget();
     create_tool_example(widget);
     setupWidgetLayoutAndStyle(widget);
     connectSignals(widget);
@@ -43,8 +50,6 @@ void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
     ui->tool_example = nullptr;
     QVBoxLayout *layout = new QVBoxLayout(panel);
     example_buttoms.clear();
-    QStringList buttomlist = {"pb_CoordinateSystems", "pb_CoordinateSystemsDepth", "pb_CoordinateSystemsExercise"};
-    QStringList buttom_name_list = {"CoordinateSystems", "CoordinateSystemsDepth", "CoordinateSystemsExercise"};
 
     for (int i = 0; i < buttomlist.size(); i++)
     {

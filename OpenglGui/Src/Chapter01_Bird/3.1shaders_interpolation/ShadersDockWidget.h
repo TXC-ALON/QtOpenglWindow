@@ -3,14 +3,13 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QObject>
-#include <ui_shaders_interpolation.h>
-
+#include "glDockWidget.h"
 #include "ShadersInterpolation.h"
 namespace Ui
 {
     class helloshaders;
 }
-class ShadersDockWidget : public QWidget
+class ShadersDockWidget : public glDockWidget
 {
     Q_OBJECT
 public:
@@ -18,11 +17,13 @@ public:
     ~ShadersDockWidget();
 
 private:
+    void initDockWidget();
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
+
 public:
-    ShadersInterpolation* pShadersInterpolation = nullptr;
-public:
-    Ui::helloshaders *ui;
+    ShadersInterpolation *pShadersInterpolation = nullptr;
+public slots:
+    void pb_shaders_interpolation_clicked();
 };

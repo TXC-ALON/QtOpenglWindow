@@ -5,19 +5,24 @@
 #include <Manager.h>
 
 TextureDockWidget::TextureDockWidget(QWidget *parent)
-    : QWidget(parent),
-      ui(new Ui::texture)
+    : glDockWidget(parent)
 {
-    ui->setupUi(this);
     setupWidget(this);
 }
 
 TextureDockWidget::~TextureDockWidget()
 {
 }
+void TextureDockWidget::initDockWidget()
+{
+    DockWidgetName = "HelloTriangleDockWidget";
+    buttomlist = {"pb_Texture", "pb_TextureWidget", "pb_Texture_exercise2", "pb_Texture_exercise3", "pb_Texture_exercise4"};
+    buttom_name_list = {"Texture", "TextureWidget", "Texture_exercise2", "Texture_exercise3", "Texture_exercise4"};
+}
 void TextureDockWidget::setupWidget(QWidget *widget)
 {
-    // addToolBoxWithButtons();
+    initDockWidget();
+    create_tool_example(widget);
     setupWidgetLayoutAndStyle(widget);
     connectSignals(widget);
 }
@@ -26,10 +31,39 @@ void TextureDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void TextureDockWidget::connectSignals(QWidget *widget)
 {
-    connect(ui->pb_Texture, &QPushButton::clicked, Manager::get_instance(), &Manager::texture);
-    connect(ui->pb_Texture_exercise1, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_exercise1);
-    connect(ui->pb_Texture_exercise2, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_exercise2);
-    connect(ui->pb_Texture_exercise3, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_exercise3);
-    connect(ui->pb_Texture_exercise4, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_exercise4);
-    // connect(ui->pb_shaders_interpolation, &QPushButton::clicked, Manager::get_instance(), &Manager::shaders_interpolation);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &TextureDockWidget::pb_Textures_clicked);
+    connect(example_buttoms[1], &QPushButton::clicked, this, &TextureDockWidget::pb_TextureWidget_clicked);
+    connect(example_buttoms[2], &QPushButton::clicked, this, &TextureDockWidget::pb_Texture_exercise2_clicked);
+    connect(example_buttoms[3], &QPushButton::clicked, this, &TextureDockWidget::pb_Texture_exercise3_clicked);
+    connect(example_buttoms[4], &QPushButton::clicked, this, &TextureDockWidget::pb_Texture_exercise4_clicked);
+}
+void TextureDockWidget::pb_Textures_clicked()
+{
+    std::cout << "pb_Textures_clicked" << std::endl;
+    pTextures = new Textures(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTextures);
+}
+void TextureDockWidget::pb_TextureWidget_clicked()
+{
+    std::cout << "pb_TextureWidget_clicked" << std::endl;
+    pTextureWidget = new TextureWidget(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTextureWidget);
+}
+void TextureDockWidget::pb_Texture_exercise2_clicked()
+{
+    std::cout << "pb_Texture_exercise2_clicked" << std::endl;
+    pTexturesExercise2 = new TexturesExercise2(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTexturesExercise2);
+}
+void TextureDockWidget::pb_Texture_exercise3_clicked()
+{
+    std::cout << "pb_Texture_exercise3_clicked" << std::endl;
+    pTexturesExercise3 = new TexturesExercise3(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTexturesExercise3);
+}
+void TextureDockWidget::pb_Texture_exercise4_clicked()
+{
+    std::cout << "pb_Texture_exercise4_clicked" << std::endl;
+    pTexturesExercise4 = new TexturesExercise4(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTexturesExercise4);
 }

@@ -17,16 +17,18 @@ public:
     ~CoordinateSystemsDockWidget();
 
 private:
+    void initDockWidget();
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
 
 public:
+    void create_tool_example(QWidget *widget);
+    void refresh_tool_control(GLWidget *widget);
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
-    void create_tool_example(QWidget *widget);
-    void refresh_tool_control(GLWidget *widget);
+
 private slots:
     void pb_CoordinateSystems_clicked();
     void pb_CoordinateSystemsDepth_clicked();

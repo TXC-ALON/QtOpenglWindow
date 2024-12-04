@@ -101,27 +101,7 @@ public slots:
 
 public slots:
     // opengl
-    void hello_triangle();
-    void hello_triangle_index();
-    void hello_triangle_exersice1();
-    void hello_triangle_exersice2();
-    void hello_triangle_exersice3();
-    void shaders_interpolation();
-    void texture();
-    void texture_exercise1();
-    void texture_exercise2();
-    void texture_exercise3();
-    void texture_exercise4();
-    void transformations();
-    void coordinatesystems();
-    void coordinatesystems_depth();
-    void coordinatesystems_exercise();
-    void camera_circle();
-    void camera_interact();
-    void camera_class();
-
 public:
-    void updateDepthTest(bool checked);
 signals:
     // 如果需要，可以定义自己的信号
     void dataProcessed(const QString &processedData);

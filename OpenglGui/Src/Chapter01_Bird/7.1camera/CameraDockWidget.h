@@ -3,16 +3,12 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QObject>
-#include <ui_CameraDockWidget.h>
+#include "glDockWidget.h"
 #include "CameraCircle.h"
 #include "CameraInteract.h"
 #include "CameraClass.h"
 
-namespace Ui
-{
-    class CameraDockWidget;
-}
-class CameraDockWidget : public QWidget
+class CameraDockWidget : public glDockWidget
 {
     Q_OBJECT
 public:
@@ -20,6 +16,7 @@ public:
     ~CameraDockWidget();
 
 private:
+    void initDockWidget();
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
@@ -28,7 +25,8 @@ public:
     CameraCircle *pCameraCircle = nullptr;
     CameraInteract *pCameraInteract = nullptr;
     CameraClass *pCameraClass = nullptr;
-
-public:
-    Ui::CameraDockWidget *ui;
+public slots:
+    void pb_CameraCircle_clicked();
+    void pb_CameraInteract_clicked();
+    void pb_CameraClass_clicked();
 };

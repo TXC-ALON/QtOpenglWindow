@@ -5,19 +5,24 @@
 #include <Manager.h>
 
 ShadersDockWidget::ShadersDockWidget(QWidget *parent)
-    : QWidget(parent),
-      ui(new Ui::helloshaders)
+    : glDockWidget(parent)
 {
-    ui->setupUi(this);
     setupWidget(this);
 }
 
 ShadersDockWidget::~ShadersDockWidget()
 {
 }
+void ShadersDockWidget::initDockWidget()
+{
+    DockWidgetName = "ShadersDockWidget";
+    buttomlist = {"pb_shaders_interpolation"};
+    buttom_name_list = {"pb_shaders_interpolation"};
+}
 void ShadersDockWidget::setupWidget(QWidget *widget)
 {
-    // addToolBoxWithButtons();
+    initDockWidget();
+    create_tool_example(widget);
     setupWidgetLayoutAndStyle(widget);
     connectSignals(widget);
 }
@@ -26,5 +31,11 @@ void ShadersDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void ShadersDockWidget::connectSignals(QWidget *widget)
 {
-    connect(ui->pb_shaders_interpolation, &QPushButton::clicked, Manager::get_instance(), &Manager::shaders_interpolation);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &ShadersDockWidget::pb_shaders_interpolation_clicked);
+}
+void ShadersDockWidget::pb_shaders_interpolation_clicked()
+{
+    std::cout << "pb_shaders_interpolation_clicked" << std::endl;
+    pShadersInterpolation = new ShadersInterpolation(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pShadersInterpolation);
 }

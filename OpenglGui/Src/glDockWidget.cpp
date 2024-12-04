@@ -19,3 +19,31 @@ void glDockWidget::setupWidget(QWidget *widget)
 void glDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 {
 }
+
+void glDockWidget::create_tool_example(QWidget *widget)
+{
+    QWidget *panel = new QWidget();
+    int index = ui->toolBox->indexOf(ui->tool_example);
+    std::cout << "ui->toolBox is " << index << std::endl;
+    ui->toolBox->removeItem(index);
+    delete ui->tool_example;
+    ui->tool_example = nullptr;
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    example_buttoms.clear();
+
+    for (int i = 0; i < buttomlist.size(); i++)
+    {
+        example_buttoms.push_back(new QPushButton(ui->tool_example));
+        example_buttoms[i]->setObjectName(buttomlist[i]);
+        example_buttoms[i]->setText(QCoreApplication::translate(DockWidgetName.toUtf8().constData(), buttom_name_list[i].toUtf8().constData(), nullptr));
+        layout->addWidget(example_buttoms[i]);
+    }
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    ui->tool_example = panel;
+    if (ui->tool_example)
+    {
+        ui->toolBox->insertItem(0, ui->tool_example, QString::fromUtf8("示例"));
+    }
+    ui->toolBox->setCurrentIndex(0);
+}

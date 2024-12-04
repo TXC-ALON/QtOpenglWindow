@@ -11,8 +11,8 @@
 #include <QWheelEvent>
 #include <QMouseEvent>
 #include <memory>
-
-class CoordinateSystems : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+#include "glwidget.h"
+class CoordinateSystems : public GLWidget
 {
     Q_OBJECT
 public:

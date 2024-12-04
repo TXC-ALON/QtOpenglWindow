@@ -55,15 +55,19 @@ public:
     void UpdateGL();
     void ClearDockWidget();
     void UpdateDockWidget();
+    void setGLwidget(GLWidget *widget);
+
     template <typename T>
     void addOpenGLWidgetToLayout(T *&widget)
     {
         ClearGL();
         widget = new T(mainWindow);
         widget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->gridLayout_3->addWidget(widget, 2, 0, 1, 1);
+        mainWindow->ui->openGLWidget = widget;
+        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
         UpdateGL();
     }
+
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
     {
@@ -76,9 +80,18 @@ public:
         mainWindow->addDockWidget(Qt::DockWidgetArea::RightDockWidgetArea, mainWindow->ui->dw_example);
         UpdateDockWidget();
     }
+
+public:
+    HelloTriangleDockWidget *pHelloTriangleDockWidget;
+    ShadersDockWidget *pShadersDockWidget;
+    TextureDockWidget *pTextureDockWidget;
+    TransformationsDockWidget *pTransformationsDockWidget;
+    CoordinateSystemsDockWidget *pCoordinateSystemsDockWidget;
+    CameraDockWidget *pCameraDockWidget;
+
 public slots:
     // 定义槽函数来处理接收到的信号
-    //dockwidget
+    // dockwidget
     void hello_triangle_dockwidget();
     void hello_shader_dockwidget();
     void texture_dockwidget();
@@ -87,32 +100,8 @@ public slots:
     void camera_dockwidget();
 
 public slots:
-//opengl
-    void hello_triangle();
-    void hello_triangle_index();
-    void hello_triangle_exersice1();
-    void hello_triangle_exersice2();
-    void hello_triangle_exersice3();
-    void shaders_interpolation();
-    void texture();
-    void texture_exercise1();
-    void texture_exercise2();
-    void texture_exercise3();
-    void texture_exercise4();
-    void transformations();
-    void coordinatesystems();
-    void coordinatesystems_depth();
-    void coordinatesystems_exercise();
-    void camera_circle();
-    void camera_interact();
-    void camera_class();
-
-
-
-
-
-
-
+    // opengl
+public:
 signals:
     // 如果需要，可以定义自己的信号
     void dataProcessed(const QString &processedData);

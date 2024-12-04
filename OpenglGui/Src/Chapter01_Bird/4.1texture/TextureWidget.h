@@ -8,16 +8,16 @@
 #include <QOpenGLBuffer>
 #include <QOpenGLTexture>
 #include <memory>
+#include "glWidget.h"
 
-
-class GLWidget : public QOpenGLWidget,protected QOpenGLFunctions
+class TextureWidget : public GLWidget
 {
 
     Q_OBJECT
 
 public:
-    GLWidget(QWidget* parent=0);
-    ~GLWidget();
+    TextureWidget(QWidget *parent = 0);
+    ~TextureWidget();
 
 protected:
     void initializeGL() override;
@@ -25,14 +25,13 @@ protected:
     void resizeGL(int width, int height) override;
 
 private:
-    QOpenGLShaderProgram* program;
+    QOpenGLShaderProgram *program;
     QOpenGLVertexArrayObject m_vao;
     QOpenGLBuffer m_vbo;
 
     int m_attr;
     int m_color;
     std::unique_ptr<QOpenGLTexture> m_texture[2];
-
 };
 
 #endif // GLWidget_H

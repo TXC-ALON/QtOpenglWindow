@@ -9,7 +9,7 @@
 
 
 CameraInteract::CameraInteract(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_cameraPos(0.0, 0.0, 3.0),
       m_cameraUp(0.0, 1.0, 0.0),

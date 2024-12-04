@@ -5,7 +5,7 @@
 #include <QMessageBox>
 
 CameraClass::CameraClass(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_camera(this)
 {

@@ -21,6 +21,10 @@ SET(SRC
 	Src/mainwindow.cpp
 	Src/Manager.h
 	Src/Manager.cpp
+	Src/glWidget.h
+	Src/glWidget.cpp
+	Src/glDockWidget.h
+	Src/glDockWidget.cpp
 
 	#第一章 入门
 	#2.1 三角形triangle
@@ -46,8 +50,8 @@ SET(SRC
 	Src/Chapter01_Bird/4.1texture/TextureDockWidget.cpp
 	Src/Chapter01_Bird/4.1texture/Textures.h
 	Src/Chapter01_Bird/4.1texture/Textures.cpp
-	Src/Chapter01_Bird/4.1texture/glwidget.h
-	Src/Chapter01_Bird/4.1texture/glwidget.cpp
+	Src/Chapter01_Bird/4.1texture/TextureWidget.h
+	Src/Chapter01_Bird/4.1texture/TextureWidget.cpp
 	Src/Chapter01_Bird/4.1texture/TexturesExercise2.h
 	Src/Chapter01_Bird/4.1texture/TexturesExercise2.cpp
 	Src/Chapter01_Bird/4.1texture/TexturesExercise3.h
@@ -68,7 +72,6 @@ SET(SRC
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.h
 	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.cpp
 	#7.1 照相机
-	Src/Chapter01_Bird/7.1camera/CameraDockWidget.ui
 	Src/Chapter01_Bird/7.1camera/CameraDockWidget.h
 	Src/Chapter01_Bird/7.1camera/CameraDockWidget.cpp
 	Src/Chapter01_Bird/7.1camera/CameraCircle.h
@@ -81,11 +84,7 @@ SET(SRC
 	)
 SET(UI_FILES
 	Src/mainwindow.ui
-	Src/Chapter01_Bird/2.1hello_triangle/hellotriangle.ui
-	Src/Chapter01_Bird/3.1shaders_interpolation/shaders_interpolation.ui
-	Src/Chapter01_Bird/4.1texture/texture.ui
-	Src/Chapter01_Bird/5.1transformations/TransformationsDockWidget.ui
-	Src/Chapter01_Bird/6.1coordinate_systems/CoordinateSystemsDockWidget.ui
+	Src/glDockWidget.ui
 )
 SET(UTILS_FILES
 	Src/utils/CameraUtil.h

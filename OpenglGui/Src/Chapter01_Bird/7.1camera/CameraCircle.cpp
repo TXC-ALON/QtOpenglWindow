@@ -5,7 +5,7 @@
 #include <QMessageBox>
 
 CameraCircle::CameraCircle(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_cameraPos(0.0, 0.0, 3.0),
       m_cameraTarget(0.0, 0.0, 0.0),

@@ -2,20 +2,27 @@
 #include <QToolBox>
 #include <iostream>
 #include <QLabel>
+#include <Manager.h>
+
 TransformationsDockWidget::TransformationsDockWidget(QWidget *parent)
-    : QWidget(parent),
-      ui(new Ui::TransformationsDockWidget)
+    : glDockWidget(parent)
 {
-    ui->setupUi(this);
     setupWidget(this);
 }
 
 TransformationsDockWidget::~TransformationsDockWidget()
 {
 }
+void TransformationsDockWidget::initDockWidget()
+{
+    DockWidgetName = "TransformationsDockWidget";
+    buttomlist = {"pb_Transformations"};
+    buttom_name_list = {"Transformations"};
+}
 void TransformationsDockWidget::setupWidget(QWidget *widget)
 {
-    // addToolBoxWithButtons();
+    initDockWidget();
+    create_tool_example(widget);
     setupWidgetLayoutAndStyle(widget);
     connectSignals(widget);
 }
@@ -24,5 +31,11 @@ void TransformationsDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void TransformationsDockWidget::connectSignals(QWidget *widget)
 {
-    connect(ui->pb_Transformations, &QPushButton::clicked, Manager::get_instance(), &Manager::transformations);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &TransformationsDockWidget::pb_Transformations_clicked);
+}
+void TransformationsDockWidget::pb_Transformations_clicked()
+{
+    std::cout << "pb_Transformations_clicked" << std::endl;
+    pTransformations = new Transformations(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pTransformations);
 }

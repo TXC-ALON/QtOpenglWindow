@@ -3,7 +3,7 @@
 #include <QDebug>
 
 HelloTriangleExercise1::HelloTriangleExercise1(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_IBO(QOpenGLBuffer::IndexBuffer)
 {

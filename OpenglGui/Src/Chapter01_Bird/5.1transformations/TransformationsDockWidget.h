@@ -2,16 +2,11 @@
 #include <QDockWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
-#include <Manager.h>
 #include <QObject>
-#include <ui_TransformationsDockWidget.h>
+#include "glDockWidget.h"
+#include "Transformations.h"
 
-
-namespace Ui
-{
-    class  TransformationsDockWidget;
-}
-class TransformationsDockWidget : public QWidget
+class TransformationsDockWidget : public glDockWidget
 {
     Q_OBJECT
 public:
@@ -19,10 +14,12 @@ public:
     ~TransformationsDockWidget();
 
 private:
+    void initDockWidget();
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
 
 public:
-    Ui::TransformationsDockWidget *ui;
+    Transformations *pTransformations = nullptr;
+    void pb_Transformations_clicked();
 };

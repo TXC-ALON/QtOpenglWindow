@@ -12,9 +12,10 @@
 #include <QMouseEvent>
 #include <QTimer>
 #include <QSet>
+#include "glWidget.h"
 
 
-class CameraInteract : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class CameraInteract : public GLWidget
 {
     Q_OBJECT
 public:

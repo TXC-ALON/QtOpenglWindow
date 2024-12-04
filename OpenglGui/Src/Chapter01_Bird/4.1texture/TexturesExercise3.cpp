@@ -3,7 +3,7 @@
 #include <QDebug>
 
 TexturesExercise3::TexturesExercise3(QWidget *parent)
-    : QOpenGLWidget(parent),
+    : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer)
 {
 

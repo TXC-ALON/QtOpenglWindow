@@ -10,8 +10,9 @@
 #include <QMatrix4x4>
 #include <QTimer>
 #include <CameraUtil.h>
+#include "glWidget.h"
 
-class CameraClass : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
+class CameraClass : public GLWidget
 {
     Q_OBJECT
 public:

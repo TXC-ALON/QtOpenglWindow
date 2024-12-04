@@ -95,8 +95,19 @@
         "qrandomgenerator": "cpp",
         "fstream": "cpp",
         "regex": "cpp",
-        "qtoolbox": "cpp"
+        "qtoolbox": "cpp",
+        "qdebug": "cpp",
+        "memory_resource": "cpp",
+        "source_location": "cpp",
+        "qopenglvertexarrayobject": "cpp",
+        "qopenglfunctions_3_3_core": "cpp",
+        "qwidget": "cpp",
+        "qlabel": "cpp",
+        "qvboxlayout": "cpp"
     },
     "workbench.editor.wrapTabs": true,
-    "workbench.editor.pinnedTabsOnSeparateRow": true
+    "workbench.editor.pinnedTabsOnSeparateRow": true,
+    "cmake.options.statusBarVisibility": "visible",
+    "files.autoSave": "off",
+    "editor.formatOnSave": true
 }

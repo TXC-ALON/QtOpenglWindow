@@ -26,11 +26,12 @@ void CoordinateSystemsDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void CoordinateSystemsDockWidget::connectSignals(QWidget *widget)
 {
-    connect(ui->pb_CoordinateSystems, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems);
-    connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_depth);
-    connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_exercise);
-    connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::on_pb_CoordinateSystemsDepth_clicked);
-    connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::on_pb_CoordinateSystemsExercise_clicked);
+    // connect(ui->pb_CoordinateSystems, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems);
+    // connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_depth);
+    // connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, Manager::get_instance(), &Manager::coordinatesystems_exercise);
+    connect(ui->pb_CoordinateSystems, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked);
+    connect(ui->pb_CoordinateSystemsDepth, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked);
+    connect(ui->pb_CoordinateSystemsExercise, &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked);
 }
 void CoordinateSystemsDockWidget::clearControlLayout()
 {
@@ -75,15 +76,26 @@ void CoordinateSystemsDockWidget::setupExerciseControls()
     ui->verticalLayout_2->addWidget(ui->pushButton_7);
     ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
 }
-
-void CoordinateSystemsDockWidget::on_pb_CoordinateSystemsDepth_clicked()
+void CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked()
 {
-    clearControlLayout();
-    setupDepthControls();
+    std::cout << "pb_CoordinateSystems_clicked" << std::endl;
+    pCoordinateSystems = new CoordinateSystems(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pCoordinateSystems);
+}
+void CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked()
+{
+    std::cout << "on_pb_CoordinateSystemsDepth_clicked" << std::endl;
+    pCoordinateSystemsDepth = new CoordinateSystemsDepth(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pCoordinateSystemsDepth);
+    // clearControlLayout();
+    // setupDepthControls();
 }
 
-void CoordinateSystemsDockWidget::on_pb_CoordinateSystemsExercise_clicked()
+void CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked()
 {
-    clearControlLayout();
-    setupExerciseControls();
+    std::cout << "on_pb_CoordinateSystemsExercise_clicked" << std::endl;
+    pCoordinateSystemsExercise = new CoordinateSystemsExercise(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pCoordinateSystemsExercise);
+    // clearControlLayout();
+    // setupExerciseControls();
 }

@@ -33,8 +33,9 @@ public:
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
 
 private slots:
-    void on_pb_CoordinateSystemsDepth_clicked();
-    void on_pb_CoordinateSystemsExercise_clicked();
+    void pb_CoordinateSystems_clicked();
+    void pb_CoordinateSystemsDepth_clicked();
+    void pb_CoordinateSystemsExercise_clicked();
 
 public:
     Ui::CoordinateSystemsDockWidget *ui;

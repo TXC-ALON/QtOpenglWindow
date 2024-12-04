@@ -55,7 +55,7 @@ public:
     void UpdateGL();
     void ClearDockWidget();
     void UpdateDockWidget();
-
+    void setGLwidget(GLWidget *widget);
 
     template <typename T>
     void addOpenGLWidgetToLayout(T *&widget)
@@ -67,7 +67,7 @@ public:
         mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
         UpdateGL();
     }
-    
+
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
     {

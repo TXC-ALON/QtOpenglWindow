@@ -14,6 +14,25 @@ void Manager::UpdateDockWidget()
 {
     mainWindow->update();
 }
+void Manager::setGLwidget(GLWidget *widget)
+{
+    if (widget == nullptr)
+    {
+        std::cout << "widget == nullptr" << std::endl;
+        return;
+    }
+    std::cout << "setGLwidget" << std::endl;
+
+    if (mainWindow->ui->openGLWidget != nullptr)
+    {
+        mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+        delete mainWindow->ui->openGLWidget;
+        mainWindow->ui->openGLWidget = nullptr;
+    }
+    widget->setMinimumSize(QSize(800, 600));
+    mainWindow->ui->openGLWidget = widget;
+    mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+}
 void Manager::ClearGL()
 {
     if (mainWindow->ui->openGLWidget)

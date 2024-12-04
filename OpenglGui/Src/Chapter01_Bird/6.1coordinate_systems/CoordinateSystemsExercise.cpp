@@ -240,7 +240,6 @@ QWidget *CoordinateSystemsExercise::createControlPanel()
         pairLayout->addWidget(label);
         pairLayout->addWidget(m_sliders[i]);
         pairLayout->addWidget(m_sliders_value[i]);
-
         layout->addLayout(pairLayout);
 
         connect(m_sliders[i], &QSlider::valueChanged, this, &CoordinateSystemsExercise::handleMatrix);

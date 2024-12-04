@@ -66,7 +66,8 @@ void Manager::transform_dockwidget()
 }
 void Manager::corrdinate_dockwidget()
 {
-    // addDockWidgetToLayout(pCoordinateSystemsDockWidget);
+    qDebug() << "corrdinate_dockwidget";
+    addDockWidgetToLayout(pCoordinateSystemsDockWidget);
 }
 void Manager::camera_dockwidget()
 {

@@ -241,6 +241,8 @@ QWidget *CoordinateSystemsDepth::createControlPanel()
     QVBoxLayout *layout = new QVBoxLayout(panel);
     QCheckBox *use_depth_test = new QCheckBox("Use Depth Test", this);
     layout->addWidget(use_depth_test);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
     connect(use_depth_test, &QCheckBox::clicked, this, &CoordinateSystemsDepth::changedepth);
     return panel;
 }

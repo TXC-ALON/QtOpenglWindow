@@ -15,13 +15,13 @@ public:
     virtual ~glDockWidget();
 
 public:
-    virtual void create_tool_example(QWidget *widget) = 0;
-    virtual void refresh_tool_control(GLWidget *widget) = 0;
+    virtual void create_tool_example(QWidget *widget) {};
+    virtual void refresh_tool_control(GLWidget *widget) {};
 
 private:
     virtual void setupWidget(QWidget *widget);
     virtual void setupWidgetLayoutAndStyle(QWidget *widget);
-    virtual void connectSignals(QWidget *widget) = 0;
+    virtual void connectSignals(QWidget *widget) {};
 public slots:
 public:
     Ui::glDockWidget *ui;

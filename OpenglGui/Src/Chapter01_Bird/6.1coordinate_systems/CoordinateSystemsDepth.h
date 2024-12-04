@@ -31,8 +31,6 @@ protected:
 
 public:
     QWidget *createControlPanel() override;
-    void onButtonClicked();
-    void onSliderValueChanged();
 
 private:
     void handleTimeout();

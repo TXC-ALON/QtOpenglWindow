@@ -11,4 +11,5 @@ public:
 
 public:
     virtual void refresh_tool_control(GLWidget *widget) = 0;
+public slots:
 };

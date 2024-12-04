@@ -14,20 +14,26 @@
 #include <QSlider>
 #include <memory>
 #include "glwidget.h"
+#include <QLabel>
 class CoordinateSystemsExercise : public GLWidget
 {
     Q_OBJECT
 public:
     Q_INVOKABLE CoordinateSystemsExercise(QWidget *parent = nullptr);
     ~CoordinateSystemsExercise();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
 
-    virtual void mousePressEvent(QMouseEvent* event) override;
-    virtual void mouseMoveEvent(QMouseEvent* event) override;
-    virtual void wheelEvent(QWheelEvent* event) override;
+    virtual void mousePressEvent(QMouseEvent *event) override;
+    virtual void mouseMoveEvent(QMouseEvent *event) override;
+    virtual void wheelEvent(QWheelEvent *event) override;
+
+public:
+    QWidget *createControlPanel() override;
+    void updateLabel(double value, QLabel *label);
 
 private:
     void handleTimeout();
@@ -41,7 +47,8 @@ private:
 
     std::unique_ptr<QOpenGLTexture> m_texture[2];
 
-    std::vector<QSlider*> m_sliders;
+    std::vector<QSlider *> m_sliders;
+    std::vector<QLabel *> m_sliders_value;
 
     std::vector<QVector3D> m_cubePositions;
     std::vector<QMatrix4x4> m_models;

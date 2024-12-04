@@ -239,46 +239,9 @@ QWidget *CoordinateSystemsDepth::createControlPanel()
 {
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
-    QCheckBox *use_depth_test = new QCheckBox("test", this);
-    QPushButton *button1 = new QPushButton("Button 1", panel);
-    QPushButton *button2 = new QPushButton("Button 2", panel);
-    QPushButton *button3 = new QPushButton("Button 3", panel);
-    QSlider *slider1 = new QSlider(Qt::Horizontal, panel);
-    QSlider *slider2 = new QSlider(Qt::Horizontal, panel);
+    QCheckBox *use_depth_test = new QCheckBox("Use Depth Test", this);
     layout->addWidget(use_depth_test);
-
-    layout->addWidget(button1);
-    layout->addWidget(button2);
-    layout->addWidget(button3);
-    layout->addWidget(slider1);
-    layout->addWidget(slider2);
-
-    // 连接按钮和滑动条的信号到槽...
-    connect(button1, &QPushButton::clicked, this, &CoordinateSystemsDepth::onButtonClicked);
-    connect(button2, &QPushButton::clicked, this, &CoordinateSystemsDepth::onButtonClicked);
-    connect(button3, &QPushButton::clicked, this, &CoordinateSystemsDepth::onButtonClicked);
-    connect(slider1, &QSlider::valueChanged, this, &CoordinateSystemsDepth::onSliderValueChanged);
-    connect(slider2, &QSlider::valueChanged, this, &CoordinateSystemsDepth::onSliderValueChanged);
     connect(use_depth_test, &QCheckBox::clicked, this, &CoordinateSystemsDepth::changedepth);
-
     return panel;
 }
 // 显示当前被点击按钮的名称
-void CoordinateSystemsDepth::onButtonClicked()
-{
-    QPushButton *button = qobject_cast<QPushButton *>(sender());
-    if (button)
-    {
-        qDebug() << "Button clicked:" << button->text();
-    }
-}
-
-// 显示当前滑块的名称以及其值
-void CoordinateSystemsDepth::onSliderValueChanged()
-{
-    QSlider *slider = qobject_cast<QSlider *>(sender());
-    if (slider)
-    {
-        qDebug() << "Slider name:" << slider->objectName() << "Value:" << slider->value();
-    }
-}

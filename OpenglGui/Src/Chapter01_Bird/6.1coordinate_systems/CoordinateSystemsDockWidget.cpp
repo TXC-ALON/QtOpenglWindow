@@ -76,6 +76,21 @@ void CoordinateSystemsDockWidget::setupExerciseControls()
     ui->verticalLayout_2->addWidget(ui->pushButton_7);
     ui->toolBox->addItem(ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
 }
+
+void CoordinateSystemsDockWidget::refresh_tool_control(GLWidget *widget)
+{
+    int index = ui->toolBox->indexOf(ui->tool_control);
+    ui->toolBox->removeItem(index);
+    ui->tool_control->deleteLater();
+    ui->tool_control = nullptr;
+    ui->tool_control = widget->createControlPanel();
+    if (ui->tool_control)
+    {
+        ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
+    }
+    ui->toolBox->setCurrentIndex(1);
+}
+
 void CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked()
 {
     std::cout << "pb_CoordinateSystems_clicked" << std::endl;
@@ -88,26 +103,14 @@ void CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked()
     pCoordinateSystemsDepth = new CoordinateSystemsDepth(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pCoordinateSystemsDepth);
     refresh_tool_control(pCoordinateSystemsDepth);
-    // clearControlLayout();
-    // setupDepthControls();
 }
-void CoordinateSystemsDockWidget::refresh_tool_control(GLWidget *widget)
-{
-    int index = ui->toolBox->indexOf(ui->tool_control);
-    ui->toolBox->removeItem(index);
-    ui->tool_control->deleteLater();
-    ui->tool_control = nullptr;
-    ui->tool_control = widget->createControlPanel();
-    if (ui->tool_control)
-    {
-        ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
-    }
-}
+
 void CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked()
 {
     std::cout << "on_pb_CoordinateSystemsExercise_clicked" << std::endl;
     pCoordinateSystemsExercise = new CoordinateSystemsExercise(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pCoordinateSystemsExercise);
+    refresh_tool_control(pCoordinateSystemsExercise);
     // clearControlLayout();
     // setupExerciseControls();
 }

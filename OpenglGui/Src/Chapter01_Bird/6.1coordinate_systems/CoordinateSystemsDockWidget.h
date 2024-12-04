@@ -24,7 +24,6 @@ private:
 
 public:
     void create_tool_example(QWidget *widget);
-    void refresh_tool_control(GLWidget *widget);
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;

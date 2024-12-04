@@ -66,4 +66,5 @@ void TextureDockWidget::pb_Texture_exercise4_clicked()
     std::cout << "pb_Texture_exercise4_clicked" << std::endl;
     pTexturesExercise4 = new TexturesExercise4(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pTexturesExercise4);
+    refresh_tool_control(pTexturesExercise4);
 }

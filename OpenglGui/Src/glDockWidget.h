@@ -17,7 +17,7 @@ public:
 
 public:
     virtual void create_tool_example(QWidget *widget);
-    virtual void refresh_tool_control(GLWidget *widget) {};
+    virtual void refresh_tool_control(GLWidget *widget);
 
 private:
     virtual void initDockWidget() = 0;

@@ -68,20 +68,6 @@ void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
     ui->toolBox->setCurrentIndex(0);
 }
 
-void CoordinateSystemsDockWidget::refresh_tool_control(GLWidget *widget)
-{
-    int index = ui->toolBox->indexOf(ui->tool_control);
-    ui->toolBox->removeItem(index);
-    ui->tool_control->deleteLater();
-    ui->tool_control = nullptr;
-    ui->tool_control = widget->createControlPanel();
-    if (ui->tool_control)
-    {
-        ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
-    }
-    ui->toolBox->setCurrentIndex(1);
-}
-
 void CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked()
 {
     std::cout << "pb_CoordinateSystems_clicked" << std::endl;

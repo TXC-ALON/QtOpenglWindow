@@ -16,10 +16,15 @@ class TexturesExercise4 : public GLWidget
 public:
     Q_INVOKABLE TexturesExercise4(QWidget *parent = nullptr);
     ~TexturesExercise4();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
+
+public:
+    QWidget *createControlPanel() override;
+    void updateLabel(double value, QLabel *label);
 
 private:
     void handleValueChanged(int value);

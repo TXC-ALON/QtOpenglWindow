@@ -9,15 +9,13 @@ CoordinateSystemsDepth::CoordinateSystemsDepth(QWidget *parent)
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_depthEnabled(false)
 {
-    auto button = QMessageBox::question(nullptr, "question", "enable opengl depth test ?", QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
-    if (button == QMessageBox::Yes)
-    {
-        m_depthEnabled = true;
-    }
+    // auto button = QMessageBox::question(nullptr, "question", "enable opengl depth test ?", QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+    // if (button == QMessageBox::Yes)
+    // {
+    //     m_depthEnabled = true;
+    // }
     m_timer.start(100);
-    QCheckBox *use_depth_test = new QCheckBox("test", this);
-    use_depth_test->setGeometry(100, 20, 300, 20);
-    connect(use_depth_test, &QCheckBox::clicked, this, &CoordinateSystemsDepth::changedepth);
+
     connect(&m_timer, &QTimer::timeout, this, &CoordinateSystemsDepth::handleTimeout);
 }
 
@@ -241,12 +239,13 @@ QWidget *CoordinateSystemsDepth::createControlPanel()
 {
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
-
+    QCheckBox *use_depth_test = new QCheckBox("test", this);
     QPushButton *button1 = new QPushButton("Button 1", panel);
     QPushButton *button2 = new QPushButton("Button 2", panel);
     QPushButton *button3 = new QPushButton("Button 3", panel);
     QSlider *slider1 = new QSlider(Qt::Horizontal, panel);
     QSlider *slider2 = new QSlider(Qt::Horizontal, panel);
+    layout->addWidget(use_depth_test);
 
     layout->addWidget(button1);
     layout->addWidget(button2);
@@ -260,6 +259,7 @@ QWidget *CoordinateSystemsDepth::createControlPanel()
     connect(button3, &QPushButton::clicked, this, &CoordinateSystemsDepth::onButtonClicked);
     connect(slider1, &QSlider::valueChanged, this, &CoordinateSystemsDepth::onSliderValueChanged);
     connect(slider2, &QSlider::valueChanged, this, &CoordinateSystemsDepth::onSliderValueChanged);
+    connect(use_depth_test, &QCheckBox::clicked, this, &CoordinateSystemsDepth::changedepth);
 
     return panel;
 }

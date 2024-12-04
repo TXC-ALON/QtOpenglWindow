@@ -7,12 +7,12 @@
 #include "CoordinateSystems.h"
 #include "CoordinateSystemsDepth.h"
 #include "CoordinateSystemsExercise.h"
-
+#include "glDockWidget.h"
 namespace Ui
 {
     class CoordinateSystemsDockWidget;
 }
-class CoordinateSystemsDockWidget : public QWidget
+class CoordinateSystemsDockWidget : public glDockWidget
 {
     Q_OBJECT
 public:
@@ -31,8 +31,7 @@ public:
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;
-    QWidget *createControlPanel();
-    void refreshParameters(GLWidget *widget);
+    void refresh_tool_control(GLWidget *widget);
 private slots:
     void pb_CoordinateSystems_clicked();
     void pb_CoordinateSystemsDepth_clicked();

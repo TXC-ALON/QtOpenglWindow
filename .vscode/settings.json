@@ -100,7 +100,9 @@
         "memory_resource": "cpp",
         "source_location": "cpp",
         "qopenglvertexarrayobject": "cpp",
-        "qopenglfunctions_3_3_core": "cpp"
+        "qopenglfunctions_3_3_core": "cpp",
+        "qwidget": "cpp",
+        "qlabel": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

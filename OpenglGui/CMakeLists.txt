@@ -23,6 +23,9 @@ SET(SRC
 	Src/Manager.cpp
 	Src/glWidget.h
 	Src/glWidget.cpp
+	Src/glDockWidget.h
+	Src/glDockWidget.cpp
+
 	#第一章 入门
 	#2.1 三角形triangle
 	Src/Chapter01_Bird/2.1hello_triangle/HelloTriangleDockWidget.h

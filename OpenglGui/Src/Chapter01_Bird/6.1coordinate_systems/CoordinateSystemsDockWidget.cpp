@@ -5,7 +5,7 @@
 #include <Manager.h>
 
 CoordinateSystemsDockWidget::CoordinateSystemsDockWidget(QWidget *parent)
-    : QWidget(parent),
+    : glDockWidget(parent),
       ui(new Ui::CoordinateSystemsDockWidget)
 {
     ui->setupUi(this);
@@ -87,17 +87,16 @@ void CoordinateSystemsDockWidget::pb_CoordinateSystemsDepth_clicked()
     std::cout << "on_pb_CoordinateSystemsDepth_clicked" << std::endl;
     pCoordinateSystemsDepth = new CoordinateSystemsDepth(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pCoordinateSystemsDepth);
-    refreshParameters(pCoordinateSystemsDepth);
+    refresh_tool_control(pCoordinateSystemsDepth);
     // clearControlLayout();
     // setupDepthControls();
 }
-void CoordinateSystemsDockWidget::refreshParameters(GLWidget *widget)
+void CoordinateSystemsDockWidget::refresh_tool_control(GLWidget *widget)
 {
     int index = ui->toolBox->indexOf(ui->tool_control);
     ui->toolBox->removeItem(index);
     ui->tool_control->deleteLater();
     ui->tool_control = nullptr;
-
     ui->tool_control = widget->createControlPanel();
     if (ui->tool_control)
     {

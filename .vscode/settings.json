@@ -103,7 +103,8 @@
         "qopenglfunctions_3_3_core": "cpp",
         "qwidget": "cpp",
         "qlabel": "cpp",
-        "qvboxlayout": "cpp"
+        "qvboxlayout": "cpp",
+        "qmutex": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

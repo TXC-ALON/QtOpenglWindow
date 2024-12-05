@@ -1,7 +1,5 @@
 #include "HelloTriangleIndexed.h"
 
-#include <QDebug>
-
 HelloTriangleIndexed::HelloTriangleIndexed(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),

@@ -1,6 +1,5 @@
 #include "CoordinateSystemsDepth.h"
 
-#include <QDebug>
 #include <QTime>
 #include <QMessageBox>
 #include <QCheckBox>

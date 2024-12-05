@@ -1,6 +1,7 @@
 #pragma once
 #include <QObject>
 #include <QWidget>
+#include <QToolBox>
 #include "glWidget.h"
 #include "ui_glDockWidget.h"
 #include < iostream>

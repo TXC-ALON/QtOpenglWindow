@@ -1,7 +1,5 @@
 #include "HelloTriangleExercise3.h"
 
-#include <QDebug>
-
 HelloTriangleExercise3::HelloTriangleExercise3(QWidget *parent)
     : GLWidget(parent)
 {

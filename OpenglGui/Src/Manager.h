@@ -14,7 +14,6 @@
 #include <QMutex>
 #include <QMutexLocker>
 #include <QDebug>
-
 class MainWindow;
 class Manager : public QObject
 {

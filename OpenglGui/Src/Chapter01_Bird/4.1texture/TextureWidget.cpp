@@ -1,5 +1,5 @@
 #include "TextureWidget.h"
-#include <QDebug>
+
 #include <iostream>
 
 static GLfloat vertices[] = {

@@ -1,6 +1,5 @@
 #include "CoordinateSystemsExercise.h"
 
-#include <QDebug>
 #include <QTime>
 #include <QLabel>
 

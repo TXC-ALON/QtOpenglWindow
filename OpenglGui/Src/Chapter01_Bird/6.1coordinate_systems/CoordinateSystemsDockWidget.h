@@ -1,9 +1,5 @@
 #pragma once
-#include <QDockWidget>
-#include <QPushButton>
-#include <QVBoxLayout>
-#include <QObject>
-// #include <ui_CoordinateSystemsDockWidget.h>
+
 #include "CoordinateSystems.h"
 #include "CoordinateSystemsDepth.h"
 #include "CoordinateSystemsExercise.h"

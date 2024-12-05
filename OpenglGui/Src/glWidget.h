@@ -8,6 +8,7 @@
 #include <QVBoxLayout>
 #include <QSlider>
 #include <QLabel>
+#include <QDebug>
 class GLWidget : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
 {
     Q_OBJECT

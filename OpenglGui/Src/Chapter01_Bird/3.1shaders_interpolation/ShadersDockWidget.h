@@ -1,8 +1,4 @@
 #pragma once
-#include <QDockWidget>
-#include <QPushButton>
-#include <QVBoxLayout>
-#include <QObject>
 #include "glDockWidget.h"
 #include "ShadersInterpolation.h"
 namespace Ui

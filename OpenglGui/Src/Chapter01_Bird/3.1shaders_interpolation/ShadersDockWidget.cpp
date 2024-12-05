@@ -1,7 +1,6 @@
 #include "ShadersDockWidget.h"
-#include <QToolBox>
+
 #include <iostream>
-#include <QLabel>
 #include <Manager.h>
 
 ShadersDockWidget::ShadersDockWidget(QWidget *parent)
@@ -17,7 +16,7 @@ void ShadersDockWidget::initDockWidget()
 {
     DockWidgetName = "ShadersDockWidget";
     buttomlist = {"pb_shaders_interpolation"};
-    buttom_name_list = {"pb_shaders_interpolation"};
+    buttom_name_list = {"shaders_interpolation"};
 }
 void ShadersDockWidget::setupWidget(QWidget *widget)
 {

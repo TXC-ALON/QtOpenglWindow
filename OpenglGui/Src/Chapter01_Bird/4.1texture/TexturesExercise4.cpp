@@ -1,6 +1,5 @@
 #include "TexturesExercise4.h"
 
-#include <QDebug>
 #include <QSlider>
 
 TexturesExercise4::TexturesExercise4(QWidget *parent)

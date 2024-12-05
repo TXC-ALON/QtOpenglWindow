@@ -28,5 +28,8 @@
         <file>Resources/shaders/textures.vert</file>
         <file>Resources/textures/container.jpg</file>
         <file>Resources/textures/awesomeface.png</file>
+
+        <file>Resources/software/OpenglWindow.ico</file>
+
     </qresource>
 </RCC>

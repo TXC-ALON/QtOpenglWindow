@@ -92,10 +92,11 @@ SET(UTILS_FILES
 	Src/utils/CameraUtil.h
 	Src/utils/CameraUtil.cpp
 )
-qt6_add_resources(RESOURCE_FILES res.qrc)
+set(app_icon_resource_windows "${CMAKE_CURRENT_SOURCE_DIR}/ico.rc")
+qt6_add_resources(RESOURCE_FILES res.qrc )
 #设置输出的格式 exe  
 qt_add_executable(${ProName}
-	${SRC} ${UI_FILES} ${UTILS_FILES}
+	${SRC} ${UI_FILES} ${UTILS_FILES} ${app_icon_resource_windows}
 )
 target_sources(${ProName} PRIVATE ${RESOURCE_FILES})
 set_target_properties(${ProName} PROPERTIES

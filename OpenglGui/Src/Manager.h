@@ -87,6 +87,7 @@ public:
     TransformationsDockWidget *pTransformationsDockWidget;
     CoordinateSystemsDockWidget *pCoordinateSystemsDockWidget;
     CameraDockWidget *pCameraDockWidget;
+    ReviewDockWidget *pReviewDockWidget;
 
 public slots:
     // 定义槽函数来处理接收到的信号
@@ -97,7 +98,7 @@ public slots:
     void transform_dockwidget();
     void corrdinate_dockwidget();
     void camera_dockwidget();
-
+    void review_dockwidget();
 public slots:
     // opengl
 public:

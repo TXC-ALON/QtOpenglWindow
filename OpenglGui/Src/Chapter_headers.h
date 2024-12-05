@@ -4,7 +4,7 @@
 #include "Chapter01_Bird\5.1transformations\TransformationsDockwidget.h"
 #include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDockWidget.h"
 #include "Chapter01_Bird\7.1camera\\CameraDockWidget.h"
-
+#include "Chapter01_Bird\8.1review\ReviewDockWidget.h"
 
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangle.h"
 #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleIndexed.h"

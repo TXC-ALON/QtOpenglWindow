@@ -80,7 +80,9 @@ SET(SRC
 	Src/Chapter01_Bird/7.1camera/CameraInteract.cpp
 	Src/Chapter01_Bird/7.1camera/CameraClass.h
 	Src/Chapter01_Bird/7.1camera/CameraClass.cpp
-
+	#8.1 复习 Review
+	Src/Chapter01_Bird/8.1review/ReviewDockWidget.h
+	Src/Chapter01_Bird/8.1review/ReviewDockWidget.cpp
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

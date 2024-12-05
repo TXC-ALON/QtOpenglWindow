@@ -4,7 +4,7 @@ void Manager::ClearDockWidget()
 {
     if (mainWindow->ui->dw_example)
     {
-        std::cout << "ui->dw_example" << std::endl;
+        // std::cout << "ui->dw_example" << std::endl;
         mainWindow->removeDockWidget(mainWindow->ui->dw_example);
         delete mainWindow->ui->dw_example;
         mainWindow->ui->dw_example = nullptr;
@@ -72,5 +72,9 @@ void Manager::corrdinate_dockwidget()
 void Manager::camera_dockwidget()
 {
     addDockWidgetToLayout(pCameraDockWidget);
+}
+void Manager::review_dockwidget()
+{
+    addDockWidgetToLayout(pReviewDockWidget);
 }
 // --OpenglWidget

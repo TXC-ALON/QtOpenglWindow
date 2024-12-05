@@ -20,8 +20,6 @@ public:
 public:
     virtual QWidget *createControlPanel() { return tool_control; };
 public slots:
-    void setDepthTesting(bool enable);
-    void setWireframeMode(bool enable);
 
 protected:
     virtual void initializeGL() {};
@@ -29,8 +27,6 @@ protected:
     virtual void paintGL() {};
 
 private:
-    bool depthTestingEnabled;
-    bool wireframeModeEnabled;
     QWidget *tool_control = nullptr;
 };
 

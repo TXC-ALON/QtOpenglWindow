@@ -22,9 +22,9 @@ public:
 
 private:
     virtual void initDockWidget() = 0;
-    virtual void setupWidget(QWidget *widget);
-    virtual void setupWidgetLayoutAndStyle(QWidget *widget);
-    virtual void connectSignals(QWidget *widget) {};
+    virtual void setupWidget(QWidget *widget) = 0;
+    virtual void setupWidgetLayoutAndStyle(QWidget *widget) = 0;
+    virtual void connectSignals(QWidget *widget) = 0;
 public slots:
 public:
     Ui::glDockWidget *ui;

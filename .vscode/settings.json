@@ -104,7 +104,8 @@
         "qwidget": "cpp",
         "qlabel": "cpp",
         "qvboxlayout": "cpp",
-        "qmutex": "cpp"
+        "qmutex": "cpp",
+        "qslider": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

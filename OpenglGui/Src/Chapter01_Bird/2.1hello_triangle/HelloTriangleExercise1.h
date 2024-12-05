@@ -23,7 +23,7 @@ protected:
 private:
     QOpenGLVertexArrayObject m_VAO;
     QOpenGLBuffer m_VBO;
-    QOpenGLBuffer m_IBO;
+    QOpenGLBuffer m_EBO;
 
     QOpenGLShaderProgram m_program;
 };

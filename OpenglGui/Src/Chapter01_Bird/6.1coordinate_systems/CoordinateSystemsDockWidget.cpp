@@ -44,7 +44,7 @@ void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
 {
     QWidget *panel = new QWidget();
     int index = ui->toolBox->indexOf(ui->tool_example);
-    std::cout << "ui->toolBox is " << index << std::endl;
+    // std::cout << "ui->toolBox is " << index << std::endl;
     ui->toolBox->removeItem(index);
     delete ui->tool_example;
     ui->tool_example = nullptr;

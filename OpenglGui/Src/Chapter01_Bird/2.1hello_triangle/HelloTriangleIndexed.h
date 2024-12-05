@@ -14,6 +14,7 @@ class HelloTriangleIndexed : public GLWidget
 public:
     Q_INVOKABLE HelloTriangleIndexed(QWidget *parent = nullptr);
     ~HelloTriangleIndexed();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
@@ -22,7 +23,7 @@ protected:
 private:
     QOpenGLVertexArrayObject m_VAO;
     QOpenGLBuffer m_VBO;
-    QOpenGLBuffer m_IBO;
+    QOpenGLBuffer m_EBO;
 
     QOpenGLShaderProgram m_program;
 };

@@ -98,6 +98,7 @@ void HelloTriangleExercise3::paintGL()
     m_program[1].bind();
     m_VAO[1].bind();
     glDrawArrays(GL_TRIANGLES, 0, 3);
+
     m_VAO[1].release();
     m_program[1].release();
 

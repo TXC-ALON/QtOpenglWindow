@@ -31,12 +31,12 @@ void ShadersInterpolation::initializeGL()
     float vertices1[] = {
         -0.9f, -0.5f, 0.0f, // left
         -0.0f, -0.5f, 0.0f, // right
-        -0.9f, 0.5f, 0.0f,  // top
+        -0.45f, 0.5f, 0.0f, // top
     };
     float vertices2[] = {
         0.0f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // left
         0.9f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // right
-        0.9f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f   // top
+        0.45f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f  // top
     };
 
     // shader初始化

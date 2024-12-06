@@ -83,6 +83,9 @@ SET(SRC
 	#8.1 复习 Review
 	Src/Chapter01_Bird/8.1review/ReviewDockWidget.h
 	Src/Chapter01_Bird/8.1review/ReviewDockWidget.cpp
+	Src/Chapter01_Bird/8.1review/Review_glsl.h
+	Src/Chapter01_Bird/8.1review/Review_glsl.cpp
+
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

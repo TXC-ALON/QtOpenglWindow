@@ -5,7 +5,7 @@
 #include <QObject>
 #include "glDockWidget.h"
 // 这里是变换加入的地方
-// #include "Transformations.h"
+#include "Review_glsl.h"
 
 class ReviewDockWidget : public glDockWidget
 {
@@ -21,6 +21,6 @@ private:
     void connectSignals(QWidget *widget);
 
 public:
-    // Transformations *pTransformations = nullptr;
-    // void pb_Transformations_clicked();
+    Review_GLSL *pReview_GLSL = nullptr;
+    void pb_Review_GLSL_clicked();
 };

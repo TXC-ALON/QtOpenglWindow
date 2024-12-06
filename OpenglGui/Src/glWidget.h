@@ -9,6 +9,7 @@
 #include <QSlider>
 #include <QLabel>
 #include <QDebug>
+#include <QTimer>
 enum DrawMode
 {
     PointMode,

@@ -16,8 +16,8 @@ ReviewDockWidget::~ReviewDockWidget()
 void ReviewDockWidget::initDockWidget()
 {
     DockWidgetName = "ReviewDockWidget";
-    buttomlist = {""};
-    buttom_name_list = {""};
+    buttomlist = {"pb_Review_GLSL"};
+    buttom_name_list = {"Review_GLSL"};
 }
 void ReviewDockWidget::setupWidget(QWidget *widget)
 {
@@ -31,12 +31,12 @@ void ReviewDockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void ReviewDockWidget::connectSignals(QWidget *widget)
 {
-    // connect(example_buttoms[0], &QPushButton::clicked, this, &ReviewDockWidget::pb_Transformations_clicked);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &ReviewDockWidget::pb_Review_GLSL_clicked);
 }
-// void ReviewDockWidget::pb_Transformations_clicked()
-// {
-//     std::cout << "pb_Transformations_clicked" << std::endl;
-//     pTransformations = new Transformations(Manager::get_instance()->mainWindow);
-//     Manager::get_instance()->setGLwidget(pTransformations);
-//     refresh_tool_control(pTransformations);//如果有控件,刷新控件
-//}
+void ReviewDockWidget::pb_Review_GLSL_clicked()
+{
+    std::cout << "pb_Review_GLSL_clicked" << std::endl;
+    pReview_GLSL = new Review_GLSL(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pReview_GLSL);
+    // refresh_tool_control(pReview_GLSL);//如果有控件,刷新控件
+}

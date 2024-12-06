@@ -25,6 +25,8 @@
         <file>Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.vert</file>
         <file>Resources/shaders/01_08_review/review_glsl.frag</file>
         <file>Resources/shaders/01_08_review/review_glsl.vert</file>  
+        <file>Resources/shaders/01_08_review/origin.frag</file>
+        <file>Resources/shaders/01_08_review/origin.vert</file>  
         <file>Resources/shaders/textures.frag</file>
         <file>Resources/shaders/textures.vert</file>
         <file>Resources/textures/container.jpg</file>

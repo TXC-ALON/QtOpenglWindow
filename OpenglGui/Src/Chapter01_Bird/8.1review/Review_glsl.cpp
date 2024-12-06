@@ -26,67 +26,86 @@ void Review_GLSL::initializeGL()
 {
     if (!context())
     {
-        qCritical() << "Cant't get OpenGL contex";
+        qCritical() << "Can't get OpenGL context";
         close();
         return;
     }
     initializeOpenGLFunctions();
-    m_cameraPos = QVector3D(0.0f, 0.0f, -25.0f); // 摄像机沿Z轴向后移动5个单位
-    // shader初始化
+    m_cameraPos = QVector3D(0.0f, 0.0f, 25.0f);
+
+    // 初始化三角形的着色器程序
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/review_glsl.vert");
+        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/review_glsl.vert");
         if (!result)
         {
-            qDebug() << m_program.log();
+            qDebug() << m_program_triangle.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/review_glsl.frag");
+        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/review_glsl.frag");
         if (!result)
         {
-            qDebug() << m_program.log();
+            qDebug() << m_program_triangle.log();
         }
-        result = m_program.link();
+        result = m_program_triangle.link();
         if (!result)
         {
-            qDebug() << m_program.log();
+            qDebug() << m_program_triangle.log();
         }
     }
-    //
+
+    // 初始化原点的着色器程序
     {
-        // 2D triangle
+        bool result = true;
+        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/origin.vert");
+        if (!result)
+        {
+            qDebug() << m_program_origin.log();
+        }
+        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/origin.frag");
+        if (!result)
+        {
+            qDebug() << m_program_origin.log();
+        }
+        result = m_program_origin.link();
+        if (!result)
+        {
+            qDebug() << m_program_origin.log();
+        }
+    }
+
+    // 设置三角形的VAO/VBO
+    {
         GLfloat vertices[] = {
             0.268f, 1.0f, 0.0f, // left
             3.732f, 1.0f, 0.0f, // right
             2.0f, 4.0f, 0.0f    // top
         };
-        // QVector2D vertices[3] = {
-        //     center + QVector2D(sideLength / 2.0f, -height / 3.0f),
-        //     center + QVector2D(-sideLength / 2.0f, -height / 3.0f),
-        //     center + QVector2D(0.0f, height * 2.0f / 3.0f)};
-        // 1. 绑定顶点数组对象
         m_VAO.create();
         m_VAO.bind();
-        // 2. 把顶点数组复制到缓冲中供OpenGL使用
         m_VBO.create();
         m_VBO.bind();
-        // 将顶点数据分配到VBO中，第一个参数为数据指针，第二个参数为数据的字节长度
         m_VBO.allocate(vertices, sizeof(vertices));
-        // 3. 设置顶点属性指针
-        m_program.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
-        m_program.enableAttributeArray(0);
+        m_program_triangle.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
+        m_program_triangle.enableAttributeArray(0);
+        m_VAO.release();
+        m_VBO.release();
     }
 
+    // 设置原点的VAO/VBO
+    if (1)
     {
-        GLfloat oringin[] = {
+        GLfloat origin[] = {
             0.0f, 0.0, 0.0f,
             1.0f, 0.0, 0.0f};
         m_VAO_origin.create();
         m_VAO_origin.bind();
         m_VBO_origin.create();
         m_VBO_origin.bind();
-        m_VBO_origin.allocate(oringin, sizeof(oringin));
-        m_program.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
-        m_program.enableAttributeArray(0);
+        m_VBO_origin.allocate(origin, sizeof(origin));
+        m_program_origin.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
+        m_program_origin.enableAttributeArray(0);
+        m_VAO_origin.release();
+        m_VBO_origin.release();
     }
 }
 
@@ -103,43 +122,44 @@ void Review_GLSL::paintGL()
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    m_program.bind();
-
-    // QMatrix4x4 view;
-    // view.scale(0.2);
-    // m_program.setUniformValue("view", view);
-
+    // 绘制三角形
+    m_program_triangle.bind();
     QMatrix4x4 view;
     view.lookAt(m_cameraPos, QVector3D(0.0f, 0.0f, 0.0f), QVector3D(0.0f, 1.0f, 0.0f));
     view = projection * view;
-    // 使用最新的投影矩阵
-    // m_program.setUniformValue("projection", m_projection);
-    m_program.setUniformValue("view", view);
+    m_program_triangle.setUniformValue("view", view);
+    // m_program_triangle.setUniformValue("projection", projection);
 
     QMatrix4x4 model;
-    // 计算自转矩阵 (绕Z轴顺时针旋转)
     model.translate(center.x(), center.y());   // 移动到中心点
     model.rotate(-m_angleSelf, 0, 0, 1);       // 绕自身中心顺时针旋转
     model.translate(-center.x(), -center.y()); // 移回原点
-    m_program.setUniformValue("model", model);
+    m_program_triangle.setUniformValue("model", model);
 
     QMatrix4x4 transform;
     transform.rotate(m_angleOrbit, 0, 0, 1); // 逆时针旋转
-    m_program.setUniformValue("transform", transform);
+    m_program_triangle.setUniformValue("transform", transform);
 
-    m_VAO.bind();
+    QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
     glDrawArrays(GL_TRIANGLES, 0, 3);
-    m_VAO_origin.bind();
-    glPointSize(15.0f);        // 这里的值可以根据需要调整
-    glEnable(GL_POINT_SMOOTH); // 启用点平滑
-    glDrawArrays(GL_POINTS, 0, 2);
-    m_program.release();
+    m_program_triangle.release();
+
+    // 绘制原点
+    m_program_origin.bind();
+    m_program_origin.setUniformValue("view", view);
+    m_program_origin.setUniformValue("projection", projection);
+
+    QOpenGLVertexArrayObject::Binder vaoOriginBinder(&m_VAO_origin);
+    glPointSize(15.0f);            // 这里的值可以根据需要调整
+    glEnable(GL_POINT_SMOOTH);     // 启用点平滑
+    glDrawArrays(GL_POINTS, 0, 2); // 注意这里只绘制一个点
+    m_program_origin.release();
 }
 
 void Review_GLSL::updateAngles()
 {
-    m_angleSelf += 1.0f;  // 每帧增加1度
-    m_angleOrbit += 0.5f; // 每帧增加0.5度
+    m_angleSelf += 2.0f;  // 每帧增加1度
+    m_angleOrbit += 1.0f; // 每帧增加0.5度
     if (m_angleSelf >= 360.0f)
         m_angleSelf -= 360.0f;
     if (m_angleOrbit >= 360.0f)

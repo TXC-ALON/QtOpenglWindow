@@ -3,7 +3,7 @@
 HelloTriangleIndexed::HelloTriangleIndexed(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
-      m_EBO(QOpenGLBuffer::IndexBuffer)
+      m_IBO(QOpenGLBuffer::IndexBuffer)
 {
 }
 
@@ -11,7 +11,7 @@ HelloTriangleIndexed::~HelloTriangleIndexed()
 {
     makeCurrent();
 
-    m_EBO.destroy();
+    m_IBO.destroy();
     m_VBO.destroy();
     m_VAO.destroy();
 
@@ -72,9 +72,9 @@ void HelloTriangleIndexed::initializeGL()
         m_VBO.bind();
         m_VBO.allocate(vertices, sizeof(vertices));
         // 3. 复制我们的索引数组到一个索引缓冲中，供OpenGL使用
-        m_EBO.create();
-        m_EBO.bind();
-        m_EBO.allocate(indices, sizeof(indices));
+        m_IBO.create();
+        m_IBO.bind();
+        m_IBO.allocate(indices, sizeof(indices));
         // 4. 设置顶点属性指针
         m_program.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
         m_program.enableAttributeArray(0);

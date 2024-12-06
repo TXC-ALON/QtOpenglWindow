@@ -53,12 +53,12 @@ void HelloTriangleExercise2::initializeGL()
             {
                 -0.9f, -0.5f, 0.0f, // left
                 -0.0f, -0.5f, 0.0f, // right
-                -0.9f, 0.5f, 0.0f,  // top
+                -0.45f, 0.5f, 0.0f, // top
             },
             {
                 0.0f, -0.5f, 0.0f, // left
                 0.9f, -0.5f, 0.0f, // right
-                0.9f, 0.5f, 0.0f   // top
+                0.45f, 0.5f, 0.0f  // top
             }};
 
         for (int i = 0; i < 2; ++i)

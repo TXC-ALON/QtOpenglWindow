@@ -3,6 +3,7 @@
 HelloTriangleExercise3::HelloTriangleExercise3(QWidget *parent)
     : GLWidget(parent)
 {
+    createDrawModeControl();
 }
 
 HelloTriangleExercise3::~HelloTriangleExercise3()
@@ -88,8 +89,7 @@ void HelloTriangleExercise3::resizeGL(int w, int h)
 
 void HelloTriangleExercise3::paintGL()
 {
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    init_paintGL();
 
     m_program[0].bind();
     m_VAO[0].bind();
@@ -100,4 +100,6 @@ void HelloTriangleExercise3::paintGL()
     glDrawArrays(GL_TRIANGLES, 0, 3);
     m_VAO[1].release();
     m_program[1].release();
+
+    end_paintGL();
 }

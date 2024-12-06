@@ -3,6 +3,7 @@
 HelloTriangleExercise2::HelloTriangleExercise2(QWidget *parent)
     : GLWidget(parent)
 {
+    createDrawModeControl();
 }
 
 HelloTriangleExercise2::~HelloTriangleExercise2()
@@ -84,13 +85,12 @@ void HelloTriangleExercise2::resizeGL(int w, int h)
 
 void HelloTriangleExercise2::paintGL()
 {
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
-
+    init_paintGL();
     m_program.bind();
     QOpenGLVertexArrayObject::Binder vaoBinder0(&m_VAO[0]);
     glDrawArrays(GL_TRIANGLES, 0, 3);
     QOpenGLVertexArrayObject::Binder vaoBinder1(&m_VAO[1]);
     glDrawArrays(GL_TRIANGLES, 0, 3);
     m_program.release();
+    end_paintGL();
 }

@@ -5,6 +5,7 @@ HelloTriangleIndexed::HelloTriangleIndexed(QWidget *parent)
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_IBO(QOpenGLBuffer::IndexBuffer)
 {
+    createDrawModeControl();
 }
 
 HelloTriangleIndexed::~HelloTriangleIndexed()
@@ -88,11 +89,10 @@ void HelloTriangleIndexed::resizeGL(int w, int h)
 
 void HelloTriangleIndexed::paintGL()
 {
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
-
+    init_paintGL();
     m_program.bind();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     m_program.release();
+    end_paintGL();
 }

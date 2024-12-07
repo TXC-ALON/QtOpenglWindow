@@ -4,6 +4,22 @@ Textures::Textures(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer)
 {
+    QPushButton *button1 = new QPushButton("Texture awesomeface", this);
+    button1->setProperty("textureId", 0); // 设置纹理ID
+
+    QPushButton *button2 = new QPushButton("Texture container", this);
+    button2->setProperty("textureId", 1); // 设置纹理ID
+
+    QPushButton *button3 = new QPushButton("Texture wall", this);
+    button3->setProperty("textureId", 2); // 设置纹理ID
+
+    button1->setGeometry(10, 10, 150, 30);
+    button2->setGeometry(10, 50, 150, 30);
+    button3->setGeometry(10, 90, 150, 30);
+
+    connect(button1, &QPushButton::clicked, this, &Textures::selectTexture);
+    connect(button2, &QPushButton::clicked, this, &Textures::selectTexture);
+    connect(button3, &QPushButton::clicked, this, &Textures::selectTexture);
 }
 
 Textures::~Textures()
@@ -14,6 +30,7 @@ Textures::~Textures()
     m_VAO.destroy();
     m_texture[0]->destroy();
     m_texture[1]->destroy();
+    m_texture[2]->destroy();
 
     doneCurrent();
 }
@@ -52,10 +69,10 @@ void Textures::initializeGL()
         // 2D rect
         GLfloat vertices[] = {
             // 位置              // 颜色               //纹理坐标
-            0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f,  // 右下
-            -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, // 左下
-            -0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f,  // 左下
-            0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f,   // 右上
+            0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f,   // 右上
+            0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,  // 右下
+            -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, // 左下
+            -0.5f, 0.5f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f   // 左上
         };
         // 1. 绑定顶点数组对象
         m_VAO.create();
@@ -78,7 +95,9 @@ void Textures::initializeGL()
     // texture
     m_texture[0] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/awesomeface.png").mirrored());
     m_texture[1] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/container.jpg").mirrored());
-    for (int i = 0; i < 2; ++i)
+    m_texture[2] = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/wall.jpg").mirrored());
+
+    for (int i = 0; i < 3; ++i)
     {
         m_texture[i]->create();
         // 纹理环绕方式
@@ -103,13 +122,28 @@ void Textures::paintGL()
     glClear(GL_COLOR_BUFFER_BIT);
 
     m_program.bind();
-    m_texture[0]->bind(0);
-    m_program.setUniformValue("texture1", 0);
-    m_texture[1]->bind(1);
-    m_program.setUniformValue("texture2", 1);
+    if (currentTextureIndex >= 0 && currentTextureIndex < 3)
+    {
+        m_texture[currentTextureIndex]->bind();
+        m_program.setUniformValue("texture_set", 0);
+    }
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
     glDrawArrays(GL_TRIANGLE_FAN, 0, 4); // GL_POLYGON在3.x版本已弃用
     m_texture[0]->release();
     m_texture[1]->release();
+    m_texture[2]->release();
+
     m_program.release();
+}
+
+void Textures::selectTexture()
+{
+    QObject *senderObj = sender(); // 获取发送信号的对象
+    if (QPushButton *button = qobject_cast<QPushButton *>(senderObj))
+    {
+        // 读取按钮属性作为纹理索引
+        currentTextureIndex = button->property("textureId").toInt();
+        // 请求重绘
+        update();
+    }
 }

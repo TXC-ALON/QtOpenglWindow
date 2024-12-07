@@ -11,6 +11,8 @@
 
         <file>Resources/shaders/01_04_texture/textures.frag</file>
         <file>Resources/shaders/01_04_texture/textures.vert</file>
+        <file>Resources/shaders/01_04_texture/textures_widget.frag</file>
+        <file>Resources/shaders/01_04_texture/textures_widget.vert</file>
         <file>Resources/shaders/01_04_texture/textures_exercise2.frag</file>
         <file>Resources/shaders/01_04_texture/textures_exercise2.vert</file>
         <file>Resources/shaders/01_04_texture/textures_exercise4.frag</file>
@@ -27,10 +29,12 @@
         <file>Resources/shaders/01_08_review/review_glsl.vert</file>  
         <file>Resources/shaders/01_08_review/origin.frag</file>
         <file>Resources/shaders/01_08_review/origin.vert</file>  
-        <file>Resources/shaders/textures.frag</file>
-        <file>Resources/shaders/textures.vert</file>
+
         <file>Resources/textures/container.jpg</file>
         <file>Resources/textures/awesomeface.png</file>
+        <file>Resources/textures/wall.jpg</file>
+
+
 
         <file>Resources/software/OpenglWindow.ico</file>
 

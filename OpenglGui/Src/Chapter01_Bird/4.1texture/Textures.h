@@ -16,6 +16,7 @@ class Textures : public GLWidget
 public:
     Q_INVOKABLE Textures(QWidget *parent = nullptr);
     ~Textures();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
@@ -27,7 +28,9 @@ private:
 
     QOpenGLShaderProgram m_program;
 
-    std::unique_ptr<QOpenGLTexture> m_texture[2];
+    std::unique_ptr<QOpenGLTexture> m_texture[3];
+    int currentTextureIndex = 0;
+    void selectTexture();
 };
 
 #endif // TEXTURES_H

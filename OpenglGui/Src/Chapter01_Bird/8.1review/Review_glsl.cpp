@@ -31,7 +31,7 @@ void Review_GLSL::initializeGL()
         return;
     }
     initializeOpenGLFunctions();
-    m_cameraPos = QVector3D(0.0f, 0.0f, 25.0f);
+    m_cameraPos = QVector3D(0.0f, 0.0f, 15.0f);
 
     // 初始化三角形的着色器程序
     {
@@ -76,17 +76,21 @@ void Review_GLSL::initializeGL()
     // 设置三角形的VAO/VBO
     {
         GLfloat vertices[] = {
-            0.268f, 1.0f, 0.0f, // left
-            3.732f, 1.0f, 0.0f, // right
-            2.0f, 4.0f, 0.0f    // top
+            0.268f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0, // left
+            3.732f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 2.0, // right
+            2.0f, 4.0f, 0.0f, 0.0f, 0.0f, 1.0f, 3.0    // top
         };
         m_VAO.create();
         m_VAO.bind();
         m_VBO.create();
         m_VBO.bind();
         m_VBO.allocate(vertices, sizeof(vertices));
-        m_program_triangle.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
+        m_program_triangle.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 7);
         m_program_triangle.enableAttributeArray(0);
+        m_program_triangle.setAttributeBuffer(1, GL_FLOAT, sizeof(GLfloat) * 3, 3, sizeof(GLfloat) * 7);
+        m_program_triangle.enableAttributeArray(1);
+        m_program_triangle.setAttributeBuffer(2, GL_FLOAT, sizeof(GLfloat) * 3, 1, sizeof(GLfloat) * 7);
+        m_program_triangle.enableAttributeArray(2);
         m_VAO.release();
         m_VBO.release();
     }
@@ -121,9 +125,9 @@ void Review_GLSL::paintGL()
 {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
-
     // 绘制三角形
     m_program_triangle.bind();
+    m_program_triangle.setUniformValue("time", time);
     QMatrix4x4 view;
     view.lookAt(m_cameraPos, QVector3D(0.0f, 0.0f, 0.0f), QVector3D(0.0f, 1.0f, 0.0f));
     view = projection * view;
@@ -164,5 +168,7 @@ void Review_GLSL::updateAngles()
         m_angleSelf -= 360.0f;
     if (m_angleOrbit >= 360.0f)
         m_angleOrbit -= 360.0f;
+    time += 0.016f;
+    // qDebug() << "time is " << time;
     update(); // 触发重绘
 }

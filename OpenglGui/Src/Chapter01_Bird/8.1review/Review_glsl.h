@@ -30,6 +30,7 @@ private:
     QOpenGLShaderProgram m_program_origin;
 
     QTimer m_timer;
+    float time = 0;
     float m_angleSelf;  // 自转角度
     float m_angleOrbit; // 公转角度
     void updateAngles();

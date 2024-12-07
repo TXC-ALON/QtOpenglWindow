@@ -17,6 +17,7 @@ class ShadersInterpolation : public GLWidget
 public:
     Q_INVOKABLE ShadersInterpolation(QWidget *parent = nullptr);
     ~ShadersInterpolation();
+
 protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
@@ -32,6 +33,7 @@ private:
     QOpenGLShaderProgram m_program[2];
 
     QTimer m_timer;
+    double time = 0;
     double randomDouble = 0.0;
 };
 

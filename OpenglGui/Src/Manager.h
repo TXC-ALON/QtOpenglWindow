@@ -8,12 +8,13 @@
 #include <QDir>
 #include <QSettings>
 #include <iostream>
-#include "Chapter_headers.h"
 
 #include <QObject>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QDebug>
+
+#include "Chapter_headers.h"
 class MainWindow;
 class Manager : public QObject
 {

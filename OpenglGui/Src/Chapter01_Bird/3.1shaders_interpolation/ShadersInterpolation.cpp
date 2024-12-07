@@ -106,7 +106,7 @@ void ShadersInterpolation::initializeGL()
         m_program[1].enableAttributeArray(1);
     }
 
-    m_timer.start(500);
+    m_timer.start(50);
     connect(&m_timer, &QTimer::timeout, this, &ShadersInterpolation::handleTimeout);
 }
 
@@ -124,9 +124,10 @@ void ShadersInterpolation::paintGL()
     // 更新uniform颜色
     QRandomGenerator *randomGenerator = QRandomGenerator::global();
     randomDouble = randomGenerator->generateDouble();
-    float greenValue = sin(randomDouble * 2 * M_PI) / 2.0 + 0.5;
+    // float greenValue = sin(randomDouble * 2 * M_PI) / 2.0 + 0.5;
+    float greenValue = sin(time) / 2.0f + 0.5f;
     // float greenValue = std::sin(randomDouble) / 2.0 + 0.5;
-    qDebug() << greenValue;
+    //  qDebug() << greenValue;
     m_program[0].setUniformValue("uColor", 0.0, greenValue, 0.0, 1.0);
     m_VAO[0].bind();
     glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -140,5 +141,6 @@ void ShadersInterpolation::paintGL()
 
 void ShadersInterpolation::handleTimeout()
 {
+    time += 0.2;
     update();
 }

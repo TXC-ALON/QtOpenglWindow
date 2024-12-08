@@ -1,6 +1,6 @@
 #pragma once
 #include "glDockWidget.h"
-#include "ShadersInterpolation.h"
+class ShadersInterpolation;
 namespace Ui
 {
     class helloshaders;

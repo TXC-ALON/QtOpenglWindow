@@ -3,7 +3,7 @@
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
-
+#include "Transformations.h"
 TransformationsDockWidget::TransformationsDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

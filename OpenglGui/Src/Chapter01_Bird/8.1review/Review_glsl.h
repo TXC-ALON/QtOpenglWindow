@@ -16,9 +16,9 @@ public:
     ~Review_GLSL();
 
 protected:
-    virtual void initializeGL() override;
-    virtual void resizeGL(int w, int h) override;
-    virtual void paintGL() override;
+    void custom_initializeGL() override;
+    void custom_resizeGL(int w, int h) override;
+    void custom_paintGL() override;
 
 private:
     QOpenGLVertexArrayObject m_VAO;

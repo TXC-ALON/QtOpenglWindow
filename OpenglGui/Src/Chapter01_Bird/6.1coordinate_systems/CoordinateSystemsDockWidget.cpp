@@ -3,7 +3,9 @@
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
-
+#include "CoordinateSystems.h"
+#include "CoordinateSystemsDepth.h"
+#include "CoordinateSystemsExercise.h"
 CoordinateSystemsDockWidget::CoordinateSystemsDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

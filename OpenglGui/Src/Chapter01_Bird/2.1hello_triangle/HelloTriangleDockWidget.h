@@ -1,10 +1,11 @@
 #pragma once
 #include "glDockWidget.h"
-#include "HelloTriangle.h"
-#include "HelloTriangleIndexed.h"
-#include "HelloTriangleExercise1.h"
-#include "HelloTriangleExercise2.h"
-#include "HelloTriangleExercise3.h"
+
+class HelloTriangle;
+class HelloTriangleIndexed;
+class HelloTriangleExercise1;
+class HelloTriangleExercise2;
+class HelloTriangleExercise3;
 
 class HelloTriangleDockWidget : public glDockWidget
 {

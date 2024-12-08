@@ -5,8 +5,8 @@
 #include <QObject>
 #include "glDockWidget.h"
 // 这里是变换加入的地方
-#include "Review_glsl.h"
 
+class Review_GLSL;
 class ReviewDockWidget : public glDockWidget
 {
     Q_OBJECT

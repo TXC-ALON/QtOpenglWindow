@@ -1,10 +1,11 @@
 #pragma once
 #include "glDockWidget.h"
-#include "Textures.h"
-#include "TextureWidget.h"
-#include "TexturesExercise2.h"
-#include "TexturesExercise3.h"
-#include "TexturesExercise4.h"
+
+class Textures;
+class TextureWidget;
+class TexturesExercise2;
+class TexturesExercise3;
+class TexturesExercise4;
 
 class TextureDockWidget : public glDockWidget
 {

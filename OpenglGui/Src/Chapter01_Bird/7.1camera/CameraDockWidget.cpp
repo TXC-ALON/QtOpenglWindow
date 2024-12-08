@@ -4,6 +4,10 @@
 #include <QLabel>
 #include <Manager.h>
 
+#include "CameraCircle.h"
+#include "CameraInteract.h"
+#include "CameraClass.h"
+
 CameraDockWidget::CameraDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

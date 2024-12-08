@@ -1,7 +1,8 @@
-#include "ShadersDockWidget.h"
 
 #include <iostream>
 #include <Manager.h>
+#include "ShadersDockWidget.h"
+#include "ShadersInterpolation.h"
 
 ShadersDockWidget::ShadersDockWidget(QWidget *parent)
     : glDockWidget(parent)

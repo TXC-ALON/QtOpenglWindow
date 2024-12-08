@@ -3,7 +3,11 @@
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
-
+#include "Textures.h"
+#include "TextureWidget.h"
+#include "TexturesExercise2.h"
+#include "TexturesExercise3.h"
+#include "TexturesExercise4.h"
 TextureDockWidget::TextureDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

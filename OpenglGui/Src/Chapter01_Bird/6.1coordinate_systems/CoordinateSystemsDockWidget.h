@@ -1,9 +1,9 @@
 #pragma once
 
-#include "CoordinateSystems.h"
-#include "CoordinateSystemsDepth.h"
-#include "CoordinateSystemsExercise.h"
 #include "glDockWidget.h"
+class CoordinateSystems;
+class CoordinateSystemsDepth;
+class CoordinateSystemsExercise;
 
 class CoordinateSystemsDockWidget : public glDockWidget
 {

@@ -9,7 +9,9 @@
 #include <QSlider>
 #include <QLabel>
 #include <QDebug>
+#include <QTime>
 #include <QTimer>
+#include <QElapsedTimer>
 enum DrawMode
 {
     PointMode,
@@ -32,11 +34,15 @@ private slots:
     void setDrawMode(DrawMode mode);
 
 protected:
-    virtual void initializeGL() {};
-    virtual void resizeGL(int w, int h) {};
-    virtual void paintGL() {};
-    virtual void init_paintGL();
-    virtual void end_paintGL();
+    void initializeGL() override;
+    void resizeGL(int w, int h) override;
+    void paintGL() override;
+
+    virtual void custom_initializeGL();
+    virtual void custom_resizeGL(int w, int h);
+    virtual void custom_paintGL();
+    void init_paintGL();
+    void end_paintGL();
 
 private:
     DrawMode currentDrawMode;

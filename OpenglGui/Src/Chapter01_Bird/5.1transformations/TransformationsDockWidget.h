@@ -1,7 +1,7 @@
 #pragma once
 #include "glDockWidget.h"
-#include "Transformations.h"
 
+class Transformations;
 class TransformationsDockWidget : public glDockWidget
 {
     Q_OBJECT

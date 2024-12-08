@@ -3,7 +3,7 @@
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
-
+#include "Review_glsl.h"
 ReviewDockWidget::ReviewDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

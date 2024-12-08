@@ -18,10 +18,12 @@ class CameraClass : public GLWidget
 public:
     Q_INVOKABLE CameraClass(QWidget *parent = nullptr);
     ~CameraClass();
+
 protected:
-    virtual void initializeGL() override;
-    virtual void resizeGL(int w, int h) override;
-    virtual void paintGL() override;
+    void custom_initializeGL() override;
+    void custom_resizeGL(int w, int h) override;
+    // void paintGL() override;
+    void custom_paintGL() override;
 
     virtual bool event(QEvent *e) override;
 

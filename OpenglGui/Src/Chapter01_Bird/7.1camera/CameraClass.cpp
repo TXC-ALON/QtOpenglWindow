@@ -22,7 +22,7 @@ CameraClass::~CameraClass()
     doneCurrent();
 }
 
-void CameraClass::initializeGL()
+void CameraClass::custom_initializeGL()
 {
     if (!context())
     {
@@ -154,16 +154,16 @@ void CameraClass::initializeGL()
     m_camera.init();
 }
 
-void CameraClass::resizeGL(int w, int h)
+void CameraClass::custom_resizeGL(int w, int h)
 {
     glViewport(0, 0, w, h);
 }
 
-void CameraClass::paintGL()
+void CameraClass::custom_paintGL()
 {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
+    glEnable(GL_DEPTH_TEST);
     m_program.bind();
     m_texture[0]->bind(0);
     m_program.setUniformValue("texture1", 0);

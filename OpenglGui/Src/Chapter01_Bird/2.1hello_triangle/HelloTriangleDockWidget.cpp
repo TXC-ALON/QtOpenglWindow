@@ -1,8 +1,13 @@
-#include "HelloTriangleDockWidget.h"
 #include <QToolBox>
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
+#include "HelloTriangleDockWidget.h"
+#include "HelloTriangle.h"
+#include "HelloTriangleIndexed.h"
+#include "HelloTriangleExercise1.h"
+#include "HelloTriangleExercise2.h"
+#include "HelloTriangleExercise3.h"
 HelloTriangleDockWidget::HelloTriangleDockWidget(QWidget *parent)
     : glDockWidget(parent)
 {

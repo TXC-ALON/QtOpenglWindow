@@ -71,11 +71,9 @@ void HelloTriangle::resizeGL(int w, int h)
     glViewport(0, 0, w, h);
 }
 
-void HelloTriangle::paintGL()
+void HelloTriangle::custom_paintGL()
 {
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
-
+    init_paintGL();
     m_program.bind();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
     glDrawArrays(GL_TRIANGLES, 0, 3);

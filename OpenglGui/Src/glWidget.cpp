@@ -51,6 +51,29 @@ void GLWidget::createDrawModeControl()
     connect(DrawMode_buttons[2], &QPushButton::clicked, this, [this]()
             { this->setDrawMode(DrawMode::FillMode); });
 }
+
+void GLWidget::initializeGL()
+{
+    custom_initializeGL();
+}
+
+void GLWidget::resizeGL(int w, int h)
+{
+    custom_resizeGL(w, h);
+}
+void GLWidget::paintGL()
+{
+    custom_paintGL();
+}
+void GLWidget::custom_initializeGL()
+{
+}
+void GLWidget::custom_resizeGL(int w, int h)
+{
+}
+void GLWidget::custom_paintGL()
+{
+}
 void GLWidget::init_paintGL()
 {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);

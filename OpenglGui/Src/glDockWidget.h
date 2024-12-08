@@ -4,7 +4,7 @@
 #include <QToolBox>
 #include "glWidget.h"
 #include "ui_glDockWidget.h"
-#include < iostream>
+#include <iostream>
 namespace Ui
 {
     class glDockWidget;

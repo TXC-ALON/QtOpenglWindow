@@ -23,7 +23,7 @@ Review_GLSL::~Review_GLSL()
     doneCurrent();
 }
 
-void Review_GLSL::initializeGL()
+void Review_GLSL::custom_initializeGL()
 {
     if (!context())
     {
@@ -114,7 +114,7 @@ void Review_GLSL::initializeGL()
     }
 }
 
-void Review_GLSL::resizeGL(int w, int h)
+void Review_GLSL::custom_resizeGL(int w, int h)
 {
     qDebug() << "w is" << w << ",h is" << h;
     glViewport(0, 0, w, h);
@@ -122,7 +122,7 @@ void Review_GLSL::resizeGL(int w, int h)
     projection.perspective(45.0f, w / static_cast<float>(h ? h : 1), 0.1f, 100.0f);
 }
 
-void Review_GLSL::paintGL()
+void Review_GLSL::custom_paintGL()
 {
     init_paintGL();
     // 绘制三角形

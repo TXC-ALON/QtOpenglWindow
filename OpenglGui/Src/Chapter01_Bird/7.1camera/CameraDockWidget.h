@@ -1,9 +1,9 @@
 #pragma once
 
 #include "glDockWidget.h"
-#include "CameraCircle.h"
-#include "CameraInteract.h"
-#include "CameraClass.h"
+class CameraCircle;
+class CameraInteract;
+class CameraClass;
 
 class CameraDockWidget : public glDockWidget
 {

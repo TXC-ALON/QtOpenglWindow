@@ -12,7 +12,6 @@
 #include <iostream>
 #include "Chapter_headers.h"
 #include <Manager.h>
-using namespace Qt::StringLiterals;
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent),
                                           ui(new Ui::MainWindow)

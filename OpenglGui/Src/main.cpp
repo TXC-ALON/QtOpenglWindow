@@ -3,7 +3,8 @@
 #include <QCommandLineParser>
 #include <QMessageBox>
 #include <iostream>
-using namespace Qt::StringLiterals;
+#include "glm/glm.hpp"
+#include "glm/gtc/matrix_transform.hpp"
 
 int main(int argc, char *argv[])
 {

@@ -6,6 +6,7 @@ Review_GLSL::Review_GLSL(QWidget *parent)
       m_angleSelf(0.0f), m_angleOrbit(0.0f)
 
 {
+    createDrawModeControl();
     connect(&m_timer, &QTimer::timeout, this, &Review_GLSL::updateAngles);
     m_timer.start(16); // 每秒大约60次更新}
 }
@@ -123,8 +124,7 @@ void Review_GLSL::resizeGL(int w, int h)
 
 void Review_GLSL::paintGL()
 {
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    init_paintGL();
     // 绘制三角形
     m_program_triangle.bind();
     m_program_triangle.setUniformValue("time", time);
@@ -158,6 +158,7 @@ void Review_GLSL::paintGL()
     glEnable(GL_POINT_SMOOTH);     // 启用点平滑
     glDrawArrays(GL_POINTS, 0, 2); // 注意这里只绘制一个点
     m_program_origin.release();
+    end_paintGL();
 }
 
 void Review_GLSL::updateAngles()

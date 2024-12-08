@@ -25,6 +25,9 @@ SET(SRC
 	Src/glWidget.cpp
 	Src/glDockWidget.h
 	Src/glDockWidget.cpp
+	Src/Utils_Widget.h
+	Src/Utils_Widget.cpp
+
 
 	#第一章 入门
 	#2.1 三角形triangle

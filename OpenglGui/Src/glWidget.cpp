@@ -1,6 +1,6 @@
 #include "GLWidget.h"
 #include <QtWidgets>
-
+#include "Utils_Widget.h"
 GLWidget::GLWidget(QWidget *parent) : QOpenGLWidget(parent), currentDrawMode(FillMode)
 
 {
@@ -40,19 +40,15 @@ void GLWidget::setDrawMode(DrawMode mode)
 }
 void GLWidget::createDrawModeControl()
 {
-    QPushButton *pointButton = new QPushButton("Point Mode", this);
-    QPushButton *wireframeButton = new QPushButton("Wireframe Mode", this);
-    QPushButton *fillButton = new QPushButton("Fill Mode", this);
-    // 创建一个垂直布局
-    pointButton->setGeometry(10, 10, 120, 30);
-    wireframeButton->setGeometry(10, 50, 120, 30);
-    fillButton->setGeometry(10, 90, 120, 30);
-
-    connect(pointButton, &QPushButton::clicked, this, [this]()
+    QStringList buttomlist = {"pb_Point Mode", "pb_Wireframe Mode", "pb_Fill Mode"};
+    QStringList buttom_name_list = {"Point Mode", "Wireframe Mode", "Fill Mode"};
+    QList<QPushButton *> DrawMode_buttons;
+    QWidget *control_draw = createButtomsControl(this, buttomlist, buttom_name_list, DrawMode_buttons);
+    connect(DrawMode_buttons[0], &QPushButton::clicked, this, [this]()
             { this->setDrawMode(DrawMode::PointMode); });
-    connect(wireframeButton, &QPushButton::clicked, this, [this]()
+    connect(DrawMode_buttons[1], &QPushButton::clicked, this, [this]()
             { this->setDrawMode(DrawMode::WireframeMode); });
-    connect(fillButton, &QPushButton::clicked, this, [this]()
+    connect(DrawMode_buttons[2], &QPushButton::clicked, this, [this]()
             { this->setDrawMode(DrawMode::FillMode); });
 }
 void GLWidget::init_paintGL()

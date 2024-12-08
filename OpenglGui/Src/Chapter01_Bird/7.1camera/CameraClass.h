@@ -11,7 +11,7 @@
 #include <QTimer>
 #include <CameraUtil.h>
 #include "glWidget.h"
-
+#include <QElapsedTimer>
 class CameraClass : public GLWidget
 {
     Q_OBJECT
@@ -26,6 +26,10 @@ protected:
     void custom_paintGL() override;
 
     virtual bool event(QEvent *e) override;
+    void mupdate()
+    {
+        this->update();
+    }
 
 private:
     QOpenGLVertexArrayObject m_VAO;
@@ -41,6 +45,13 @@ private:
     QMatrix4x4 m_projection;
 
     CameraUtil m_camera;
+
+private:
+    QElapsedTimer timer;   // 用于计算帧率
+    QTimer *refreshTimer;  // 定时器，用于定期刷新画面
+    int frameCount;        // 记录帧数
+    double fps;            // 当前帧率
+    qint64 lastUpdateTime; // 上一次计算帧率的时间戳
 };
 
 #endif // CAMERACLASS_H

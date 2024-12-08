@@ -6,8 +6,14 @@
 CameraClass::CameraClass(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
-      m_camera(this)
+      m_camera(this), frameCount(0), fps(0.0), lastUpdateTime(0)
 {
+    timer.start(); // 启动计时器
+
+    // 初始化定时器
+    refreshTimer = new QTimer(this);
+    // connect(refreshTimer, &QTimer::timeout, this, &CameraClass::mupdate);
+    refreshTimer->start(16); // 每 16 毫秒触发一次，约等于 60 FPS
 }
 
 CameraClass::~CameraClass()
@@ -185,6 +191,24 @@ void CameraClass::custom_paintGL()
     m_texture[0]->release();
     m_texture[1]->release();
     m_program.release();
+
+    // 累计帧数
+    frameCount++;
+
+    // 获取当前时间
+    qint64 currentTime = timer.elapsed();
+
+    // 每 0.1 秒计算一次帧率
+    if (currentTime - lastUpdateTime >= 100)
+    { // 100 毫秒
+        qint64 elapsedTime = currentTime - lastUpdateTime;
+        fps = frameCount * 1000.0 / elapsedTime; // 计算帧率
+        frameCount = 0;                          // 重置帧计数
+        lastUpdateTime = currentTime;            // 更新时间戳
+
+        // 输出帧率到控制台（可选）
+        qDebug() << "FPS:" << fps;
+    }
 }
 
 bool CameraClass::event(QEvent *e)

@@ -7,6 +7,8 @@
 // 这里是变换加入的地方
 
 class Review_GLSL;
+class Review_Camera;
+
 class ReviewDockWidget : public glDockWidget
 {
     Q_OBJECT
@@ -22,5 +24,8 @@ private:
 
 public:
     Review_GLSL *pReview_GLSL = nullptr;
+    Review_Camera *pReview_Camera = nullptr;
+
     void pb_Review_GLSL_clicked();
+    void pb_Review_Camera_clicked();
 };

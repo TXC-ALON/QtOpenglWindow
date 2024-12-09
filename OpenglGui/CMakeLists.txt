@@ -91,7 +91,10 @@ SET(SRC
 	Src/Chapter01_Bird/8.1review/ReviewDockWidget.cpp
 	Src/Chapter01_Bird/8.1review/Review_glsl.h
 	Src/Chapter01_Bird/8.1review/Review_glsl.cpp
+	Src/Chapter01_Bird/8.1review/Review_camera.h
+	Src/Chapter01_Bird/8.1review/Review_camera.cpp
 
+	
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

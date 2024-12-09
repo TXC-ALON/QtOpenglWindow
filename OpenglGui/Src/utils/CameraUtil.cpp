@@ -23,6 +23,7 @@ CameraUtil::CameraUtil(QWidget *widget)
     m_keyMap[DISABLE] = Qt::Key_Q;
     m_keyMap[ENABLE] = Qt::Key_E;
     m_keyMap[RESET] = Qt::Key_C;
+    m_keyMap[SEE] = Qt::Key_P;
 }
 
 void CameraUtil::init()
@@ -52,6 +53,46 @@ void CameraUtil::reset()
     calculateCameraDirection();
     printParameters();
     // calculateViewMatrix();
+    m_widget->update();
+}
+void CameraUtil::See_origin()
+{
+    // 设置相机位置到 (10, 10, 10)
+    m_cameraPos = QVector3D(8, 8, 8);
+
+    // 计算从当前位置看向原点 (0, 0, 0) 的方向向量
+    QVector3D target = QVector3D(0.0, 0.0, 0.0);
+    m_cameraDirection = (target - m_cameraPos).normalized();
+
+    // 更新 yaw 和 pitch 以匹配新的方向向量
+    // 注意：这里我们假设你想要保持 up 向量为 (0, 1, 0)，因此我们只根据 xz 平面的角度来计算 yaw，
+    // 而 pitch 将是新方向向量与水平面之间的角度。
+    // if (qFuzzyCompare(m_cameraDirection.x(), 0.0f) && qFuzzyCompare(m_cameraDirection.z(), 0.0f))
+    // {
+    //     m_yaw = m_pitch > 0 ? 90.0 : -90.0; // 当 lookAt y 轴时
+    // }
+    // else
+    // {
+    //     m_yaw = qRadiansToDegrees(qAtan2(m_cameraDirection.z(), m_cameraDirection.x())) - 90.0;
+    // }
+    // m_pitch = qRadiansToDegrees(qAsin(m_cameraDirection.y()));
+
+    // // 确保 pitch 在约束范围内
+    // if (m_isPitchConstrained)
+    // {
+    //     if (m_pitch > 89.0f)
+    //         m_pitch = 89.0f;
+    //     else if (m_pitch < -89.0f)
+    //         m_pitch = -89.0f;
+    // }
+
+    // 更新视图矩阵
+    calculateViewMatrix();
+
+    // 打印参数以便调试
+    // printParameters();
+
+    // 强制刷新 widget 以应用更改
     m_widget->update();
 }
 void CameraUtil::printParameters()
@@ -333,7 +374,13 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
     // 重置摄像机
     if (m_pressedKeys.contains(m_keyMap[RESET]))
     {
+        qDebug() << "Camera reset";
         this->reset();
+    }
+    if (m_pressedKeys.contains(m_keyMap[SEE]))
+    {
+        qDebug() << "Camera See_origin";
+        this->See_origin();
     }
 
     m_widget->update();

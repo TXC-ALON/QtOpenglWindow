@@ -23,12 +23,14 @@ public:
         RIGHT,
         DISABLE,
         ENABLE,
-        RESET
+        RESET,
+        SEE
     };
     CameraUtil(QWidget *widget);
     // 初始化
     void init();
     void reset();
+    void See_origin();
     // 处理事件
     void handle(QEvent *event);
     // 设置按键响应

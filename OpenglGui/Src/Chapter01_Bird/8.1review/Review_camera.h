@@ -51,4 +51,17 @@ private:
     int frameCount;        // 记录帧数
     double fps;            // 当前帧率
     qint64 lastUpdateTime; // 上一次计算帧率的时间戳
+private:
+    // 绘制坐标轴
+    void drawAxes(QMatrix4x4 mvp);
+    void initializeAxes();
+
+    QOpenGLShaderProgram m_program_Axe;
+    QOpenGLVertexArrayObject m_VAO_Axe;
+    QOpenGLBuffer m_VBO_Axe;
+    // // 绘制视觉点
+    // void drawViewPoint();
+
+    // // 绘制相机点
+    // void drawCameraPoint();
 };

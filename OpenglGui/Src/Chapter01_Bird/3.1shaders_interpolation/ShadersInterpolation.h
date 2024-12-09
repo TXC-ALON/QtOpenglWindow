@@ -29,7 +29,6 @@ private:
 private:
     QOpenGLVertexArrayObject m_VAO[2];
     QOpenGLBuffer m_VBO[2];
-
     QOpenGLShaderProgram m_program[2];
 
     QTimer m_timer;

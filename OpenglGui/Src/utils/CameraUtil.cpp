@@ -132,7 +132,7 @@ void CameraUtil::handle(QEvent *event)
     {
         m_lastMousePos = m_widget->geometry().center();
         QCursor::setPos(m_widget->mapToGlobal(m_lastMousePos)); // 鼠标在中间
-        m_widget->setCursor(Qt::BlankCursor);                   // 鼠标不可见
+        // m_widget->setCursor(Qt::BlankCursor);                   // 鼠标不可见
         m_widget->setMouseTracking(true);
         break;
     }
@@ -254,8 +254,8 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
     // 更新欧拉角
     m_yaw += offsetX;
     m_pitch += offsetY;
-    qDebug() << "1 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
-    qDebug() << "1 offsetX = " << offsetX << ", offsetY = " << offsetY;
+    // qDebug() << "1 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
+    // qDebug() << "1 offsetX = " << offsetX << ", offsetY = " << offsetY;
 
     if (m_isPitchConstrained)
     {
@@ -269,7 +269,7 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
             m_pitch = -1.55;
         }
     }
-    qDebug() << "2 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
+    // qDebug() << "2 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
 
     calculateCameraDirection();
 
@@ -356,4 +356,6 @@ void CameraUtil::calculateViewMatrix()
 {
     m_view.setToIdentity();
     m_view.lookAt(m_cameraPos, m_cameraPos + m_cameraDirection, m_cameraUp);
+    // 如下设置,则相机一直凝视着原点
+    //    m_view.lookAt(m_cameraPos, QVector3D(0, 0, 0), m_cameraUp);
 }

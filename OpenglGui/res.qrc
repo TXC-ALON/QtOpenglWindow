@@ -29,6 +29,8 @@
         <file>Resources/shaders/01_08_review/review_glsl.vert</file>  
         <file>Resources/shaders/01_08_review/origin.frag</file>
         <file>Resources/shaders/01_08_review/origin.vert</file>  
+        <file>Resources/shaders/01_08_review/review_axes.frag</file>
+        <file>Resources/shaders/01_08_review/review_axes.vert</file>
 
         <file>Resources/textures/container.jpg</file>
         <file>Resources/textures/awesomeface.png</file>

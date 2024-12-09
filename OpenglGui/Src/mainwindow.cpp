@@ -43,3 +43,15 @@ void MainWindow::connectSignals(QWidget *widget)
     connect(ui->pb_camera, &QPushButton::clicked, Manager::get_instance(), &Manager::camera_dockwidget);
     connect(ui->pb_review, &QPushButton::clicked, Manager::get_instance(), &Manager::review_dockwidget);
 }
+
+void MainWindow::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Escape)
+    {
+        this->close(); // 关闭窗口
+    }
+    else
+    {
+        QMainWindow::keyPressEvent(event); // 调用基类的事件处理函数
+    }
+}

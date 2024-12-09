@@ -23,11 +23,11 @@ public:
     std::unique_ptr<Ui::MainWindow> ui;
 
 private:
+    void keyPressEvent(QKeyEvent *event);
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
 private slots:
-
 };
 
 #endif // MAINWINDOW_H

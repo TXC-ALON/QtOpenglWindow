@@ -1,14 +1,24 @@
 #include "GLWidget.h"
 #include <QtWidgets>
 #include "Utils_Widget.h"
-GLWidget::GLWidget(QWidget *parent) : QOpenGLWidget(parent), currentDrawMode(FillMode)
+GLWidget::GLWidget(QWidget *parent)
+    : QOpenGLWidget(parent),
+      currentDrawMode(FillMode),
+      frameCount(0),
+      fps(0.0),
+      lastUpdateTime(0),
+      show_Fps(false),
+      real_time_render(true)
 
 {
+    timer.start(); // 启动计时器
     setFocusPolicy(Qt::StrongFocus);
+    initFpslabel();
 }
 
 GLWidget::~GLWidget()
 {
+    delete m_labelFps;
 }
 
 void GLWidget::applyDrawMode()
@@ -64,6 +74,14 @@ void GLWidget::resizeGL(int w, int h)
 void GLWidget::paintGL()
 {
     custom_paintGL();
+    if (show_Fps)
+    {
+        updateFps();
+    }
+    if (real_time_render)
+    {
+        QMetaObject::invokeMethod(this, "update", Qt::QueuedConnection);
+    }
 }
 void GLWidget::custom_initializeGL()
 {
@@ -84,4 +102,46 @@ void GLWidget::init_paintGL()
 void GLWidget::end_paintGL()
 {
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+}
+
+void GLWidget::FPS_Show(bool close, bool real_time_render_close)
+{
+    show_Fps = !close;
+    real_time_render = !real_time_render_close;
+    if (show_Fps)
+    {
+        real_time_render = true;
+    }
+}
+
+void GLWidget::initFpslabel()
+{
+    if (m_labelFps != nullptr)
+    {
+        delete m_labelFps;
+        m_labelFps = nullptr;
+    }
+    m_labelFps = new QLabel(this);
+    m_labelFps->setGeometry(10, 10, 100, 20);              // x, y, width, height
+    m_labelFps->setFont(QFont("Arial", 12));               // 设置字体和大小
+    m_labelFps->setStyleSheet("QLabel { color: white; }"); // 设置样式表
+}
+
+void GLWidget::updateFps()
+{
+    // 累计帧数
+    frameCount++;
+    // 获取当前时间
+    qint64 currentTime = timer.elapsed();
+    // 每 0.1 秒计算一次帧率
+    if (currentTime - lastUpdateTime >= 100)
+    { // 100 毫秒
+        qint64 elapsedTime = currentTime - lastUpdateTime;
+        fps = frameCount * 1000.0 / elapsedTime; // 计算帧率
+        frameCount = 0;                          // 重置帧计数
+        lastUpdateTime = currentTime;            // 更新时间戳
+        // 输出帧率到控制台（可选）
+        // qDebug() << "FPS:" << fps;
+    }
+    m_labelFps->setText(QString::asprintf("FPS: %.2f", fps));
 }

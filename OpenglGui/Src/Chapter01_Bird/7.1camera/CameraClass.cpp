@@ -209,7 +209,6 @@ void CameraClass::custom_paintGL()
         // 输出帧率到控制台（可选）
         // qDebug() << "FPS:" << fps;
     }
-    QMetaObject::invokeMethod(this, "update", Qt::QueuedConnection);
 }
 
 bool CameraClass::event(QEvent *e)

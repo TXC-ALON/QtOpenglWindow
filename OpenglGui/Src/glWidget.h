@@ -45,6 +45,19 @@ protected:
     void end_paintGL();
 
 private:
+    bool real_time_render = false;
+    bool show_Fps = false;
+    void FPS_Show(bool fps_close = false, bool real_time_render_close = false);
+    QElapsedTimer timer; // 用于计算帧率
+    // QTimer *refreshTimer;  // 定时器，用于定期刷新画面
+    int frameCount;        // 记录帧数
+    double fps;            // 当前帧率
+    qint64 lastUpdateTime; // 上一次计算帧率的时间戳
+    QLabel *m_labelFps = nullptr;
+    void initFpslabel();
+    void updateFps();
+
+private:
     DrawMode currentDrawMode;
 };
 

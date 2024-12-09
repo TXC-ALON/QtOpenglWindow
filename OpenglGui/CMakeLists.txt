@@ -8,7 +8,8 @@ project(${ProName} LANGUAGES CXX)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui OpenGL OpenGLWidgets Widgets)
 qt_standard_project_setup()
 
-set(GLM_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/3rd/glm")
+set(GLM_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/OpenglGui/3rd/glm")
+message("GLM_INCLUDE_DIR is ${GLM_INCLUDE_DIR}")
 INCLUDE_DIRECTORIES(
 	${GLM_INCLUDE_DIR}
 	Src

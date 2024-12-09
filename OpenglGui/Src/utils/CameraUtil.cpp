@@ -2,7 +2,7 @@
 
 CameraUtil::CameraUtil(QWidget *widget)
     : m_widget(widget),
-      m_yaw(-90.0),
+      m_yaw(-89.5),
       m_pitch(0.0),
       m_moveSpeed(1.8),
       m_sensitivity(0.01),
@@ -22,6 +22,7 @@ CameraUtil::CameraUtil(QWidget *widget)
     m_keyMap[RIGHT] = Qt::Key_D;
     m_keyMap[DISABLE] = Qt::Key_Q;
     m_keyMap[ENABLE] = Qt::Key_E;
+    m_keyMap[RESET] = Qt::Key_C;
 }
 
 void CameraUtil::init()
@@ -30,8 +31,43 @@ void CameraUtil::init()
     m_widget->setFocus();
 }
 
+void CameraUtil::reset()
+{
+    // 重置成员变量为初始值
+    m_yaw = -89.5;
+    m_pitch = 0.0;
+    m_moveSpeed = 1.8;
+    m_sensitivity = 0.01;
+    m_fov = 45.0;
+    // m_lastFrame = 0.0;
+    // m_deltaTime = 0.0;
+    m_cameraPos = QVector3D(0.0, 0.0, 3.0);
+    m_cameraUp = QVector3D(0.0, 1.0, 0.0);
+    m_widget->killTimer(m_timerId);
+    m_timerId = 0;
+    m_isMouseMoveDisabled = false;
+    m_isPitchConstrained = true;
+    // m_lastMousePos = m_widget->geometry().center();
+
+    calculateCameraDirection();
+    printParameters();
+    // calculateViewMatrix();
+    m_widget->update();
+}
+void CameraUtil::printParameters()
+{
+    qDebug() << "Camera Parameters:";
+    qDebug() << "Yaw:" << m_yaw;
+    qDebug() << "Pitch:" << m_pitch;
+    qDebug() << "Field of View (FOV):" << m_fov;
+    qDebug() << "Camera Position:" << m_cameraPos;
+    qDebug() << "Camera Up Vector:" << m_cameraUp;
+
+    // 如果需要打印其他成员变量，可以继续添加类似的调试信息
+}
 void CameraUtil::handle(QEvent *event)
 {
+    bool debuginfo = true;
     switch (event->type())
     {
     // 鼠标移动
@@ -65,6 +101,7 @@ void CameraUtil::handle(QEvent *event)
         {
             m_timerId = m_widget->startTimer(1);
         }
+        // printParameters();
         break;
     }
     // 按键松开
@@ -83,7 +120,8 @@ void CameraUtil::handle(QEvent *event)
     // 刷新
     case QEvent::Paint:
     {
-        // 帧时间
+        // 这里有个问题,glfw的似乎是一直在刷新的,而openglwidget仅在需要重新绘制时才刷新,
+        //  帧时间
         float curTime = QTime::currentTime().msecsSinceStartOfDay() / 1000.0;
         m_deltaTime = curTime - m_lastFrame;
         m_lastFrame = curTime;
@@ -97,6 +135,10 @@ void CameraUtil::handle(QEvent *event)
         m_widget->setCursor(Qt::BlankCursor);                   // 鼠标不可见
         m_widget->setMouseTracking(true);
         break;
+    }
+    default:
+    {
+        debuginfo = false;
     }
     }
 }
@@ -212,6 +254,9 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
     // 更新欧拉角
     m_yaw += offsetX;
     m_pitch += offsetY;
+    qDebug() << "1 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
+    qDebug() << "1 offsetX = " << offsetX << ", offsetY = " << offsetY;
+
     if (m_isPitchConstrained)
     {
         // 89° ≈ 1.55
@@ -224,6 +269,7 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
             m_pitch = -1.55;
         }
     }
+    qDebug() << "2 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
 
     calculateCameraDirection();
 
@@ -283,6 +329,11 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
     {
         m_isMouseMoveDisabled = false;
         m_widget->setCursor(Qt::BlankCursor); // 鼠标不可见
+    }
+    // 重置摄像机
+    if (m_pressedKeys.contains(m_keyMap[RESET]))
+    {
+        this->reset();
     }
 
     m_widget->update();

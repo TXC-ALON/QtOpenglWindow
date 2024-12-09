@@ -207,8 +207,9 @@ void CameraClass::custom_paintGL()
         lastUpdateTime = currentTime;            // 更新时间戳
 
         // 输出帧率到控制台（可选）
-        qDebug() << "FPS:" << fps;
+        // qDebug() << "FPS:" << fps;
     }
+    QMetaObject::invokeMethod(this, "update", Qt::QueuedConnection);
 }
 
 bool CameraClass::event(QEvent *e)

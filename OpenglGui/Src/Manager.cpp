@@ -76,4 +76,10 @@ void Manager::review_dockwidget()
 {
     addDockWidgetToLayout(pReviewDockWidget);
 }
+
+void Manager::basic_lighting_dockwidget()
+{
+    addDockWidgetToLayout(pBasicLighting_DockWidget);
+}
+
 // --OpenglWidget

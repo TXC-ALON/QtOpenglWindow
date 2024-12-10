@@ -89,10 +89,12 @@ public:
     CoordinateSystemsDockWidget *pCoordinateSystemsDockWidget;
     CameraDockWidget *pCameraDockWidget;
     ReviewDockWidget *pReviewDockWidget;
+    BasicLighting_DockWidget *pBasicLighting_DockWidget;
 
 public slots:
     // 定义槽函数来处理接收到的信号
     // dockwidget
+    // chapter1 Bird
     void hello_triangle_dockwidget();
     void hello_shader_dockwidget();
     void texture_dockwidget();
@@ -100,6 +102,9 @@ public slots:
     void corrdinate_dockwidget();
     void camera_dockwidget();
     void review_dockwidget();
+
+    // chapter2 Lighting
+    void basic_lighting_dockwidget();
 public slots:
     // opengl
 public:

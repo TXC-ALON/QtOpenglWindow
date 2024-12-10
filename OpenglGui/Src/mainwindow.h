@@ -27,6 +27,9 @@ private:
     void setupWidget(QWidget *widget);
     void setupWidgetLayoutAndStyle(QWidget *widget);
     void connectSignals(QWidget *widget);
+    void connectSignals_Chapter1(QWidget *widget);
+    void connectSignals_Chapter2(QWidget *widget);
+
 private slots:
 };
 

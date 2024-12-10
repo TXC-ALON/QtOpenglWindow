@@ -35,6 +35,12 @@ void MainWindow::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void MainWindow::connectSignals(QWidget *widget)
 {
+    connectSignals_Chapter1(widget);
+    connectSignals_Chapter2(widget);
+}
+
+void MainWindow::connectSignals_Chapter1(QWidget *widget)
+{
     connect(ui->pb_hellotriangle, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_triangle_dockwidget);
     connect(ui->pb_glsl, &QPushButton::clicked, Manager::get_instance(), &Manager::hello_shader_dockwidget);
     connect(ui->pb_texture, &QPushButton::clicked, Manager::get_instance(), &Manager::texture_dockwidget);
@@ -42,6 +48,11 @@ void MainWindow::connectSignals(QWidget *widget)
     connect(ui->pb_coord, &QPushButton::clicked, Manager::get_instance(), &Manager::corrdinate_dockwidget);
     connect(ui->pb_camera, &QPushButton::clicked, Manager::get_instance(), &Manager::camera_dockwidget);
     connect(ui->pb_review, &QPushButton::clicked, Manager::get_instance(), &Manager::review_dockwidget);
+}
+
+void MainWindow::connectSignals_Chapter2(QWidget *widget)
+{
+    connect(ui->pb_LightingBasic, &QPushButton::clicked, Manager::get_instance(), &Manager::basic_lighting_dockwidget);
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)

@@ -5,6 +5,7 @@
 #include "Chapter01_Bird\6.1coordinate_systems\CoordinateSystemsDockWidget.h"
 #include "Chapter01_Bird\7.1camera\\CameraDockWidget.h"
 #include "Chapter01_Bird\8.1review\ReviewDockWidget.h"
+#include "Chapter02_Lighting\2.1_basic_lighting\BasicLighting_DockWidget.h"
 
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangle.h"
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleIndexed.h"

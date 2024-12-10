@@ -94,7 +94,8 @@ SET(SRC
 	Src/Chapter01_Bird/8.1review/Review_camera.h
 	Src/Chapter01_Bird/8.1review/Review_camera.cpp
 
-	
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.cpp
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

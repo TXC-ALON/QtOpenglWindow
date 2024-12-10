@@ -37,6 +37,9 @@ void CameraUtil::reset()
     // 重置成员变量为初始值
     m_yaw = -89.5;
     m_pitch = 0.0;
+    // m_cameraDirection = QVector3D(cos(-90) * cos(0), sin(0), sin(-90) * cos(0));
+    // m_cameraDirection = QVector3D(0 * 1, 0, -1 * 1);
+
     m_moveSpeed = 1.8;
     m_sensitivity = 0.01;
     m_fov = 45.0;

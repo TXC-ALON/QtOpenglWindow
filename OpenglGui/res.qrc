@@ -32,6 +32,11 @@
         <file>Resources/shaders/01_Bird/08_review/review_axes.frag</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.vert</file>
 
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/colors.frag</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert</file>
+
         <file>Resources/textures/container.jpg</file>
         <file>Resources/textures/awesomeface.png</file>
         <file>Resources/textures/wall.jpg</file>

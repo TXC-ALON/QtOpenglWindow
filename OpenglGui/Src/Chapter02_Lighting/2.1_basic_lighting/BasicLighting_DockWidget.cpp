@@ -3,6 +3,8 @@
 #include <iostream>
 #include <QLabel>
 #include <Manager.h>
+
+#include "Colors.h"
 BasicLighting_DockWidget::BasicLighting_DockWidget(QWidget *parent)
     : glDockWidget(parent)
 {
@@ -30,12 +32,12 @@ void BasicLighting_DockWidget::setupWidgetLayoutAndStyle(QWidget *widget)
 }
 void BasicLighting_DockWidget::connectSignals(QWidget *widget)
 {
-    // connect(example_buttoms[0], &QPushButton::clicked, this, &BasicLighting_DockWidget::pb_Transformations_clicked);
+    connect(example_buttoms[0], &QPushButton::clicked, this, &BasicLighting_DockWidget::pb_Colors_clicked);
 }
-// void BasicLighting_DockWidget::pb_Transformations_clicked()
-// {
-// std::cout << "pb_Transformations_clicked" << std::endl;
-// pTransformations = new Transformations(Manager::get_instance()->mainWindow);
-// Manager::get_instance()->setGLwidget(pTransformations);
-// refresh_tool_control(pTransformations);//如果有控件,刷新控件
-// }
+void BasicLighting_DockWidget::pb_Colors_clicked()
+{
+    std::cout << "pb_Colors_clicked" << std::endl;
+    pColors = new Colors(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pColors);
+    refresh_tool_control(pColors); // 如果有控件,刷新控件
+}

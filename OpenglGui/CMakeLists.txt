@@ -96,6 +96,10 @@ SET(SRC
 
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.h
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.cpp
+
+
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

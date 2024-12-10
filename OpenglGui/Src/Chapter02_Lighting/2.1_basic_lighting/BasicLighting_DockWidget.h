@@ -5,8 +5,8 @@
 #include <QObject>
 #include "glDockWidget.h"
 // 这里是变换加入的地方
-// #include "Transformations.h"
 
+class Colors;
 class BasicLighting_DockWidget : public glDockWidget
 {
     Q_OBJECT
@@ -21,6 +21,6 @@ private:
     void connectSignals(QWidget *widget);
 
 public:
-    // Transformations *pTransformations = nullptr;
-    // void pb_Transformations_clicked();
+    Colors *pColors = nullptr;
+    void pb_Colors_clicked();
 };

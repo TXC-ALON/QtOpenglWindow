@@ -53,6 +53,10 @@ void MainWindow::connectSignals_Chapter1(QWidget *widget)
 void MainWindow::connectSignals_Chapter2(QWidget *widget)
 {
     connect(ui->pb_LightingBasic, &QPushButton::clicked, Manager::get_instance(), &Manager::basic_lighting_dockwidget);
+    connect(ui->pb_LightMaterials, &QPushButton::clicked, Manager::get_instance(), &Manager::materials_dockwidget);
+    connect(ui->pb_LightMaps, &QPushButton::clicked, Manager::get_instance(), &Manager::lighting_maps_dockwidget);
+    connect(ui->pb_LightCasters, &QPushButton::clicked, Manager::get_instance(), &Manager::light_casters_dockwidget);
+    connect(ui->pb_LightMulti, &QPushButton::clicked, Manager::get_instance(), &Manager::multiple_lights_dockwidget);
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)

@@ -90,6 +90,10 @@ public:
     CameraDockWidget *pCameraDockWidget;
     ReviewDockWidget *pReviewDockWidget;
     BasicLighting_DockWidget *pBasicLighting_DockWidget;
+    Materials_DockWidget *pMaterials_DockWidget;
+    LightingMaps_DockWidget *pLightingMaps_DockWidget;
+    LightCasters_DockWidget *pLightCasters_DockWidget;
+    MultiLights_DockWidget *pMultiLights_DockWidget;
 
 public slots:
     // 定义槽函数来处理接收到的信号
@@ -105,6 +109,11 @@ public slots:
 
     // chapter2 Lighting
     void basic_lighting_dockwidget();
+    void materials_dockwidget();
+    void lighting_maps_dockwidget();
+    void light_casters_dockwidget();
+    void multiple_lights_dockwidget();
+
 public slots:
     // opengl
 public:

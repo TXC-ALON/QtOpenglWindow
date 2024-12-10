@@ -21,7 +21,7 @@ void Manager::setGLwidget(GLWidget *widget)
         std::cout << "widget == nullptr" << std::endl;
         return;
     }
-    std::cout << "setGLwidget" << std::endl;
+    // std::cout << "setGLwidget" << std::endl;
 
     if (mainWindow->ui->openGLWidget != nullptr)
     {
@@ -80,6 +80,26 @@ void Manager::review_dockwidget()
 void Manager::basic_lighting_dockwidget()
 {
     addDockWidgetToLayout(pBasicLighting_DockWidget);
+}
+
+void Manager::materials_dockwidget()
+{
+    addDockWidgetToLayout(pMaterials_DockWidget);
+}
+
+void Manager::lighting_maps_dockwidget()
+{
+    addDockWidgetToLayout(pLightingMaps_DockWidget);
+}
+
+void Manager::light_casters_dockwidget()
+{
+    addDockWidgetToLayout(pLightCasters_DockWidget);
+}
+
+void Manager::multiple_lights_dockwidget()
+{
+    addDockWidgetToLayout(pMultiLights_DockWidget);
 }
 
 // --OpenglWidget

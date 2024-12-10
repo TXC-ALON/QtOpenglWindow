@@ -93,19 +93,52 @@ SET(SRC
 	Src/Chapter01_Bird/8.1review/Review_glsl.cpp
 	Src/Chapter01_Bird/8.1review/Review_camera.h
 	Src/Chapter01_Bird/8.1review/Review_camera.cpp
-
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.h
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.cpp
-	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.h
-	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.cpp
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingDiffuse.h
+	#第二章 光照
+	#2.1 光照基础
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingDiffuse.cpp
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.h
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.cpp
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise1.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingDiffuse.h
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise1.cpp
-	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise3.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise1.h
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise3.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise3.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.h
+	#3.1 光照材质
+	Src/Chapter02_Lighting/3.1_materials/Materials.cpp
+	Src/Chapter02_Lighting/3.1_materials/Materials.h
+	Src/Chapter02_Lighting/3.1_materials/Materials_DockWidget.cpp
+	Src/Chapter02_Lighting/3.1_materials/Materials_DockWidget.h
+	#4.1 光照贴图
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsDiffuseMap.cpp
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsDiffuseMap.h
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsExercise2.cpp
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsExercise2.h
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsExercise4.cpp
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsExercise4.h
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsSpecularMap.cpp
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMapsSpecularMap.h
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMaps_DockWidget.cpp
+	Src/Chapter02_Lighting/4.1_lighting_maps/LightingMaps_DockWidget.h
+	#5.1 光投射
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersDirectional.cpp
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersDirectional.h
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersPoint.cpp
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersPoint.h
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersSpot.cpp
+	Src/Chapter02_Lighting/5.1_light_casters/LightCastersSpot.h
+	Src/Chapter02_Lighting/5.1_light_casters/LightCasters_DockWidget.cpp
+	Src/Chapter02_Lighting/5.1_light_casters/LightCasters_DockWidget.h
+	#6.1多光源
+	Src/Chapter02_Lighting/6.1_multiple_lights/MultiLights_DockWidget.cpp
+	Src/Chapter02_Lighting/6.1_multiple_lights/MultiLights_DockWidget.h
+	Src/Chapter02_Lighting/6.1_multiple_lights/MultipleLights.cpp
+	Src/Chapter02_Lighting/6.1_multiple_lights/MultipleLights.h
+
+	
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

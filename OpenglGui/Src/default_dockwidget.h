@@ -5,8 +5,8 @@
 #include <QObject>
 #include "glDockWidget.h"
 // 这里是变换加入的地方
-// #include "Transformations.h"
 
+// class Transformations;
 class TO_REPLACE : public glDockWidget
 {
     Q_OBJECT

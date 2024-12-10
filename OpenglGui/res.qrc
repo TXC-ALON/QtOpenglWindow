@@ -28,6 +28,9 @@
         <file>Resources/shaders/01_Bird/08_review/review_axes.frag</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.vert</file>
         <file>Resources/textures/container.jpg</file>
+        <file>Resources/textures/container2.png</file>
+        <file>Resources/textures/container2_specular.png</file>
+        <file>Resources/textures/matrix.jpg</file>
         <file>Resources/textures/awesomeface.png</file>
         <file>Resources/textures/wall.jpg</file>
         <file>Resources/software/OpenglWindow.ico</file>
@@ -39,5 +42,25 @@
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert</file>
+        <file>Resources/shaders/02_Lighting/02_Materials/materials.frag</file>
+        <file>Resources/shaders/02_Lighting/02_Materials/materials.vert</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_diffuse_map.frag</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_diffuse_map.vert</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise2.frag</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise2.vert</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise4.frag</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise4.vert</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_specular_map.frag</file>
+        <file>Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_specular_map.vert</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_directional.frag</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_directional.vert</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_point.frag</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_point.vert</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_spot.frag</file>
+        <file>Resources/shaders/02_Lighting/04_Light_Casters/light_casters_spot.vert</file>
+        <file>Resources/shaders/02_Lighting/05_multiple_lights/light_cube.frag</file>
+        <file>Resources/shaders/02_Lighting/05_multiple_lights/light_cube.vert</file>
+        <file>Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.frag</file>
+        <file>Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.vert</file>
     </qresource>
 </RCC>

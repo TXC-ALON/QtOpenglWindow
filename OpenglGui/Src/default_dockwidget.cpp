@@ -4,6 +4,8 @@
 #include <QLabel>
 #include <Manager.h>
 
+// #include "Transformations.h"
+
 TO_REPLACE::TO_REPLACE(QWidget *parent)
     : glDockWidget(parent)
 {
@@ -33,10 +35,10 @@ void TO_REPLACE::connectSignals(QWidget *widget)
 {
     // connect(example_buttoms[0], &QPushButton::clicked, this, &TO_REPLACE::pb_Transformations_clicked);
 }
-void TO_REPLACE::pb_Transformations_clicked()
-{
-    // std::cout << "pb_Transformations_clicked" << std::endl;
-    // pTransformations = new Transformations(Manager::get_instance()->mainWindow);
-    // Manager::get_instance()->setGLwidget(pTransformations);
-    // refresh_tool_control(pTransformations);//如果有控件,刷新控件
-}
+// void TO_REPLACE::pb_Transformations_clicked()
+//{
+//  std::cout << "pb_Transformations_clicked" << std::endl;
+//  pTransformations = new Transformations(Manager::get_instance()->mainWindow);
+//  Manager::get_instance()->setGLwidget(pTransformations);
+//// refresh_tool_control(pTransformations);//如果有控件,刷新控件
+//}

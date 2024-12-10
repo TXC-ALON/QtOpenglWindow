@@ -37,13 +37,13 @@ void TextureWidget::initializeGL()
     program->bind();
     std::cout << "bind" << std::endl;
     // 向program中添加顶点着色器
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_04_texture/textures_widget.frag"))
+    if (!program->addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/04_texture/textures_widget.frag"))
     {
         qDebug() << (program->log());
         return;
     }
     // 向program中添加片段着色器
-    if (!program->addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_04_texture/textures_widget.vert"))
+    if (!program->addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/04_texture/textures_widget.vert"))
     {
         qDebug() << (program->log());
         return;

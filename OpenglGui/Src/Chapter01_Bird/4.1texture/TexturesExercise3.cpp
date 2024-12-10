@@ -31,12 +31,12 @@ void TexturesExercise3::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_04_texture/textures_exercise2.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/04_texture/textures_exercise2.vert");
         if (!result)
         {
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_04_texture/textures_exercise2.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/04_texture/textures_exercise2.frag");
         if (!result)
         {
             qDebug() << m_program.log();

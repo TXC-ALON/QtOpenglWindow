@@ -43,12 +43,12 @@ void Review_Camera::custom_initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.vert");
         if (!result)
         {
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.frag");
         if (!result)
         {
             qDebug() << m_program.log();
@@ -260,12 +260,12 @@ void Review_Camera::initializeAxes()
         bool result = true;
 
         // no uniform
-        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/review_axes.vert");
+        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/08_review/review_axes.vert");
         if (!result)
         {
             qDebug() << m_program_Axe.log();
         }
-        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/review_axes.frag");
+        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/08_review/review_axes.frag");
         if (!result)
         {
             qDebug() << m_program_Axe.log();

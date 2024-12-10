@@ -31,12 +31,12 @@ void HelloTriangleExercise2::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_02_hellotriangle/hello_triangle.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.vert");
         if (!result)
         {
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_02_hellotriangle/hello_triangle.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.frag");
         if (!result)
         {
             qDebug() << m_program.log();

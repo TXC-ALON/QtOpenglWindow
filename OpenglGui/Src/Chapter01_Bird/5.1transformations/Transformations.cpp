@@ -32,12 +32,12 @@ void Transformations::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_05_transformations/transformations.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/05_transformations/transformations.vert");
         if (!result)
         {
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_05_transformations/transformations.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/05_transformations/transformations.frag");
         if (!result)
         {
             qDebug() << m_program.log();

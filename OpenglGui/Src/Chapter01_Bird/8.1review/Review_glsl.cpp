@@ -37,12 +37,12 @@ void Review_GLSL::custom_initializeGL()
     // 初始化三角形的着色器程序
     {
         bool result = true;
-        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/review_glsl.vert");
+        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/08_review/review_glsl.vert");
         if (!result)
         {
             qDebug() << m_program_triangle.log();
         }
-        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/review_glsl.frag");
+        result = m_program_triangle.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/08_review/review_glsl.frag");
         if (!result)
         {
             qDebug() << m_program_triangle.log();
@@ -57,12 +57,12 @@ void Review_GLSL::custom_initializeGL()
     // 初始化原点的着色器程序
     {
         bool result = true;
-        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_08_review/origin.vert");
+        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/08_review/origin.vert");
         if (!result)
         {
             qDebug() << m_program_origin.log();
         }
-        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_08_review/origin.frag");
+        result = m_program_origin.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/08_review/origin.frag");
         if (!result)
         {
             qDebug() << m_program_origin.log();

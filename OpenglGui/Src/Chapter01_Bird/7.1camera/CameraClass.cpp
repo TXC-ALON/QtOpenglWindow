@@ -43,12 +43,12 @@ void CameraClass::custom_initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.vert");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.vert");
         if (!result)
         {
             qDebug() << m_program.log();
         }
-        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_06_coordinate/CoordinateSystemsDepth.frag");
+        result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.frag");
         if (!result)
         {
             qDebug() << m_program.log();

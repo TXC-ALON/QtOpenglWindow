@@ -98,8 +98,14 @@ SET(SRC
 	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLighting_DockWidget.cpp
 	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.h
 	Src/Chapter02_Lighting/2.1_basic_lighting/Colors.cpp
-
-
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingDiffuse.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingDiffuse.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingSpecular.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise1.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise1.cpp
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise3.h
+	Src/Chapter02_Lighting/2.1_basic_lighting/BasicLightingExercise3.cpp
 	)
 SET(UI_FILES
 	Src/mainwindow.ui

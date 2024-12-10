@@ -7,6 +7,11 @@
 // 这里是变换加入的地方
 
 class Colors;
+class BasicLightingDiffuse;
+class BasicLightingSpecular;
+class BasicLightingExercise1;
+class BasicLightingExercise3;
+
 class BasicLighting_DockWidget : public glDockWidget
 {
     Q_OBJECT
@@ -22,5 +27,14 @@ private:
 
 public:
     Colors *pColors = nullptr;
+    BasicLightingDiffuse *pBasicLightingDiffuse = nullptr;
+    BasicLightingSpecular *pBasicLightingSpecular = nullptr;
+    BasicLightingExercise1 *pBasicLightingExercise1 = nullptr;
+    BasicLightingExercise3 *pBasicLightingExercise3 = nullptr;
+private slots:
     void pb_Colors_clicked();
+    void pb_BasicLightingDiffuse_clicked();
+    void pb_BasicLightingSpecular_clicked();
+    void pb_BasicLightingExercise1_clicked();
+    void pb_BasicLightingExercise3_clicked();
 };

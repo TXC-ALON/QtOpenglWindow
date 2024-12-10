@@ -3,12 +3,10 @@
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.frag</file>
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle1.frag</file>
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.vert</file>
-
         <file>Resources/shaders/01_Bird/03_shaders_interpolation/shaders_interpolation.frag</file>
         <file>Resources/shaders/01_Bird/03_shaders_interpolation/shaders_interpolation.vert</file>
         <file>Resources/shaders/01_Bird/03_shaders_interpolation/shaders_interpolation1.frag</file>
         <file>Resources/shaders/01_Bird/03_shaders_interpolation/shaders_interpolation1.vert</file>
-
         <file>Resources/shaders/01_Bird/04_texture/textures.frag</file>
         <file>Resources/shaders/01_Bird/04_texture/textures.vert</file>
         <file>Resources/shaders/01_Bird/04_texture/textures_widget.frag</file>
@@ -17,33 +15,29 @@
         <file>Resources/shaders/01_Bird/04_texture/textures_exercise2.vert</file>
         <file>Resources/shaders/01_Bird/04_texture/textures_exercise4.frag</file>
         <file>Resources/shaders/01_Bird/04_texture/textures_exercise4.vert</file>
-
         <file>Resources/shaders/01_Bird/05_transformations/transformations.frag</file>
         <file>Resources/shaders/01_Bird/05_transformations/transformations.vert</file>
-
         <file>Resources/shaders/01_Bird/06_coordinate/CoordinateSystems.frag</file>
         <file>Resources/shaders/01_Bird/06_coordinate/CoordinateSystems.vert</file>
         <file>Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.frag</file>
         <file>Resources/shaders/01_Bird/06_coordinate/CoordinateSystemsDepth.vert</file>
         <file>Resources/shaders/01_Bird/08_review/review_glsl.frag</file>
-        <file>Resources/shaders/01_Bird/08_review/review_glsl.vert</file>  
+        <file>Resources/shaders/01_Bird/08_review/review_glsl.vert</file>
         <file>Resources/shaders/01_Bird/08_review/origin.frag</file>
-        <file>Resources/shaders/01_Bird/08_review/origin.vert</file>  
+        <file>Resources/shaders/01_Bird/08_review/origin.vert</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.frag</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.vert</file>
-
+        <file>Resources/textures/container.jpg</file>
+        <file>Resources/textures/awesomeface.png</file>
+        <file>Resources/textures/wall.jpg</file>
+        <file>Resources/software/OpenglWindow.ico</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.frag</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.vert</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting_exercise3.frag</file>
+        <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting_exercise3.vert</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/colors.frag</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert</file>
-
-        <file>Resources/textures/container.jpg</file>
-        <file>Resources/textures/awesomeface.png</file>
-        <file>Resources/textures/wall.jpg</file>
-
-
-
-        <file>Resources/software/OpenglWindow.ico</file>
-
     </qresource>
 </RCC>

@@ -11,25 +11,25 @@
 #include <QLabel>
 #include "glWidget.h"
 #include "CameraUtil.h"
-
+class ColorButton;
 class Basic_Colors : public GLWidget
 {
     Q_OBJECT
 public:
     Q_INVOKABLE Basic_Colors(QWidget *parent = nullptr);
-    ~Basic_Colors();
+    ~Basic_Colors( );
 
 protected:
-    virtual void initializeGL() override;
+    virtual void initializeGL( ) override;
     virtual void resizeGL(int w, int h) override;
-    virtual void paintGL() override;
+    virtual void paintGL( ) override;
     virtual bool event(QEvent *e) override;
-    QWidget *createControlPanel() override;
+    QWidget     *createControlPanel( ) override;
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;
     QOpenGLVertexArrayObject m_lightCubeVAO;
-    QOpenGLBuffer m_VBO;
+    QOpenGLBuffer            m_VBO;
 
     QOpenGLShaderProgram m_lightShader;
     QOpenGLShaderProgram m_lightCubeShader;
@@ -42,4 +42,8 @@ private:
 
     QLabel *m_labelYaw;
     QLabel *m_labelPitch;
+
+private:
+    ColorButton *modelcolor;
+    ColorButton *lightcolor;
 };

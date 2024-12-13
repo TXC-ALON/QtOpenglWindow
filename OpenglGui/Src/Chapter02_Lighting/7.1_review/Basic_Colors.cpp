@@ -52,12 +52,12 @@ void Basic_Colors::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/06_review_lighting/colors.vert");
         if (!result)
         {
             qDebug() << m_lightShader.log();
         }
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.frag");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/06_review_lighting/colors.frag");
         if (!result)
         {
             qDebug() << m_lightShader.log();
@@ -68,12 +68,12 @@ void Basic_Colors::initializeGL()
             qDebug() << m_lightShader.log();
         }
 
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert");
+        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/06_review_lighting/light_cube.vert");
         if (!result)
         {
             qDebug() << m_lightCubeShader.log();
         }
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag");
+        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/06_review_lighting/light_cube.frag");
         if (!result)
         {
             qDebug() << m_lightCubeShader.log();
@@ -161,9 +161,16 @@ void Basic_Colors::paintGL()
     m_lightShader.setUniformValue("view", m_camera.getViewMatrix());
     m_lightShader.setUniformValue("model", QMatrix4x4());
     // color
-    m_lightShader.setUniformValue("objectColor", QVector3D(1.0, 0.5, 0.3));
-    m_lightShader.setUniformValue("lightColor", QVector3D(1.0, 1.0, 1.0));
 
+    m_lightShader.setUniformValue("objectColor", modelcolor->getColor());
+    m_lightShader.setUniformValue("lightColor", lightcolor->getColor());
+    QVector3D modelColor = modelcolor->getColor();
+    QVector3D lightColor = lightcolor->getColor();
+    QVector3D mixedColor = QVector3D(
+        modelColor.x() * lightColor.x(),
+        modelColor.y() * lightColor.y(),
+        modelColor.z() * lightColor.z());
+    qDebug() << "Mixed Color:" << mixedColor;
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
 
@@ -174,6 +181,8 @@ void Basic_Colors::paintGL()
     // MVP
     m_lightCubeShader.setUniformValue("projection", m_projection);
     m_lightCubeShader.setUniformValue("view", m_camera.getViewMatrix());
+    m_lightCubeShader.setUniformValue("lightbaseColor", lightcolor->getColor());
+
     QMatrix4x4 model;
     model.translate(m_lightPos);
     model.scale(0.2);
@@ -199,8 +208,8 @@ QWidget *Basic_Colors::createControlPanel()
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
 
-    ColorButton *modelcolor = new ColorButton("物体光照");
-    ColorButton *lightcolor = new ColorButton("光源光照");
+    modelcolor = new ColorButton("物体光照", QVector3D(255, 127.5, 76.5));
+    lightcolor = new ColorButton("光源光照", QVector3D(255, 255, 255));
 
     layout->addWidget(modelcolor);
     layout->addWidget(lightcolor);

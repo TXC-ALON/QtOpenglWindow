@@ -62,5 +62,11 @@
         <file>Resources/shaders/02_Lighting/05_multiple_lights/light_cube.vert</file>
         <file>Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.frag</file>
         <file>Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.vert</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/colors.frag</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/colors.vert</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/light_cube.frag</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/light_cube.vert</file>
+
+        
     </qresource>
 </RCC>

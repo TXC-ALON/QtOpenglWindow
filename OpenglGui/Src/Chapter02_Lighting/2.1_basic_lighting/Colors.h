@@ -24,8 +24,8 @@ protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
-
     virtual bool event(QEvent *e) override;
+    QWidget *createControlPanel() override;
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;

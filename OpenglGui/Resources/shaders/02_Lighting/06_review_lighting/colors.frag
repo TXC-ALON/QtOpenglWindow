@@ -12,7 +12,9 @@ uniform vec3 lightColor;
 uniform float ambientStrength;
 uniform float specularStrength;
 uniform float specularShininess;
-
+uniform bool useAmbient;
+uniform bool useDiffuse;
+uniform bool useSpecular;
 void main()
 {
     //环境光
@@ -29,6 +31,14 @@ void main()
     vec3 reflectDir = reflect(-lightDir, norm);
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), specularShininess);
     vec3 specular = specularStrength * spec * lightColor;
-
+    if(!useAmbient){
+        ambient = vec3(0.0);
+    }
+    if(!useDiffuse){
+        diffuse = vec3(0.0);
+    }
+    if(!useSpecular){
+        specular = vec3(0.0);
+    }
     FragColor = vec4((ambient + diffuse + specular) * objectColor, 1.0);
 }

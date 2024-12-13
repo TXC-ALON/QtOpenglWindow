@@ -52,6 +52,15 @@ private:
     double specularStrength = 1;
     double specularShininess = 32;
     QList<SliderWithLabel *> light_controls;
+
+    bool useAmbient = true;
+    bool useDiffuse = true;
+    bool useSpecular = true;
+    QCheckBox *checkBoxAmbient;
+    QCheckBox *checkBoxDiffuse;
+    QCheckBox *checkBoxSpecular;
+
 private slots:
     void onSliderValueChanged();
+    void onCheckBoxChanged();
 };

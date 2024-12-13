@@ -200,6 +200,11 @@ void Basic_Colors::paintGL()
     m_lightShader.setUniformValue("ambientStrength", (GLfloat)ambientStrength);
     m_lightShader.setUniformValue("specularStrength", (GLfloat)specularStrength);
     m_lightShader.setUniformValue("specularShininess", (GLfloat)specularShininess);
+
+    m_lightShader.setUniformValue("useAmbient", useAmbient);   // 开启环境光
+    m_lightShader.setUniformValue("useDiffuse", useDiffuse);   // 关闭漫反射光
+    m_lightShader.setUniformValue("useSpecular", useSpecular); // 开启镜面光
+
     QVector3D modelColor = modelcolor->getColor();
     QVector3D lightColor = lightcolor->getColor();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
@@ -245,29 +250,61 @@ QWidget *Basic_Colors::createControlPanel()
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
 
-    modelcolor = new ColorButton("物体光照", QVector3D(255, 127.5, 76.5));
     lightcolor = new ColorButton("光源光照", QVector3D(255, 255, 255));
+    modelcolor = new ColorButton("物体光照", QVector3D(255, 127.5, 76.5));
 
-    layout->addWidget(modelcolor);
     layout->addWidget(lightcolor);
-    QStringList text = {"ambient_Strength", "specular_Strength", "specular_Shininess"};
+    layout->addWidget(modelcolor);
+
+    checkBoxAmbient = new QCheckBox("Ambient", this);
+    checkBoxDiffuse = new QCheckBox("Diffuse", this);
+    checkBoxSpecular = new QCheckBox("Specular", this);
+    checkBoxAmbient->setChecked(useAmbient);   // 默认启用环境光
+    checkBoxDiffuse->setChecked(useDiffuse);   // 默认启用漫反射光
+    checkBoxSpecular->setChecked(useSpecular); // 默认启用镜面光
+
+    QSpacerItem *fixSpacer1 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
+    layout->addItem(fixSpacer1);
+    layout->addWidget(checkBoxAmbient);
+    layout->addWidget(checkBoxDiffuse);
+    layout->addWidget(checkBoxSpecular);
+    QSpacerItem *fixSpacer2 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
+    layout->addItem(fixSpacer2);
+    QStringList text = {"ambient_strength", "specular_strength", "specular_shininess"};
     std::vector<float> default_value = {0.1, 1, 32};
     std::vector<float> steps = {0.001, 0.001, 1};
-    std::vector<std::vector<int>> range = {{0, 1}, {0, 10}, {1, 1000}};
-
+    std::vector<std::vector<int>> range = {{0, 1}, {0, 10}, {1, 1000}}; // 正常specular_strength是0-1，不过开放一下看看效果
     for (int i = 0; i < text.size(); ++i)
     {
         light_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this));
+
+        QSize hintSize = light_controls[i]->sizeHint();
+        light_controls[i]->setMinimumSize(hintSize);
         layout->addWidget(light_controls[i]);
         connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }
+    // 将复选框的stateChanged信号连接到槽函数
+    connect(checkBoxAmbient, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+    connect(checkBoxDiffuse, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+    connect(checkBoxSpecular, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+    this->adjustSize();
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;
 }
 
+void Basic_Colors::onCheckBoxChanged()
+{
+    useAmbient = checkBoxAmbient->isChecked();
+    useDiffuse = checkBoxDiffuse->isChecked();
+    useSpecular = checkBoxSpecular->isChecked();
+    // qDebug() << "Ambient: " << useAmbient << ", Diffuse: " << useDiffuse << ", Specular: " << useSpecular;
+    update();
+}
+
 void Basic_Colors::onSliderValueChanged()
 {
+
     ambientStrength = light_controls[0]->getValue();
     specularStrength = light_controls[1]->getValue();
     specularShininess = light_controls[2]->getValue();

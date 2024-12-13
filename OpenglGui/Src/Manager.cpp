@@ -102,4 +102,9 @@ void Manager::multiple_lights_dockwidget()
     addDockWidgetToLayout(pMultiLights_DockWidget);
 }
 
+void Manager::review_lights_dockwidget()
+{
+    addDockWidgetToLayout(pReviewLighting_DockWidget);
+}
+
 // --OpenglWidget

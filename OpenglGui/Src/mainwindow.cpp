@@ -13,8 +13,9 @@
 #include "Chapter_headers.h"
 #include <Manager.h>
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent),
-                                          ui(new Ui::MainWindow)
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent),
+      ui(new Ui::MainWindow)
 {
     std::cout << "start MainWindow" << std::endl;
     ui->setupUi(this);
@@ -57,6 +58,7 @@ void MainWindow::connectSignals_Chapter2(QWidget *widget)
     connect(ui->pb_LightMaps, &QPushButton::clicked, Manager::get_instance(), &Manager::lighting_maps_dockwidget);
     connect(ui->pb_LightCasters, &QPushButton::clicked, Manager::get_instance(), &Manager::light_casters_dockwidget);
     connect(ui->pb_LightMulti, &QPushButton::clicked, Manager::get_instance(), &Manager::multiple_lights_dockwidget);
+    connect(ui->pb_LightReview, &QPushButton::clicked, Manager::get_instance(), &Manager::review_lights_dockwidget);
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)

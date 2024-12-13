@@ -139,6 +139,11 @@ SET(SRC
         Src/Chapter02_Lighting/6.1_multiple_lights/MultipleLights.cpp
         Src/Chapter02_Lighting/6.1_multiple_lights/MultipleLights.h
 
+        #7.1光照复习
+        Src/Chapter02_Lighting/7.1_review/ReviewLighting_DockWidget.h
+        Src/Chapter02_Lighting/7.1_review/ReviewLighting_DockWidget.cpp
+        Src/Chapter02_Lighting/7.1_review/Basic_Colors.h
+        Src/Chapter02_Lighting/7.1_review/Basic_Colors.cpp
 
 
         )

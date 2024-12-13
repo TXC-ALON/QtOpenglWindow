@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1076</width>
-    <height>918</height>
+    <height>962</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -222,19 +222,6 @@
         <string>光照</string>
        </attribute>
        <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="5">
-         <spacer name="horizontalSpacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
         <item row="0" column="1">
          <widget class="QPushButton" name="pb_LightMaterials">
           <property name="minimumSize">
@@ -248,31 +235,18 @@
           </property>
          </widget>
         </item>
-        <item row="0" column="4">
-         <widget class="QPushButton" name="pb_LightMulti">
-          <property name="minimumSize">
+        <item row="0" column="6">
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
            <size>
-            <width>60</width>
-            <height>40</height>
+            <width>40</width>
+            <height>20</height>
            </size>
           </property>
-          <property name="text">
-           <string>多重光照</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="2">
-         <widget class="QPushButton" name="pb_LightMaps">
-          <property name="minimumSize">
-           <size>
-            <width>60</width>
-            <height>40</height>
-           </size>
-          </property>
-          <property name="text">
-           <string>光照贴图</string>
-          </property>
-         </widget>
+         </spacer>
         </item>
         <item row="0" column="3">
          <widget class="QPushButton" name="pb_LightCasters">
@@ -297,6 +271,45 @@
           </property>
           <property name="text">
            <string>光照入门</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QPushButton" name="pb_LightMaps">
+          <property name="minimumSize">
+           <size>
+            <width>60</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>光照贴图</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="4">
+         <widget class="QPushButton" name="pb_LightMulti">
+          <property name="minimumSize">
+           <size>
+            <width>60</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>多重光照</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="5">
+         <widget class="QPushButton" name="pb_LightReview">
+          <property name="minimumSize">
+           <size>
+            <width>60</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>光照复习</string>
           </property>
          </widget>
         </item>
@@ -358,7 +371,7 @@
      <x>0</x>
      <y>0</y>
      <width>1076</width>
-     <height>33</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
@@ -367,7 +380,7 @@
    <property name="minimumSize">
     <size>
      <width>200</width>
-     <height>203</height>
+     <height>248</height>
     </size>
    </property>
    <property name="windowTitle">
@@ -395,8 +408,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>671</height>
+              <width>156</width>
+              <height>686</height>
              </rect>
             </property>
             <attribute name="label">
@@ -437,8 +450,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>671</height>
+              <width>156</width>
+              <height>686</height>
              </rect>
             </property>
             <attribute name="label">
@@ -459,8 +472,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>164</width>
-              <height>671</height>
+              <width>156</width>
+              <height>686</height>
              </rect>
             </property>
             <attribute name="label">

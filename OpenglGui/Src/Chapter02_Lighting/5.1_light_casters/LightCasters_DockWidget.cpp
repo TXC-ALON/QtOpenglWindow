@@ -19,8 +19,8 @@ LightCasters_DockWidget::~LightCasters_DockWidget()
 void LightCasters_DockWidget::initDockWidget()
 {
     DockWidgetName = "LightCasters_DockWidget";
-    buttomlist = {"pb_light_casters_directional", "pb_light_casters_point", "pb_light_casters_spot"};
-    buttom_name_list = {"light_casters_directional", "light_casters_point", "light_casters_spot"};
+    button_list = {"pb_light_casters_directional", "pb_light_casters_point", "pb_light_casters_spot"};
+    button_name_list = {"light_casters_directional", "light_casters_point", "light_casters_spot"};
 }
 void LightCasters_DockWidget::setupWidget(QWidget *widget)
 {
@@ -48,7 +48,7 @@ void LightCasters_DockWidget::pb_LightCastersDirectional_clicked()
 void LightCasters_DockWidget::pb_LightCastersPoint_clicked()
 {
 
-        std::cout << "pb_LightCastersPoint_clicked" << std::endl;
+    std::cout << "pb_LightCastersPoint_clicked" << std::endl;
     pLightCastersPoint = new LightCastersPoint(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pLightCastersPoint);
     // refresh_tool_control(pLightCastersPoint);//如果有控件,刷新控件

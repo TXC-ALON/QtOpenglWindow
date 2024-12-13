@@ -19,8 +19,8 @@ ReviewDockWidget::~ReviewDockWidget()
 void ReviewDockWidget::initDockWidget()
 {
     DockWidgetName = "ReviewDockWidget";
-    buttomlist = {"pb_Review_GLSL", "pb_Review_Camera"};
-    buttom_name_list = {"Review_GLSL", "Review_Camera"};
+    button_list = {"pb_Review_GLSL", "pb_Review_Camera"};
+    button_name_list = {"Review_GLSL", "Review_Camera"};
 }
 void ReviewDockWidget::setupWidget(QWidget *widget)
 {

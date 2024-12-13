@@ -21,11 +21,11 @@ void glDockWidget::create_tool_example(QWidget *widget)
     QVBoxLayout *layout = new QVBoxLayout(panel);
     example_buttoms.clear();
 
-    for (int i = 0; i < buttomlist.size(); i++)
+    for (int i = 0; i < button_list.size(); i++)
     {
         example_buttoms.push_back(new QPushButton(ui->tool_example));
-        example_buttoms[i]->setObjectName(buttomlist[i]);
-        example_buttoms[i]->setText(QCoreApplication::translate(DockWidgetName.toUtf8().constData(), buttom_name_list[i].toUtf8().constData(), nullptr));
+        example_buttoms[i]->setObjectName(button_list[i]);
+        example_buttoms[i]->setText(QCoreApplication::translate(DockWidgetName.toUtf8().constData(), button_name_list[i].toUtf8().constData(), nullptr));
         layout->addWidget(example_buttoms[i]);
     }
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);

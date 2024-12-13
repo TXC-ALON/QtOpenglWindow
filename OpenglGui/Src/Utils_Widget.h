@@ -8,4 +8,4 @@
 #include <QDebug>
 #include <QTimer>
 #include <QStringList>
-QWidget *createButtomsControl(QWidget *parent, QStringList bottoms, QStringList buttom_name_list, QList<QPushButton *> &buttonReferences);
+QWidget *createButtomsControl(QWidget *parent, QStringList bottoms, QStringList button_name_list, QList<QPushButton *> &buttonReferences);

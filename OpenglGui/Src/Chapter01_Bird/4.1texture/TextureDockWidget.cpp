@@ -20,8 +20,8 @@ TextureDockWidget::~TextureDockWidget()
 void TextureDockWidget::initDockWidget()
 {
     DockWidgetName = "HelloTriangleDockWidget";
-    buttomlist = {"pb_Texture", "pb_TextureWidget", "pb_Texture_exercise2", "pb_Texture_exercise3", "pb_Texture_exercise4"};
-    buttom_name_list = {"Texture", "TextureWidget", "Texture_exercise2", "Texture_exercise3", "Texture_exercise4"};
+    button_list = {"pb_Texture", "pb_TextureWidget", "pb_Texture_exercise2", "pb_Texture_exercise3", "pb_Texture_exercise4"};
+    button_name_list = {"Texture", "TextureWidget", "Texture_exercise2", "Texture_exercise3", "Texture_exercise4"};
 }
 void TextureDockWidget::setupWidget(QWidget *widget)
 {

@@ -16,8 +16,8 @@ Materials_DockWidget::~Materials_DockWidget()
 void Materials_DockWidget::initDockWidget()
 {
     DockWidgetName = "Materials_DockWidget";
-    buttomlist = {"pb_Materials"};
-    buttom_name_list = {"Materials"};
+    button_list = {"pb_Materials"};
+    button_name_list = {"Materials"};
 }
 void Materials_DockWidget::setupWidget(QWidget *widget)
 {

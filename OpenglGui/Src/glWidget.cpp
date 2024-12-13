@@ -50,10 +50,10 @@ void GLWidget::setDrawMode(DrawMode mode)
 }
 void GLWidget::createDrawModeControl()
 {
-    QStringList buttomlist = {"pb_Point Mode", "pb_Wireframe Mode", "pb_Fill Mode"};
-    QStringList buttom_name_list = {"Point Mode", "Wireframe Mode", "Fill Mode"};
+    QStringList button_list = {"pb_Point Mode", "pb_Wireframe Mode", "pb_Fill Mode"};
+    QStringList button_name_list = {"Point Mode", "Wireframe Mode", "Fill Mode"};
     QList<QPushButton *> DrawMode_buttons;
-    QWidget *control_draw = createButtomsControl(this, buttomlist, buttom_name_list, DrawMode_buttons);
+    QWidget *control_draw = createButtomsControl(this, button_list, button_name_list, DrawMode_buttons);
     connect(DrawMode_buttons[0], &QPushButton::clicked, this, [this]()
             { this->setDrawMode(DrawMode::PointMode); });
     connect(DrawMode_buttons[1], &QPushButton::clicked, this, [this]()

@@ -21,8 +21,8 @@ CameraDockWidget::~CameraDockWidget()
 void CameraDockWidget::initDockWidget()
 {
     DockWidgetName = "CameraDockWidget";
-    buttomlist = {"pb_CameraCircle", "pb_CameraInteract", "pb_CameraClass"};
-    buttom_name_list = {"CameraCircle", "CameraInteract", "CameraClass"};
+    button_list = {"pb_CameraCircle", "pb_CameraInteract", "pb_CameraClass"};
+    button_name_list = {"CameraCircle", "CameraInteract", "CameraClass"};
 }
 void CameraDockWidget::setupWidget(QWidget *widget)
 {

@@ -21,8 +21,8 @@ LightingMaps_DockWidget::~LightingMaps_DockWidget()
 void LightingMaps_DockWidget::initDockWidget()
 {
     DockWidgetName = "LightingMaps_DockWidget";
-    buttomlist = {"pb_lighting_maps_diffuse_map", "pb_lighting_maps_specular_map", "pb_lighting_maps_exercise2", "pb_lighting_maps_exercise4"};
-    buttom_name_list = {"lighting_maps_diffuse_map", "lighting_maps_specular_map", "lighting_maps_exercise2", "lighting_maps_exercise4"};
+    button_list = {"pb_lighting_maps_diffuse_map", "pb_lighting_maps_specular_map", "pb_lighting_maps_exercise2", "pb_lighting_maps_exercise4"};
+    button_name_list = {"lighting_maps_diffuse_map", "lighting_maps_specular_map", "lighting_maps_exercise2", "lighting_maps_exercise4"};
 }
 void LightingMaps_DockWidget::setupWidget(QWidget *widget)
 {

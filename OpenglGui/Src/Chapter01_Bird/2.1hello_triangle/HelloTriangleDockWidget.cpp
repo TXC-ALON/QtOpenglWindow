@@ -20,8 +20,8 @@ HelloTriangleDockWidget::~HelloTriangleDockWidget()
 void HelloTriangleDockWidget::initDockWidget()
 {
     DockWidgetName = "HelloTriangleDockWidget";
-    buttomlist = {"pb_HelloTriangle", "pb_HelloTriangleIndexed", "pb_HelloTriangleExercise1", "pb_HelloTriangleExercise2", "pb_HelloTriangleExercise3"};
-    buttom_name_list = {"HelloTriangle", "HelloTriangleIndexed", "HelloTriangleExercise1", "HelloTriangleExercise2", "HelloTriangleExercise3"};
+    button_list = {"pb_HelloTriangle", "pb_HelloTriangleIndexed", "pb_HelloTriangleExercise1", "pb_HelloTriangleExercise2", "pb_HelloTriangleExercise3"};
+    button_name_list = {"HelloTriangle", "HelloTriangleIndexed", "HelloTriangleExercise1", "HelloTriangleExercise2", "HelloTriangleExercise3"};
 }
 void HelloTriangleDockWidget::setupWidget(QWidget *widget)
 {

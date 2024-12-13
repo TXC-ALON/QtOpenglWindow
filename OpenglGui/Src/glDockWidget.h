@@ -30,6 +30,6 @@ public:
     Ui::glDockWidget *ui;
     QString DockWidgetName = "-Default-";
     std::vector<QPushButton *> example_buttoms;
-    QStringList buttomlist;
-    QStringList buttom_name_list;
+    QStringList button_list;
+    QStringList button_name_list;
 };

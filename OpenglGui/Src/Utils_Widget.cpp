@@ -1,6 +1,6 @@
 #include "Utils_Widget.h"
 
-QWidget *createButtomsControl(QWidget *parent, QStringList buttomlist, QStringList buttom_name_list, QList<QPushButton *> &buttonReferences)
+QWidget *createButtomsControl(QWidget *parent, QStringList button_list, QStringList button_name_list, QList<QPushButton *> &buttonReferences)
 {
     QWidget *buttomscontrol = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(buttomscontrol);
@@ -8,7 +8,7 @@ QWidget *createButtomsControl(QWidget *parent, QStringList buttomlist, QStringLi
     layout->setSpacing(3);
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     buttomscontrol->setLayout(layout); // 确保设置布局
-    for (int i = 0; i < buttomlist.size(); i++)
+    for (int i = 0; i < button_list.size(); i++)
     {
 
         buttonReferences.push_back(new QPushButton(buttomscontrol));
@@ -16,8 +16,8 @@ QWidget *createButtomsControl(QWidget *parent, QStringList buttomlist, QStringLi
         QSize hintSize = buttonReferences[i]->sizeHint();
         buttonReferences[i]->setMinimumSize(qMax(minSize.width(), hintSize.width()),
                                             qMax(minSize.height(), hintSize.height()));
-        buttonReferences[i]->setObjectName(buttomlist[i]);
-        buttonReferences[i]->setText(buttom_name_list[i]);
+        buttonReferences[i]->setObjectName(button_list[i]);
+        buttonReferences[i]->setText(button_name_list[i]);
         layout->addWidget(buttonReferences[i]);
     }
     buttomscontrol->adjustSize();

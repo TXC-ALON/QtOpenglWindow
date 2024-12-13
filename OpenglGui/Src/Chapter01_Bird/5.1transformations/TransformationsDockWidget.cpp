@@ -16,8 +16,8 @@ TransformationsDockWidget::~TransformationsDockWidget()
 void TransformationsDockWidget::initDockWidget()
 {
     DockWidgetName = "TransformationsDockWidget";
-    buttomlist = {"pb_Transformations"};
-    buttom_name_list = {"Transformations"};
+    button_list = {"pb_Transformations"};
+    button_name_list = {"Transformations"};
 }
 void TransformationsDockWidget::setupWidget(QWidget *widget)
 {

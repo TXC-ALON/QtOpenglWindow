@@ -18,8 +18,8 @@ MultiLights_DockWidget::~MultiLights_DockWidget()
 void MultiLights_DockWidget::initDockWidget()
 {
     DockWidgetName = "MultiLights_DockWidget";
-    buttomlist = {"pb_multiple_lights"};
-    buttom_name_list = {"multiple_lights"};
+    button_list = {"pb_multiple_lights"};
+    button_name_list = {"multiple_lights"};
 }
 void MultiLights_DockWidget::setupWidget(QWidget *widget)
 {

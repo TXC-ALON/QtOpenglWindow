@@ -18,8 +18,8 @@ CoordinateSystemsDockWidget::~CoordinateSystemsDockWidget()
 void CoordinateSystemsDockWidget::initDockWidget()
 {
     DockWidgetName = "CoordinateSystemsDockWidget";
-    buttomlist = {"pb_CoordinateSystems", "pb_CoordinateSystemsDepth", "pb_CoordinateSystemsExercise"};
-    buttom_name_list = {"CoordinateSystems", "CoordinateSystemsDepth", "CoordinateSystemsExercise"};
+    button_list = {"pb_CoordinateSystems", "pb_CoordinateSystemsDepth", "pb_CoordinateSystemsExercise"};
+    button_name_list = {"CoordinateSystems", "CoordinateSystemsDepth", "CoordinateSystemsExercise"};
 }
 void CoordinateSystemsDockWidget::setupWidget(QWidget *widget)
 {
@@ -53,11 +53,11 @@ void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
     QVBoxLayout *layout = new QVBoxLayout(panel);
     example_buttoms.clear();
 
-    for (int i = 0; i < buttomlist.size(); i++)
+    for (int i = 0; i < button_list.size(); i++)
     {
         example_buttoms.push_back(new QPushButton(ui->tool_example));
-        example_buttoms[i]->setObjectName(buttomlist[i]);
-        example_buttoms[i]->setText(QCoreApplication::translate("CoordinateSystemsDockWidget", buttom_name_list[i].toUtf8().constData(), nullptr));
+        example_buttoms[i]->setObjectName(button_list[i]);
+        example_buttoms[i]->setText(QCoreApplication::translate("CoordinateSystemsDockWidget", button_name_list[i].toUtf8().constData(), nullptr));
         layout->addWidget(example_buttoms[i]);
     }
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);

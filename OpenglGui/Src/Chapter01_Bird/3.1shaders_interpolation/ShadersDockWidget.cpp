@@ -16,8 +16,8 @@ ShadersDockWidget::~ShadersDockWidget()
 void ShadersDockWidget::initDockWidget()
 {
     DockWidgetName = "ShadersDockWidget";
-    buttomlist = {"pb_shaders_interpolation"};
-    buttom_name_list = {"shaders_interpolation"};
+    button_list = {"pb_shaders_interpolation"};
+    button_name_list = {"shaders_interpolation"};
 }
 void ShadersDockWidget::setupWidget(QWidget *widget)
 {

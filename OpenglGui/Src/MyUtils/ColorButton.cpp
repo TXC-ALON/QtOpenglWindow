@@ -1,26 +1,50 @@
 #include "ColorButton.h"
 
-ColorButton::ColorButton(QString title, QWidget *parent)
+ColorButton::ColorButton(QString title, QVector3D color, QWidget *parent)
     : QWidget(parent), label(new QLabel(title + ":", this)), button(new QPushButton("", this)), colorlabel(new QLabel("RGB: 255, 255, 255", this))
 {
-    button->setFixedSize(25, 25);                         // 设置按钮的固定大小为25x25像素
-    label->setFixedWidth(label->sizeHint( ).width( ));    // 设置label的固定宽度
-    QHBoxLayout *hLayout = new QHBoxLayout( );
+    titlename = title;
+    button->setFixedSize(25, 25);                    // 设置按钮的固定大小为25x25像素
+    label->setFixedWidth(label->sizeHint().width()); // 设置label的固定宽度
+    QHBoxLayout *hLayout = new QHBoxLayout();
     hLayout->addWidget(label);
     hLayout->addWidget(button);
     hLayout->addWidget(colorlabel);
     setLayout(hLayout);
     connect(button, &QPushButton::clicked, this, &ColorButton::changeColor);
+    setColor(RGBToColor(color));
 }
 
-void ColorButton::changeColor( )
+QColor ColorButton::RGBToColor(QVector3D vector)
+{
+    // 将0-255范围的值转换为0-1范围的浮点数
+    qreal red = vector.x() / 255.0;
+    qreal green = vector.y() / 255.0;
+    qreal blue = vector.z() / 255.0;
+    // 创建QColor对象
+    return QColor::fromRgbF(red, green, blue);
+}
+
+void ColorButton::setColor(QColor color)
+{
+    currentColor = color;
+    qDebug() << titlename << " setcolor is " << currentColor.redF() << " , " << currentColor.greenF() << " , " << currentColor.blueF();
+    button->setStyleSheet(QString("background-color: %1").arg(currentColor.name()));
+    colorlabel->setText(QString("RGB: %1, %2, %3").arg(color.red()).arg(color.green()).arg(color.blue()));
+}
+
+QVector3D ColorButton::getColor() const
+{
+    return QVector3D(currentColor.redF(), currentColor.greenF(), currentColor.blueF());
+}
+
+void ColorButton::changeColor()
 {
     QColorDialog dialog;
     dialog.setCurrentColor(Qt::red);
-    if (dialog.exec( ) == QColorDialog::Accepted)
+    if (dialog.exec() == QColorDialog::Accepted)
     {
-        QColor color = dialog.currentColor( );
-        button->setStyleSheet(QString("background-color: %1").arg(color.name( )));
-        colorlabel->setText(QString("RGB: %1, %2, %3").arg(color.red( )).arg(color.green( )).arg(color.blue( )));
+        QColor color = dialog.currentColor();
+        setColor(color);
     }
 }

@@ -7,22 +7,30 @@
 #include <QLabel>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
-
+#include <QVector3D>
 class ColorButton : public QWidget
 {
     Q_OBJECT
 
 public:
     // 构造函数声明
-    explicit ColorButton(QString title, QWidget *parent = nullptr);
+    explicit ColorButton(QString title, QVector3D color = QVector3D(255, 255, 255), QWidget *parent = nullptr);
 
+public:
+    QColor RGBToColor(QVector3D vector);
 public slots:
     void changeColor();
+    // 设置颜色接口
+    void setColor(QColor color);
+    // 获取颜色接口
+    QVector3D getColor() const;
 
 private:
+    QString titlename;
     QPushButton *button;
     QLabel *label;
     QLabel *colorlabel;
+    QColor currentColor; // 用于存储当前颜色
 };
 
 #endif // COLORBUTTON_H

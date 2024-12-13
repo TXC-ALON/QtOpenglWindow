@@ -59,5 +59,6 @@ bool SliderWithLabel::setValue(double value)
 void SliderWithLabel::onSliderValueChanged(int value)
 {
     label_slider_value->setText(QString::number(getValue(), 'f', 2));
+    // qDebug() << "onSliderValueChanged " << titlename << " value is" << getValue();
     emit slider_valueChanged();
 }

@@ -6,25 +6,30 @@
 Basic_Colors::Basic_Colors(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
-      m_lightPos(1.2, 1.0, 2.0),
+      m_lightPos(0, 0, 1.0),
       m_camera(this)
 {
     QStringList text;
     text << "yaw"
-         << "pitch";
+         << "pitch"
+         << "camera pos";
     for (int i = 0; i < text.size(); ++i)
     {
         QLabel *label = new QLabel(text[i], this);
         label->setStyleSheet("QLabel { color : white; }");
-        label->setGeometry(10, 20 * i, 60, 20);
+        label->setGeometry(10, 20 * i, 70, 20);
     }
     m_labelYaw = new QLabel(this);
     m_labelYaw->setStyleSheet("QLabel { color : white; }");
-    m_labelYaw->setGeometry(80, 0, 60, 20);
+    m_labelYaw->setGeometry(90, 0, 100, 20);
 
     m_labelPitch = new QLabel(this);
     m_labelPitch->setStyleSheet("QLabel { color : white; }");
-    m_labelPitch->setGeometry(80, 20, 60, 20);
+    m_labelPitch->setGeometry(90, 20, 100, 20);
+
+    m_labelCameraPos = new QLabel(this);
+    m_labelCameraPos->setStyleSheet("QLabel { color : white; }");
+    m_labelCameraPos->setGeometry(90, 40, 100, 20);
 }
 
 Basic_Colors::~Basic_Colors()
@@ -33,7 +38,7 @@ Basic_Colors::~Basic_Colors()
 
     m_VBO.destroy();
     m_lightVAO.destroy();
-
+    m_lightCubeVAO.destroy();
     doneCurrent();
 }
 
@@ -87,30 +92,49 @@ void Basic_Colors::initializeGL()
     //
     {
         // 2D rect
+
         GLfloat vertices[] = {
-            -0.5f, -0.5f, -0.5f, 0.5f, -0.5f, -0.5f,
-            0.5f, 0.5f, -0.5f, 0.5f, 0.5f, -0.5f,
-            -0.5f, 0.5f, -0.5f, -0.5f, -0.5f, -0.5f,
+            -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            -0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
 
-            -0.5f, -0.5f, 0.5f, 0.5f, -0.5f, 0.5f,
-            0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-            -0.5f, 0.5f, 0.5f, -0.5f, -0.5f, 0.5f,
+            -0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            -0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            -0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
 
-            -0.5f, 0.5f, 0.5f, -0.5f, 0.5f, -0.5f,
-            -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f,
-            -0.5f, -0.5f, 0.5f, -0.5f, 0.5f, 0.5f,
+            -0.5f, 0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, 0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, 0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
 
-            0.5f, 0.5f, 0.5f, 0.5f, 0.5f, -0.5f,
-            0.5f, -0.5f, -0.5f, 0.5f, -0.5f, -0.5f,
-            0.5f, -0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
+            0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
 
-            -0.5f, -0.5f, -0.5f, 0.5f, -0.5f, -0.5f,
-            0.5f, -0.5f, 0.5f, 0.5f, -0.5f, 0.5f,
-            -0.5f, -0.5f, 0.5f, -0.5f, -0.5f, -0.5f,
+            -0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            -0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
 
-            -0.5f, 0.5f, -0.5f, 0.5f, 0.5f, -0.5f,
-            0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-            -0.5f, 0.5f, 0.5f, -0.5f, 0.5f, -0.5f};
+            -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            -0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f};
 
         // light
         // 1. 绑定顶点数组对象
@@ -121,14 +145,16 @@ void Basic_Colors::initializeGL()
         m_VBO.bind();
         m_VBO.allocate(vertices, sizeof(vertices));
         // 3. 设置顶点属性指针
-        m_lightShader.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
+        m_lightShader.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 6);
         m_lightShader.enableAttributeArray(0);
+        m_lightShader.setAttributeBuffer(1, GL_FLOAT, sizeof(GLfloat) * 3, 3, sizeof(GLfloat) * 6);
+        m_lightShader.enableAttributeArray(1);
 
         // light cube
         m_lightCubeVAO.create();
         QOpenGLVertexArrayObject::Binder vaoBinder1(&m_lightCubeVAO);
         m_VBO.bind();
-        m_lightCubeShader.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 3);
+        m_lightCubeShader.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 6);
         m_lightCubeShader.enableAttributeArray(0);
     }
     // MVP
@@ -137,9 +163,10 @@ void Basic_Colors::initializeGL()
     }
     // 相机类初始化
     m_camera.init();
-    m_camera.setCameraPos({3.7, 2.0, -1.6});
-    m_camera.setYaw(-91.78);
-    m_camera.setPitch(-0.37);
+    m_camera.setCameraPos({1.4, 0.25, 2.75});
+    // m_camera.setCameraPos({0.0, 0.0, 10.0});
+    m_camera.setYaw(-90);
+    m_camera.setPitch(-0.03);
 }
 
 void Basic_Colors::resizeGL(int w, int h)
@@ -164,13 +191,17 @@ void Basic_Colors::paintGL()
 
     m_lightShader.setUniformValue("objectColor", modelcolor->getColor());
     m_lightShader.setUniformValue("lightColor", lightcolor->getColor());
+
+    // pos
+    m_lightShader.setUniformValue("lightPos", m_lightPos);
+    m_lightShader.setUniformValue("viewPos", m_camera.getCameraPos());
+    // strength
+
+    m_lightShader.setUniformValue("ambientStrength", (GLfloat)ambientStrength);
+    m_lightShader.setUniformValue("specularStrength", (GLfloat)specularStrength);
+    m_lightShader.setUniformValue("specularShininess", (GLfloat)specularShininess);
     QVector3D modelColor = modelcolor->getColor();
     QVector3D lightColor = lightcolor->getColor();
-    QVector3D mixedColor = QVector3D(
-        modelColor.x() * lightColor.x(),
-        modelColor.y() * lightColor.y(),
-        modelColor.z() * lightColor.z());
-    qDebug() << "Mixed Color:" << mixedColor;
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
 
@@ -195,6 +226,12 @@ void Basic_Colors::paintGL()
     // show angle
     m_labelYaw->setText(QString::number(m_camera.getYaw()));
     m_labelPitch->setText(QString::number(m_camera.getPitch()));
+    QVector3D CameraPos = m_camera.getCameraPos();
+    QString cameraPosText = QString("%1,%2,%3")
+                                .arg(QString::number(CameraPos.x(), 'f', 2))
+                                .arg(QString::number(CameraPos.y(), 'f', 2))
+                                .arg(QString::number(CameraPos.z(), 'f', 2));
+    m_labelCameraPos->setText(cameraPosText);
 }
 
 bool Basic_Colors::event(QEvent *e)
@@ -213,8 +250,28 @@ QWidget *Basic_Colors::createControlPanel()
 
     layout->addWidget(modelcolor);
     layout->addWidget(lightcolor);
+    QStringList text = {"ambient_Strength", "specular_Strength", "specular_Shininess"};
+    std::vector<float> default_value = {0.1, 1, 32};
+    std::vector<float> steps = {0.001, 0.001, 1};
+    std::vector<std::vector<int>> range = {{0, 1}, {0, 10}, {1, 1000}};
 
+    for (int i = 0; i < text.size(); ++i)
+    {
+        light_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this));
+        layout->addWidget(light_controls[i]);
+        connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+    }
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;
+}
+
+void Basic_Colors::onSliderValueChanged()
+{
+    ambientStrength = light_controls[0]->getValue();
+    specularStrength = light_controls[1]->getValue();
+    specularShininess = light_controls[2]->getValue();
+    // qDebug() << "ambientStrength:" << ambientStrength << ",specularStrength:"
+    //          << specularStrength << ",specularShininess:" << specularShininess;
+    update();
 }

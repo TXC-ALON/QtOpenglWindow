@@ -17,7 +17,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
       ui(new Ui::MainWindow)
 {
-    std::cout << "start MainWindow" << std::endl;
+    std::cout << "start MainWindow " << std::endl;
     ui->setupUi(this);
     setupWidget(this);
 }

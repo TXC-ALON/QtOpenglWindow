@@ -15,7 +15,7 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
 
     QHBoxLayout *layout = new QHBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0); // 移除内部边距
-    layout->setSpacing(0);                  // 移除内部组件之间的间距
+    // layout->setSpacing(0);                  // 移除内部组件之间的间距
     layout->addWidget(label);
     layout->addWidget(slider);
     layout->addWidget(label_slider_value);

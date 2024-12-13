@@ -2,7 +2,7 @@
 
 #include <QDebug>
 #include <QTime>
-#include "ColorButton.h"
+
 Colors::Colors(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
@@ -10,8 +10,7 @@ Colors::Colors(QWidget *parent)
       m_camera(this)
 {
     QStringList text;
-    text << "yaw"
-         << "pitch";
+    text << "yaw" << "pitch";
     for (int i = 0; i < text.size(); ++i)
     {
         QLabel *label = new QLabel(text[i], this);
@@ -49,40 +48,37 @@ void Colors::initializeGL()
 
     glEnable(GL_DEPTH_TEST);
 
-    // shader初始化
+    bool result = true;
+    result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert");
+    if (!result)
     {
-        bool result = true;
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.vert");
-        if (!result)
-        {
-            qDebug() << m_lightShader.log();
-        }
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.frag");
-        if (!result)
-        {
-            qDebug() << m_lightShader.log();
-        }
-        result = m_lightShader.link();
-        if (!result)
-        {
-            qDebug() << m_lightShader.log();
-        }
+        qDebug() << m_lightShader.log();
+    }
+    result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/colors.frag");
+    if (!result)
+    {
+        qDebug() << m_lightShader.log();
+    }
+    result = m_lightShader.link();
+    if (!result)
+    {
+        qDebug() << m_lightShader.log();
+    }
 
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert");
-        if (!result)
-        {
-            qDebug() << m_lightCubeShader.log();
-        }
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag");
-        if (!result)
-        {
-            qDebug() << m_lightCubeShader.log();
-        }
-        result = m_lightCubeShader.link();
-        if (!result)
-        {
-            qDebug() << m_lightCubeShader.log();
-        }
+    result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert");
+    if (!result)
+    {
+        qDebug() << m_lightCubeShader.log();
+    }
+    result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag");
+    if (!result)
+    {
+        qDebug() << m_lightCubeShader.log();
+    }
+    result = m_lightCubeShader.link();
+    if (!result)
+    {
+        qDebug() << m_lightCubeShader.log();
     }
     //
     {
@@ -111,7 +107,6 @@ void Colors::initializeGL()
             -0.5f, 0.5f, -0.5f, 0.5f, 0.5f, -0.5f,
             0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
             -0.5f, 0.5f, 0.5f, -0.5f, 0.5f, -0.5f};
-
         // light
         // 1. 绑定顶点数组对象
         m_lightVAO.create();
@@ -192,20 +187,4 @@ bool Colors::event(QEvent *e)
 {
     m_camera.handle(e);
     return QWidget::event(e);
-}
-
-QWidget *Colors::createControlPanel()
-{
-    QWidget *panel = new QWidget();
-    QVBoxLayout *layout = new QVBoxLayout(panel);
-
-    ColorButton *modelcolor = new ColorButton("物体光照");
-    ColorButton *lightcolor = new ColorButton("光源光照");
-
-    layout->addWidget(modelcolor);
-    layout->addWidget(lightcolor);
-
-    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
-    layout->addItem(verticalSpacer);
-    return panel;
 }

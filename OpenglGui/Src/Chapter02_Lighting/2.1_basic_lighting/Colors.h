@@ -10,27 +10,26 @@
 #include <QMatrix4x4>
 #include <QTimer>
 #include <QLabel>
-#include "glWidget.h"
 #include "CameraUtil.h"
-
+#include "glWidget.h"
 class Colors : public GLWidget
 {
     Q_OBJECT
 public:
     Q_INVOKABLE Colors(QWidget *parent = nullptr);
-    ~Colors();
+    ~Colors( );
 
 protected:
-    virtual void initializeGL() override;
+    virtual void initializeGL( ) override;
     virtual void resizeGL(int w, int h) override;
-    virtual void paintGL() override;
+    virtual void paintGL( ) override;
+
     virtual bool event(QEvent *e) override;
-    QWidget *createControlPanel() override;
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;
     QOpenGLVertexArrayObject m_lightCubeVAO;
-    QOpenGLBuffer m_VBO;
+    QOpenGLBuffer            m_VBO;
 
     QOpenGLShaderProgram m_lightShader;
     QOpenGLShaderProgram m_lightCubeShader;
@@ -45,4 +44,4 @@ private:
     QLabel *m_labelPitch;
 };
 
-#endif // COLORS_H
+#endif    // COLORS_H

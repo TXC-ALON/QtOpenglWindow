@@ -40,14 +40,23 @@ void glDockWidget::create_tool_example(QWidget *widget)
 
 void glDockWidget::refresh_tool_control(GLWidget *widget)
 {
-    int index = ui->toolBox->indexOf(ui->tool_control);
-    ui->toolBox->removeItem(index);
-    ui->tool_control->deleteLater();
-    ui->tool_control = nullptr;
-    ui->tool_control = widget->createControlPanel();
-    if (ui->tool_control)
+
+    QWidget *newControl = widget->createControlPanel();
+    if (newControl) // 如果新的控制面板创建成功
     {
+        int index = ui->toolBox->indexOf(ui->tool_control);
+        if (index != -1) // 确保ui->tool_control已经在toolBox中
+        {
+            ui->toolBox->removeItem(index);
+            ui->tool_control->deleteLater();
+        }
+
+        ui->tool_control = newControl; // 更新ui->tool_control为新的控件
         ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
+        ui->toolBox->setCurrentIndex(1);
     }
-    ui->toolBox->setCurrentIndex(1);
+    else
+    {
+        qDebug() << DockWidgetName << " refresh_tool_control failed!";
+    }
 }

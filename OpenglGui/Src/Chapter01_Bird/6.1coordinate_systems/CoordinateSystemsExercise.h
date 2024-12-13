@@ -15,43 +15,44 @@
 #include <memory>
 #include "glwidget.h"
 #include <QLabel>
+#include "SliderWithLabel.h"
 class CoordinateSystemsExercise : public GLWidget
 {
     Q_OBJECT
 public:
     Q_INVOKABLE CoordinateSystemsExercise(QWidget *parent = nullptr);
-    ~CoordinateSystemsExercise();
+    ~CoordinateSystemsExercise( );
 
 protected:
-    virtual void initializeGL() override;
+    virtual void initializeGL( ) override;
     virtual void resizeGL(int w, int h) override;
-    virtual void paintGL() override;
+    virtual void paintGL( ) override;
 
     virtual void mousePressEvent(QMouseEvent *event) override;
     virtual void mouseMoveEvent(QMouseEvent *event) override;
     virtual void wheelEvent(QWheelEvent *event) override;
 
 public:
-    QWidget *createControlPanel() override;
-    void updateLabel(double value, QLabel *label);
+    QWidget *createControlPanel( ) override;
+    void     updateLabel(double value, QLabel *label);
 
 private:
-    void handleTimeout();
-    void handleMatrix();
+    void handleTimeout( );
+    void handleMatrix( );
+public slots:
+    void onSliderValueChanged( );
 
 private:
     QOpenGLVertexArrayObject m_VAO;
-    QOpenGLBuffer m_VBO;
+    QOpenGLBuffer            m_VBO;
 
     QOpenGLShaderProgram m_program;
 
-    std::unique_ptr<QOpenGLTexture> m_texture[2];
+    std::unique_ptr< QOpenGLTexture > m_texture[2];
 
-    std::vector<QSlider *> m_sliders;
-    std::vector<QLabel *> m_sliders_value;
-
-    std::vector<QVector3D> m_cubePositions;
-    std::vector<QMatrix4x4> m_models;
+    std::vector< SliderWithLabel * > m_sliders;
+    std::vector< QVector3D >         m_cubePositions;
+    std::vector< QMatrix4x4 >        m_models;
 
     QMatrix4x4 m_view;
     QMatrix4x4 m_projection;
@@ -64,4 +65,4 @@ private:
     QTimer m_timer;
 };
 
-#endif // COORDINATESYSTEMSEXERCISE_H
+#endif    // COORDINATESYSTEMSEXERCISE_H

@@ -206,7 +206,8 @@ void CoordinateSystemsExercise::wheelEvent(QWheelEvent *event)
     double factor = degree.y() / 360.0;
 
     factor += 1.0;
-    qDebug() << "wheel degree : " << degree.y() << ", " << "scale factor" << factor;
+    qDebug() << "wheel degree : " << degree.y() << ", "
+             << "scale factor" << factor;
 
     m_view.scale(factor);
     update();
@@ -221,30 +222,24 @@ QWidget *CoordinateSystemsExercise::createControlPanel()
 {
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
+    layout->setSpacing(5); //
     QStringList text;
-    text << "fov" << "aspect ratio" << "near plane" << "far plane"
-         << "view x" << "view y" << "view z";
+    text << "fov"
+         << "aspect ratio"
+         << "near plane"
+         << "far plane"
+         << "view x"
+         << "view y"
+         << "view z";
     std::vector<float> value = {m_fov, m_aspectRatio, m_nearPlane, m_farPlane, 0.0, 0.0, -3.0};
     std::vector<std::vector<int>> range = {{1, 360}, {1, 10}, {1, 100}, {1, 100}, {-10, 10}, {-10, 10}, {-10, 10}};
     for (int i = 0; i < text.size(); ++i)
     {
-        QLabel *label = new QLabel(text[i], this);
-        label->setStyleSheet("QLabel { color : black; }");
-        QHBoxLayout *pairLayout = new QHBoxLayout();
-        m_sliders.push_back(new QSlider(Qt::Horizontal, this));
-        m_sliders[i]->setMinimum(range[i][0]);
-        m_sliders[i]->setMaximum(range[i][1]);
-        m_sliders[i]->setValue(value[i]);
-        m_sliders_value.push_back(new QLabel(QString("%1").arg(static_cast<int>(value[i])), this));
-        pairLayout->addWidget(label);
-        pairLayout->addWidget(m_sliders[i]);
-        pairLayout->addWidget(m_sliders_value[i]);
-        layout->addLayout(pairLayout);
-
-        connect(m_sliders[i], &QSlider::valueChanged, this, &CoordinateSystemsExercise::handleMatrix);
-        connect(m_sliders[i], &QSlider::valueChanged, [this, i](double value)
-                { this->updateLabel(value, m_sliders_value[i]); });
+        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], 0.1, value[i], this));
+        layout->addWidget(m_sliders[i]);
+        connect(m_sliders[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }
+
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;
@@ -256,11 +251,23 @@ void CoordinateSystemsExercise::updateLabel(double value, QLabel *label)
 }
 void CoordinateSystemsExercise::handleMatrix()
 {
-    m_fov = m_sliders[0]->value();
-    m_aspectRatio = m_sliders[1]->value();
-    m_nearPlane = m_sliders[2]->value();
-    m_farPlane = m_sliders[3]->value();
-
+    m_fov = m_sliders[0]->getValue();
+    m_aspectRatio = m_sliders[1]->getValue();
+    m_nearPlane = m_sliders[2]->getValue();
+    m_farPlane = m_sliders[3]->getValue();
+    qDebug() << "m_fov changed to:" << m_fov;
+    qDebug() << "m_aspectRatio changed to:" << m_aspectRatio;
+    qDebug() << "m_nearPlane changed to:" << m_nearPlane;
+    qDebug() << "m_farPlane changed to:" << m_farPlane;
     m_view.setToIdentity();
-    m_view.translate(m_sliders[4]->value(), m_sliders[5]->value(), m_sliders[6]->value());
+    m_view.translate(m_sliders[4]->getValue(), m_sliders[5]->getValue(), m_sliders[6]->getValue());
+}
+
+void CoordinateSystemsExercise::onSliderValueChanged()
+{
+    // // 这里我们可以通过 sender() 来确定是哪个滑块触发了信号
+    // SliderWithLabel *slider = static_cast<SliderWithLabel *>(sender());
+    // double svalue = slider->getValue();
+    // qDebug() << "Slider value changed to:" << svalue;
+    handleMatrix();
 }

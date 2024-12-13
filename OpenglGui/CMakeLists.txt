@@ -154,8 +154,10 @@ SET(UI_FILES
 SET(UTILS_FILES
         Src/utils/CameraUtil.h
         Src/utils/CameraUtil.cpp
-    Src/MyUtils/ColorButton.h
-    Src/MyUtils/ColorButton.cpp
+        Src/MyUtils/ColorButton.h
+        Src/MyUtils/ColorButton.cpp
+        Src/MyUtils/SliderWithLabel.h
+        Src/MyUtils/SliderWithLabel.cpp
 )
 set(app_icon_resource_windows "${CMAKE_CURRENT_SOURCE_DIR}/ico.rc")
 qt6_add_resources(RESOURCE_FILES res.qrc )

@@ -1,0 +1,38 @@
+#ifndef SLIDERWITHLABEL_H
+#define SLIDERWITHLABEL_H
+
+#include <QWidget>
+#include <QLabel>
+#include <QSlider>
+#include <QHBoxLayout>
+#include <QString>
+
+class SliderWithLabel : public QWidget
+{
+    Q_OBJECT
+
+public:
+    // 构造函数声明
+    explicit SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value = 0.0, QWidget *parent = nullptr);
+
+    // 获取滑块的值
+    double getValue() const;
+    bool setValue(double value);
+signals:
+    void slider_valueChanged();
+private slots:
+    // 滑块值变化时的槽函数
+    void onSliderValueChanged(int value);
+
+private:
+    QString titlename;
+    QLabel *label;
+    QSlider *slider;
+    QLabel *label_slider_value;
+    double minimum;
+    double maximum;
+    double step;
+    double default_value;
+};
+
+#endif // SLIDERWITHLABEL_H

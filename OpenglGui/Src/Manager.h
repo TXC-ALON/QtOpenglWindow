@@ -72,6 +72,8 @@ public:
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
     {
+        GLWidget *temp_gl = new GLWidget(mainWindow);
+        addOpenGLWidgetToLayout(temp_gl);
         ClearDockWidget();
         widget = new T(mainWindow);
         mainWindow->ui->dw_example = widget->ui->dw_example;

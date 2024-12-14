@@ -1,0 +1,93 @@
+#include "PositionSpinbox.h"
+#include <QVBoxLayout>
+
+PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, double _default_value, QWidget *parent)
+    : QWidget(parent), minimum(minimum), maximum(maximum), step(step), default_value(_default_value)
+{
+    QVBoxLayout *layout = new QVBoxLayout(this);
+
+    for (int i = 0; i < label_names.size(); i++)
+    {
+        QHBoxLayout *h_layout = new QHBoxLayout();
+
+        QLabel *label = new QLabel(label_names[i], this);
+        QDoubleSpinBox *dspinbox = new QDoubleSpinBox(this);
+        dspinbox->setMinimum(minimum);
+        dspinbox->setMaximum(maximum);
+        dspinbox->setSingleStep(step);
+        dspinbox->setValue(_default_value);
+        dspinbox->setAlignment(Qt::AlignRight); // 设置文本对齐方式为右对齐
+
+        labels.push_back(label);
+        dspinboxs.push_back(dspinbox);
+
+        h_layout->addWidget(label);
+        h_layout->addWidget(dspinbox);
+
+        layout->addLayout(h_layout);
+    }
+    // 连接信号和槽
+    connect(dspinboxs[0], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedX(double)));
+    connect(dspinboxs[1], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedY(double)));
+    connect(dspinboxs[2], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedZ(double)));
+}
+
+double PositionSpinbox::getValueX() const
+{
+    return dspinboxs[0]->value();
+}
+
+double PositionSpinbox::getValueY() const
+{
+    return dspinboxs[1]->value();
+}
+
+double PositionSpinbox::getValueZ() const
+{
+    return dspinboxs[2]->value();
+}
+
+bool PositionSpinbox::setValueX(double value)
+{
+    if (value >= minimum && value <= maximum)
+    {
+        dspinboxs[0]->setValue(value);
+        return true;
+    }
+    return false;
+}
+
+bool PositionSpinbox::setValueY(double value)
+{
+    if (value >= minimum && value <= maximum)
+    {
+        dspinboxs[1]->setValue(value);
+        return true;
+    }
+    return false;
+}
+
+bool PositionSpinbox::setValueZ(double value)
+{
+    if (value >= minimum && value <= maximum)
+    {
+        dspinboxs[2]->setValue(value);
+        return true;
+    }
+    return false;
+}
+
+void PositionSpinbox::onValueChangedX(double value)
+{
+    emit spinbox_valueChangedX(value);
+}
+
+void PositionSpinbox::onValueChangedY(double value)
+{
+    emit spinbox_valueChangedY(value);
+}
+
+void PositionSpinbox::onValueChangedZ(double value)
+{
+    emit spinbox_valueChangedZ(value);
+}

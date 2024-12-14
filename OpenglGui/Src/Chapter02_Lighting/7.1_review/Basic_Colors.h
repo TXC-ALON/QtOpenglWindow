@@ -12,6 +12,7 @@
 #include "glWidget.h"
 #include "CameraUtil.h"
 #include "SliderWithLabel.h"
+#include "PositionSpinbox.h"
 class ColorButton;
 class Basic_Colors : public GLWidget
 {
@@ -59,6 +60,8 @@ private:
     QCheckBox *checkBoxAmbient;
     QCheckBox *checkBoxDiffuse;
     QCheckBox *checkBoxSpecular;
+
+    PositionSpinbox *pPositionSpinbox = nullptr;
 
 private slots:
     void onSliderValueChanged();

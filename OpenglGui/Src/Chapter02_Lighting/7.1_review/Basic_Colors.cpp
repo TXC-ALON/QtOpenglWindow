@@ -256,6 +256,9 @@ QWidget *Basic_Colors::createControlPanel()
     layout->addWidget(lightcolor);
     layout->addWidget(modelcolor);
 
+    QLabel *Light_Label = new QLabel("\n光照模式选择:", this);
+    layout->addWidget(Light_Label);
+
     checkBoxAmbient = new QCheckBox("Ambient", this);
     checkBoxDiffuse = new QCheckBox("Diffuse", this);
     checkBoxSpecular = new QCheckBox("Specular", this);
@@ -270,6 +273,9 @@ QWidget *Basic_Colors::createControlPanel()
     layout->addWidget(checkBoxSpecular);
     QSpacerItem *fixSpacer2 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
     layout->addItem(fixSpacer2);
+
+    QLabel *Light_control_Label = new QLabel("\n光照参数控制:", this);
+    layout->addWidget(Light_control_Label);
     QStringList text = {"ambient_strength", "specular_strength", "specular_shininess"};
     std::vector<float> default_value = {0.1, 1, 32};
     std::vector<float> steps = {0.001, 0.001, 1};
@@ -283,11 +289,16 @@ QWidget *Basic_Colors::createControlPanel()
         layout->addWidget(light_controls[i]);
         connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }
+    QLabel *camera_postion_Label = new QLabel("\n摄像机参数控制:", this);
+    layout->addWidget(camera_postion_Label);
+    pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+    layout->addWidget(pPositionSpinbox);
     // 将复选框的stateChanged信号连接到槽函数
     connect(checkBoxAmbient, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
     connect(checkBoxDiffuse, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
     connect(checkBoxSpecular, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
-    this->adjustSize();
+    panel->adjustSize();
+    qDebug() << "Basic_Colors control Adjusted size:" << panel->size();
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;

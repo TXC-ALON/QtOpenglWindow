@@ -1,5 +1,5 @@
 #include "glDockWidget.h"
-
+#include "Manager.h"
 glDockWidget::glDockWidget(QWidget *parent)
     : QWidget(parent),
       ui(new Ui::glDockWidget)
@@ -40,7 +40,6 @@ void glDockWidget::create_tool_example(QWidget *widget)
 
 void glDockWidget::refresh_tool_control(GLWidget *widget)
 {
-
     QWidget *newControl = widget->createControlPanel();
     if (newControl) // 如果新的控制面板创建成功
     {
@@ -50,10 +49,11 @@ void glDockWidget::refresh_tool_control(GLWidget *widget)
             ui->toolBox->removeItem(index);
             ui->tool_control->deleteLater();
         }
-
+        // newControl->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
         ui->tool_control = newControl; // 更新ui->tool_control为新的控件
         ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
         ui->toolBox->setCurrentIndex(1);
+        Manager::get_instance()->mainWindow->adjustSize();
     }
     else
     {

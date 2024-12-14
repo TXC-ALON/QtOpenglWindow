@@ -158,6 +158,10 @@ SET(UTILS_FILES
         Src/MyUtils/ColorButton.cpp
         Src/MyUtils/SliderWithLabel.h
         Src/MyUtils/SliderWithLabel.cpp
+        Src/MyUtils/PositionSpinbox.h
+        Src/MyUtils/PositionSpinbox.cpp
+
+        
 )
 set(app_icon_resource_windows "${CMAKE_CURRENT_SOURCE_DIR}/ico.rc")
 qt6_add_resources(RESOURCE_FILES res.qrc )

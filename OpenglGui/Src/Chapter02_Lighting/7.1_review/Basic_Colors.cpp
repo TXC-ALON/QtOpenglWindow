@@ -250,61 +250,64 @@ QWidget *Basic_Colors::createControlPanel()
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
 
-    lightcolor = new ColorButton("光源光照", QVector3D(255, 255, 255));
-    modelcolor = new ColorButton("物体光照", QVector3D(255, 127.5, 76.5));
-
-    layout->addWidget(lightcolor);
-    layout->addWidget(modelcolor);
-
-    QLabel *Light_Label = new QLabel("\n光照模式选择:", this);
-    layout->addWidget(Light_Label);
-
-    checkBoxAmbient = new QCheckBox("Ambient", this);
-    checkBoxDiffuse = new QCheckBox("Diffuse", this);
-    checkBoxSpecular = new QCheckBox("Specular", this);
-    checkBoxAmbient->setChecked(useAmbient);   // 默认启用环境光
-    checkBoxDiffuse->setChecked(useDiffuse);   // 默认启用漫反射光
-    checkBoxSpecular->setChecked(useSpecular); // 默认启用镜面光
-
-    QSpacerItem *fixSpacer1 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
-    layout->addItem(fixSpacer1);
-    layout->addWidget(checkBoxAmbient);
-    layout->addWidget(checkBoxDiffuse);
-    layout->addWidget(checkBoxSpecular);
-    QSpacerItem *fixSpacer2 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
-    layout->addItem(fixSpacer2);
-
-    QLabel *Light_control_Label = new QLabel("\n光照参数控制:", this);
-    layout->addWidget(Light_control_Label);
-    QStringList text = {"ambient_strength", "specular_strength", "specular_shininess"};
-    std::vector<float> default_value = {0.1, 1, 32};
-    std::vector<float> steps = {0.001, 0.001, 1};
-    std::vector<std::vector<int>> range = {{0, 1}, {0, 10}, {1, 1000}}; // 正常specular_strength是0-1，不过开放一下看看效果
-    for (int i = 0; i < text.size(); ++i)
     {
-        light_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this));
+        lightcolor = new ColorButton("光源光照", QVector3D(255, 255, 255));
+        modelcolor = new ColorButton("物体光照", QVector3D(255, 127.5, 76.5));
 
-        QSize hintSize = light_controls[i]->sizeHint();
-        light_controls[i]->setMinimumSize(hintSize);
-        layout->addWidget(light_controls[i]);
-        connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+        layout->addWidget(lightcolor);
+        layout->addWidget(modelcolor);
     }
-    QLabel *llight_postion_Label = new QLabel("\n光源位置控制:", this);
-    layout->addWidget(llight_postion_Label);
-    pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
-    layout->addWidget(pPositionSpinbox);
-    pPositionSpinbox->setValueX(m_lightPos.x());
-    pPositionSpinbox->setValueY(m_lightPos.y());
-    pPositionSpinbox->setValueZ(m_lightPos.z());
+    {
+        QLabel *Light_Label = new QLabel("\n光照模式选择:", this);
+        layout->addWidget(Light_Label);
+        QHBoxLayout *hlayout = new QHBoxLayout();
+        checkBoxAmbient = new QCheckBox("Ambient", this);
+        checkBoxDiffuse = new QCheckBox("Diffuse", this);
+        checkBoxSpecular = new QCheckBox("Specular", this);
+        checkBoxAmbient->setChecked(useAmbient);   // 默认启用环境光
+        checkBoxDiffuse->setChecked(useDiffuse);   // 默认启用漫反射光
+        checkBoxSpecular->setChecked(useSpecular); // 默认启用镜面光
+        // QSpacerItem *fixSpacer1 = new QSpacerItem(20, 15, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Minimum);
+        // layout->addItem(fixSpacer1);
+        hlayout->addWidget(checkBoxAmbient);
+        hlayout->addWidget(checkBoxDiffuse);
+        hlayout->addWidget(checkBoxSpecular);
+        layout->addLayout(hlayout);
+        // 将复选框的stateChanged信号连接到槽函数
+        connect(checkBoxAmbient, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+        connect(checkBoxDiffuse, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+        connect(checkBoxSpecular, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
+    }
 
-    connect(pPositionSpinbox, &PositionSpinbox::spinbox_valueChanged, this, &Basic_Colors::onPositionChanged);
+    {
+        QLabel *Light_control_Label = new QLabel("\n光照参数控制:", this);
+        layout->addWidget(Light_control_Label);
+        QStringList text = {"ambient_strength", "specular_strength", "specular_shininess"};
+        std::vector<float> default_value = {0.1, 1, 32};
+        std::vector<float> steps = {0.001, 0.001, 1};
+        std::vector<std::vector<int>> range = {{0, 1}, {0, 10}, {1, 1000}}; // 正常specular_strength是0-1，不过开放一下看看效果
+        for (int i = 0; i < text.size(); ++i)
+        {
+            light_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this));
 
-    // 将复选框的stateChanged信号连接到槽函数
-    connect(checkBoxAmbient, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
-    connect(checkBoxDiffuse, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
-    connect(checkBoxSpecular, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
-    panel->adjustSize();
-    qDebug() << "Basic_Colors control Adjusted size:" << panel->size();
+            QSize hintSize = light_controls[i]->sizeHint();
+            light_controls[i]->setMinimumSize(hintSize);
+            layout->addWidget(light_controls[i]);
+            connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+        }
+    }
+
+    {
+        QLabel *llight_postion_Label = new QLabel("\n光源位置控制:", this);
+        layout->addWidget(llight_postion_Label);
+        pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+        layout->addWidget(pPositionSpinbox);
+        pPositionSpinbox->setValueX(m_lightPos.x());
+        pPositionSpinbox->setValueY(m_lightPos.y());
+        pPositionSpinbox->setValueZ(m_lightPos.z());
+        connect(pPositionSpinbox, &PositionSpinbox::spinbox_valueChanged, this, &Basic_Colors::onPositionChanged);
+    }
+
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;

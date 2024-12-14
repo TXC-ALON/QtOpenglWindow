@@ -79,15 +79,18 @@ bool PositionSpinbox::setValueZ(double value)
 
 void PositionSpinbox::onValueChangedX(double value)
 {
+    emit spinbox_valueChanged();
     emit spinbox_valueChangedX(value);
 }
 
 void PositionSpinbox::onValueChangedY(double value)
 {
+    emit spinbox_valueChanged();
     emit spinbox_valueChangedY(value);
 }
 
 void PositionSpinbox::onValueChangedZ(double value)
 {
+    emit spinbox_valueChanged();
     emit spinbox_valueChangedZ(value);
 }

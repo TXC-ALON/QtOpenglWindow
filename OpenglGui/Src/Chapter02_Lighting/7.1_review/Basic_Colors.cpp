@@ -289,10 +289,16 @@ QWidget *Basic_Colors::createControlPanel()
         layout->addWidget(light_controls[i]);
         connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }
-    QLabel *camera_postion_Label = new QLabel("\n摄像机参数控制:", this);
-    layout->addWidget(camera_postion_Label);
+    QLabel *llight_postion_Label = new QLabel("\n光源位置控制:", this);
+    layout->addWidget(llight_postion_Label);
     pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
     layout->addWidget(pPositionSpinbox);
+    pPositionSpinbox->setValueX(m_lightPos.x());
+    pPositionSpinbox->setValueY(m_lightPos.y());
+    pPositionSpinbox->setValueZ(m_lightPos.z());
+
+    connect(pPositionSpinbox, &PositionSpinbox::spinbox_valueChanged, this, &Basic_Colors::onPositionChanged);
+
     // 将复选框的stateChanged信号连接到槽函数
     connect(checkBoxAmbient, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
     connect(checkBoxDiffuse, &QCheckBox::stateChanged, this, &Basic_Colors::onCheckBoxChanged);
@@ -310,6 +316,15 @@ void Basic_Colors::onCheckBoxChanged()
     useDiffuse = checkBoxDiffuse->isChecked();
     useSpecular = checkBoxSpecular->isChecked();
     // qDebug() << "Ambient: " << useAmbient << ", Diffuse: " << useDiffuse << ", Specular: " << useSpecular;
+    update();
+}
+
+void Basic_Colors::onPositionChanged()
+{
+    double pos_x = pPositionSpinbox->getValueX();
+    double pos_y = pPositionSpinbox->getValueY();
+    double pos_z = pPositionSpinbox->getValueZ();
+    m_lightPos = QVector3D(pos_x, pos_y, pos_z);
     update();
 }
 

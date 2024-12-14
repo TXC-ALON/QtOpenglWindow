@@ -66,4 +66,5 @@ private:
 private slots:
     void onSliderValueChanged();
     void onCheckBoxChanged();
+    void onPositionChanged();
 };

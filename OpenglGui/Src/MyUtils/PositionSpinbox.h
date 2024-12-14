@@ -27,7 +27,7 @@ signals:
     void spinbox_valueChangedX(double value);
     void spinbox_valueChangedY(double value);
     void spinbox_valueChangedZ(double value);
-
+    void spinbox_valueChanged();
 private slots:
     // 滑块值变化时的槽函数
     void onValueChangedX(double value);

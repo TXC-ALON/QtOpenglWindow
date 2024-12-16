@@ -13,7 +13,37 @@
 #include "CameraUtil.h"
 #include "SliderWithLabel.h"
 #include "PositionSpinbox.h"
+#include <QString>
+#include <QComboBox>
 class ColorButton;
+class Material
+{
+public:
+    Material() : name(""), ambient(0.0f, 0.0f, 0.0f), diffuse(0.0f, 0.0f, 0.0f), specular(0.0f, 0.0f, 0.0f), shininess(0.0f) {}
+
+    Material(const QString &name, const QVector3D &ambient, const QVector3D &diffuse, const QVector3D &specular, float shininess)
+        : name(name), ambient(ambient), diffuse(diffuse), specular(specular), shininess(shininess) {}
+
+    QString getName() const { return name; }
+    QVector3D getAmbient() const { return ambient; }
+    QVector3D getDiffuse() const { return diffuse; }
+    QVector3D getSpecular() const { return specular; }
+    float getShininess() const { return shininess; }
+
+    // 如果需要，可以添加设置器（setter）函数
+    void setName(const QString &newName) { name = newName; }
+    void setAmbient(const QVector3D &newAmbient) { ambient = newAmbient; }
+    void setDiffuse(const QVector3D &newDiffuse) { diffuse = newDiffuse; }
+    void setSpecular(const QVector3D &newSpecular) { specular = newSpecular; }
+    void setShininess(float newShininess) { shininess = newShininess; }
+
+public:
+    QString name;
+    QVector3D ambient;
+    QVector3D diffuse;
+    QVector3D specular;
+    float shininess;
+};
 class Light_Materials : public GLWidget
 {
     Q_OBJECT
@@ -47,6 +77,7 @@ private:
     QLabel *m_labelCameraPos;
 
 private:
+    void set_camera_labels();
     ColorButton *modelcolor;
     ColorButton *lightcolor;
     double ambientStrength = 0.1;
@@ -62,9 +93,12 @@ private:
     QCheckBox *checkBoxSpecular;
 
     PositionSpinbox *pPositionSpinbox = nullptr;
+    Material current_material;
+    QList<Material> materials;
+    void InitializeMaterials();
 
 private slots:
-    void onSliderValueChanged();
     void onCheckBoxChanged();
     void onPositionChanged();
+    void updateMaterial(int index);
 };

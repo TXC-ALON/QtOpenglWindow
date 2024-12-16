@@ -10,7 +10,7 @@ Materials::Materials(QWidget *parent)
       m_camera(this)
 {
     m_timer.start(18);
-    connect(&m_timer, &QTimer::timeout, this, &Materials::handleTimeout);
+    // connect(&m_timer, &QTimer::timeout, this, &Materials::handleTimeout);
 }
 
 Materials::~Materials()

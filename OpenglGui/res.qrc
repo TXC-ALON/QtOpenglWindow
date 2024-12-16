@@ -66,6 +66,9 @@
         <file>Resources/shaders/02_Lighting/06_review_lighting/colors.vert</file>
         <file>Resources/shaders/02_Lighting/06_review_lighting/light_cube.frag</file>
         <file>Resources/shaders/02_Lighting/06_review_lighting/light_cube.vert</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/materials.frag</file>
+        <file>Resources/shaders/02_Lighting/06_review_lighting/materials.vert</file>
+
 
         
     </qresource>

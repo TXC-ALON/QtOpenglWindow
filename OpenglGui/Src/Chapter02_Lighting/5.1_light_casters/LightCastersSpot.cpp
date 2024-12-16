@@ -55,7 +55,7 @@ LightCastersSpot::LightCastersSpot(QWidget *parent)
     connect(m_checkBox, &QCheckBox::clicked, m_sliderOuterCutOff, &QSlider::setVisible);
 
     m_timer.start(10);
-    connect(&m_timer, &QTimer::timeout, this, &LightCastersSpot::handleTimeout);
+    // connect(&m_timer, &QTimer::timeout, this, &LightCastersSpot::handleTimeout);
 }
 
 LightCastersSpot::~LightCastersSpot()

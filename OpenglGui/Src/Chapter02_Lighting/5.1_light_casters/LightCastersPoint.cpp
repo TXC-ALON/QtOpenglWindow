@@ -34,7 +34,7 @@ LightCastersPoint::LightCastersPoint(QWidget *parent)
     m_sliderLightQuadratic->setMinimum(1);
 
     m_timer.start(10);
-    connect(&m_timer, &QTimer::timeout, this, &LightCastersPoint::handleTimeout);
+    // connect(&m_timer, &QTimer::timeout, this, &LightCastersPoint::handleTimeout);
 }
 
 LightCastersPoint::~LightCastersPoint()

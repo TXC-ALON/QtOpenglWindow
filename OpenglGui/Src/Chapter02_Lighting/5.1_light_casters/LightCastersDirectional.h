@@ -13,6 +13,7 @@
 #include <QLabel>
 #include "CameraUtil.h"
 #include "glWidget.h"
+#include "PositionSpinbox.h"
 class LightCastersDirectional : public GLWidget
 {
     Q_OBJECT
@@ -26,9 +27,12 @@ protected:
     virtual void paintGL() override;
 
     virtual bool event(QEvent *e) override;
+    QWidget *createControlPanel() override;
 
 private:
     void handleTimeout();
+    PositionSpinbox *pPositionSpinbox = nullptr;
+    void onPositionChanged();
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;
@@ -45,7 +49,7 @@ private:
     float m_matrixLight;
     float m_matrixMove;
 
-    QVector3D m_lightPos;
+    QVector3D m_light_direction;
 
     QMatrix4x4 m_projection;
 

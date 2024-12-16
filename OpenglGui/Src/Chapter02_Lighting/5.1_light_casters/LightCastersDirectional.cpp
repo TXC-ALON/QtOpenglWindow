@@ -6,11 +6,11 @@
 LightCastersDirectional::LightCastersDirectional(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
-      m_lightPos(1.2, 1.0, 2.0),
+      m_light_direction(0, 0, -1),
       m_camera(this)
 {
     m_timer.start(10);
-    connect(&m_timer, &QTimer::timeout, this, &LightCastersDirectional::handleTimeout);
+    // connect(&m_timer, &QTimer::timeout, this, &LightCastersDirectional::handleTimeout);
 }
 
 LightCastersDirectional::~LightCastersDirectional()
@@ -42,12 +42,12 @@ void LightCastersDirectional::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise4.vert");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/04_Light_Casters/light_casters_directional.vert");
         if (!result)
         {
             qDebug() << m_lightShader.log();
         }
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/03_Lighting_Maps/lighting_maps_exercise4.frag");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/04_Light_Casters/light_casters_directional.frag");
         if (!result)
         {
             qDebug() << m_lightShader.log();
@@ -200,6 +200,7 @@ void LightCastersDirectional::initializeGL()
         for (int i = 0; i < m_cubePositions.size(); ++i)
         {
             m_models[i].translate(m_cubePositions[i]);
+            m_models[i].rotate(20.0f * i, QVector3D(1.0f, 0.3f, 0.5f));
         }
         m_projection.perspective(45.0, 1.0 * width() / height(), 0.1, 100.0);
     }
@@ -232,12 +233,14 @@ void LightCastersDirectional::paintGL()
     m_lightShader.setUniformValue("projection", m_projection);
     m_lightShader.setUniformValue("view", m_camera.getViewMatrix());
     m_lightShader.setUniformValue("model", QMatrix4x4());
+
     // pos
     m_lightShader.setUniformValue("viewPos", m_camera.getCameraPos());
     // material
     m_lightShader.setUniformValue("material.shininess", GLfloat(64.0));
-    // light
-    m_lightShader.setUniformValue("light.direction", QVector3D(-0.2, -1.0, -0.3));
+    // lt
+
+    m_lightShader.setUniformValue("light.direction", m_light_direction);
     m_lightShader.setUniformValue("light.ambient", QVector3D(0.2, 0.2, 0.2));
     m_lightShader.setUniformValue("light.diffuse", QVector3D(0.5, 0.5, 0.5));
     m_lightShader.setUniformValue("light.specular", QVector3D(1.0, 1.0, 1.0));
@@ -248,7 +251,10 @@ void LightCastersDirectional::paintGL()
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
     {
-        // m_models[i].rotate(1.0 , {0.5, 1.0, 0.0});
+        // m_models[i].rotate(1.0, {0.5, 1.0, 0.0});
+
+        // m_models[i].rotate(20 * i, QVector3D(1.0f, 0.3f, 0.5f));
+
         m_lightShader.setUniformValue("model", m_models[i]);
         glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
     }
@@ -264,7 +270,7 @@ void LightCastersDirectional::paintGL()
     m_lightCubeShader.setUniformValue("projection", m_projection);
     m_lightCubeShader.setUniformValue("view", m_camera.getViewMatrix());
     QMatrix4x4 model;
-    model.translate(m_lightPos);
+    model.translate(-m_light_direction * 30);
     model.scale(0.2);
     m_lightCubeShader.setUniformValue("model", model);
 
@@ -286,4 +292,31 @@ void LightCastersDirectional::handleTimeout()
     m_matrixMove = cur;
     m_matrixLight = (1.0 + sin(cur)) / 2 + 0.5;
     update();
+}
+void LightCastersDirectional::onPositionChanged()
+{
+    double pos_x = pPositionSpinbox->getValueX();
+    double pos_y = pPositionSpinbox->getValueY();
+    double pos_z = pPositionSpinbox->getValueZ();
+    m_light_direction = QVector3D(pos_x, pos_y, pos_z);
+    update();
+}
+QWidget *LightCastersDirectional::createControlPanel()
+{
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    {
+        QLabel *llight_postion_Label = new QLabel("\n光源方向控制:", this);
+        layout->addWidget(llight_postion_Label);
+        pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+        layout->addWidget(pPositionSpinbox);
+        pPositionSpinbox->setValueX(m_light_direction.x());
+        pPositionSpinbox->setValueY(m_light_direction.y());
+        pPositionSpinbox->setValueZ(m_light_direction.z());
+        connect(pPositionSpinbox, &PositionSpinbox::spinbox_valueChanged, this, &LightCastersDirectional::onPositionChanged);
+    }
+
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    return panel;
 }

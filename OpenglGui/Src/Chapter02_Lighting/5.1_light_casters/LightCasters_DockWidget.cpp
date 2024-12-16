@@ -43,7 +43,7 @@ void LightCasters_DockWidget::pb_LightCastersDirectional_clicked()
     std::cout << "pb_LightCastersDirectional_clicked" << std::endl;
     pLightCastersDirectional = new LightCastersDirectional(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pLightCastersDirectional);
-    // refresh_tool_control(pLightCastersDirectional);//如果有控件,刷新控件
+    refresh_tool_control(pLightCastersDirectional); // 如果有控件,刷新控件
 }
 void LightCasters_DockWidget::pb_LightCastersPoint_clicked()
 {

@@ -144,6 +144,10 @@ SET(SRC
         Src/Chapter02_Lighting/7.1_review/ReviewLighting_DockWidget.cpp
         Src/Chapter02_Lighting/7.1_review/Basic_Colors.h
         Src/Chapter02_Lighting/7.1_review/Basic_Colors.cpp
+        Src/Chapter02_Lighting/7.1_review/Light_Materials.h
+        Src/Chapter02_Lighting/7.1_review/Light_Materials.cpp
+
+        
 
 
         )

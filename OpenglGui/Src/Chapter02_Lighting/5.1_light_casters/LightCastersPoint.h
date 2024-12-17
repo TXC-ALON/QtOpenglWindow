@@ -13,6 +13,15 @@
 #include <QLabel>
 #include "CameraUtil.h"
 #include "glWidget.h"
+#include "PositionSpinbox.h"
+#include "QComboBox"
+struct Data
+{
+    double constant;
+    double linear;
+    double quadratic;
+};
+
 class LightCastersPoint : public GLWidget
 {
     Q_OBJECT
@@ -26,9 +35,14 @@ protected:
     virtual void paintGL() override;
 
     virtual bool event(QEvent *e) override;
+    QWidget *createControlPanel() override;
 
 private:
     void handleTimeout();
+    PositionSpinbox *pPositionSpinbox = nullptr;
+    void onPositionChanged();
+private slots:
+    void onDistanceChanged(int);
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;
@@ -59,6 +73,17 @@ private:
     QSlider *m_sliderLightConstant;
     QSlider *m_sliderLightLinear;
     QSlider *m_sliderLightQuadratic;
+
+    double constant = 1.0;
+    double linear = 0.09;
+    double quadratic = 0.032;
+
+    QMap<int, Data> data;
+    QMap<int, Data> prepare_data();
+    QComboBox *comboBox;
+    QLabel *labelConstant;
+    QLabel *labelLinear;
+    QLabel *labelQuadratic;
 };
 
 #endif // LIGHTCASTERSPOINT_H

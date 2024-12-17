@@ -306,8 +306,8 @@ QWidget *LightCastersDirectional::createControlPanel()
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
     {
-        QLabel *llight_postion_Label = new QLabel("\n光源方向控制:", this);
-        layout->addWidget(llight_postion_Label);
+        QLabel *light_postion_Label = new QLabel("\n光源方向控制:", this);
+        layout->addWidget(light_postion_Label);
         pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
         layout->addWidget(pPositionSpinbox);
         pPositionSpinbox->setValueX(m_light_direction.x());

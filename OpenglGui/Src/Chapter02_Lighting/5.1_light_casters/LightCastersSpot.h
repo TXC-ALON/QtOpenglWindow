@@ -14,6 +14,9 @@
 #include <QCheckBox>
 #include "CameraUtil.h"
 #include "glWidget.h"
+#include "PositionSpinbox.h"
+#include <QComboBox>
+#include "SliderWithLabel.h"
 class LightCastersSpot : public GLWidget
 {
     Q_OBJECT
@@ -25,13 +28,25 @@ protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
-
+    QWidget *createControlPanel() override;
     virtual bool event(QEvent *e) override;
 
 private:
     void handleTimeout();
+    PositionSpinbox *pPositionSpinbox = nullptr;
+private slots:
+    void onPositionChanged();
+    void onDistanceChanged(int);
+    void onSliderValueChanged();
+    void onSoftButtonChanged(int state);
 
 private:
+    struct Data
+    {
+        double constant;
+        double linear;
+        double quadratic;
+    };
     QOpenGLVertexArrayObject m_lightVAO;
     QOpenGLVertexArrayObject m_lightCubeVAO;
     QOpenGLBuffer m_VBO;
@@ -57,13 +72,23 @@ private:
 
     QTimer m_timer;
 
-    QSlider *m_sliderLightConstant;
-    QSlider *m_sliderLightLinear;
-    QSlider *m_sliderLightQuadratic;
-    QSlider *m_sliderCutOff;
-    QSlider *m_sliderOuterCutOff;
+    QList<SliderWithLabel *> light_controls;
 
     QCheckBox *m_checkBox;
+
+    double constant = 1.0;
+    double linear = 0.09;
+    double quadratic = 0.032;
+
+    QMap<int, LightCastersSpot::Data> data;
+    QMap<int, LightCastersSpot::Data> prepare_data();
+    QComboBox *comboBox;
+    QLabel *labelConstant;
+    QLabel *labelLinear;
+    QLabel *labelQuadratic;
+
+    double m_sliderCutOff = 15;
+    double m_sliderOuterCutOff = 15;
 };
 
 #endif // LIGHTCASTERSSPOT_H

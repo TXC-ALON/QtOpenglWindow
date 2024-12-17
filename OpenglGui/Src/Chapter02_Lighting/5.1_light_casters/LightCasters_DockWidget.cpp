@@ -58,5 +58,5 @@ void LightCasters_DockWidget::pb_LightCastersSpot_clicked()
     std::cout << "pb_LightCastersSpot_clicked" << std::endl;
     pLightCastersSpot = new LightCastersSpot(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pLightCastersSpot);
-    // refresh_tool_control(pLightCastersSpot);//如果有控件,刷新控件
+    refresh_tool_control(pLightCastersSpot); // 如果有控件,刷新控件
 }

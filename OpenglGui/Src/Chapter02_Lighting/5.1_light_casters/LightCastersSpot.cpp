@@ -2,60 +2,16 @@
 
 #include <QDebug>
 #include <QTime>
-
+#include "Manager.h"
 LightCastersSpot::LightCastersSpot(QWidget *parent)
     : GLWidget(parent),
       m_VBO(QOpenGLBuffer::VertexBuffer),
       m_lightPos(1.2, 1.0, 2.0),
       m_camera(this)
 {
-    m_checkBox = new QCheckBox("soft spot", this);
-    m_checkBox->setGeometry(10, 0, 80, 20);
-    m_checkBox->setStyleSheet("QCheckBox { color : white; }");
 
-    QStringList text;
-    text << "light constant" << "light linear" << "light quadratic" << "light cutOff" << "light outerCutOff";
-    for (int i = 0; i < text.size(); ++i)
-    {
-        QLabel *label = new QLabel(text[i], this);
-        label->setStyleSheet("QLabel { color : white; }");
-        label->setGeometry(10, 20 * i + 20, 120, 20);
-        if (i == text.size() - 1)
-        {
-            label->setVisible(false);
-            connect(m_checkBox, &QCheckBox::clicked, label, &QLabel::setVisible);
-        }
-    }
-    m_sliderLightConstant = new QSlider(Qt::Horizontal, this);
-    m_sliderLightLinear = new QSlider(Qt::Horizontal, this);
-    m_sliderLightQuadratic = new QSlider(Qt::Horizontal, this);
-    m_sliderCutOff = new QSlider(Qt::Horizontal, this);
-    m_sliderOuterCutOff = new QSlider(Qt::Horizontal, this);
-    m_sliderOuterCutOff->setVisible(false);
-
-    m_sliderLightConstant->setGeometry(140, 20, 80, 20);
-    m_sliderLightLinear->setGeometry(140, 40, 80, 20);
-    m_sliderLightQuadratic->setGeometry(140, 60, 80, 20);
-    m_sliderCutOff->setGeometry(140, 80, 80, 20);
-    m_sliderOuterCutOff->setGeometry(140, 100, 80, 20);
-
-    m_sliderLightConstant->setMaximum(1000);
-    m_sliderLightLinear->setMaximum(1000);
-    m_sliderLightQuadratic->setMaximum(1000);
-    m_sliderCutOff->setMaximum(90);
-    m_sliderOuterCutOff->setMaximum(90);
-    m_sliderOuterCutOff->setValue(90);
-
-    m_sliderLightConstant->setMinimum(1);
-    m_sliderLightLinear->setMinimum(1);
-    m_sliderLightQuadratic->setMinimum(1);
-    m_sliderCutOff->setMinimum(1);
-    m_sliderOuterCutOff->setMinimum(1);
-
-    connect(m_checkBox, &QCheckBox::clicked, m_sliderOuterCutOff, &QSlider::setVisible);
-
-    m_timer.start(10);
-    // connect(&m_timer, &QTimer::timeout, this, &LightCastersSpot::handleTimeout);
+    // m_timer.start(10);
+    //  connect(&m_timer, &QTimer::timeout, this, &LightCastersSpot::handleTimeout);
 }
 
 LightCastersSpot::~LightCastersSpot()
@@ -284,22 +240,25 @@ void LightCastersSpot::paintGL()
     // light
     m_lightShader.setUniformValue("light.position", m_lightPos);
     m_lightShader.setUniformValue("light.direction", m_camera.getCameraDirection());
-    m_lightShader.setUniformValue("light.cutOff", GLfloat(cos(m_sliderCutOff->value() * 3.1415926 / 180)));
-    m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderOuterCutOff->value() * 3.1415926 / 180)));
+    m_lightShader.setUniformValue("light.cutOff", GLfloat(cos(m_sliderCutOff * 3.1415926 / 180)));
+    m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderOuterCutOff * 3.1415926 / 180)));
+
     if (m_checkBox->isChecked())
     {
-        m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderOuterCutOff->value() * 3.1415926 / 180)));
+        m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderOuterCutOff * 3.1415926 / 180)));
     }
     else
     {
-        m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderCutOff->value() * 3.1415926 / 180)));
+        m_lightShader.setUniformValue("light.outerCutOff", GLfloat(cos(m_sliderCutOff * 3.1415926 / 180)));
     }
+
     m_lightShader.setUniformValue("light.ambient", QVector3D(0.2, 0.2, 0.2));
     m_lightShader.setUniformValue("light.diffuse", QVector3D(0.5, 0.5, 0.5));
     m_lightShader.setUniformValue("light.specular", QVector3D(1.0, 1.0, 1.0));
-    m_lightShader.setUniformValue("light.constant", GLfloat(m_sliderLightConstant->value()));
-    m_lightShader.setUniformValue("light.linear", GLfloat(m_sliderLightLinear->value() / 1000.0));
-    m_lightShader.setUniformValue("light.quadratic", GLfloat(m_sliderLightQuadratic->value() / 1000.0));
+
+    m_lightShader.setUniformValue("light.constant", GLfloat(constant));
+    m_lightShader.setUniformValue("light.linear", GLfloat(linear));
+    m_lightShader.setUniformValue("light.quadratic", GLfloat(quadratic));
     // emission
     m_lightShader.setUniformValue("matrixMove", GLfloat(m_matrixMove));
     m_lightShader.setUniformValue("matrixLight", GLfloat(m_matrixLight));
@@ -333,6 +292,74 @@ void LightCastersSpot::paintGL()
     m_lightCubeShader.release();
 }
 
+QWidget *LightCastersSpot::createControlPanel()
+{
+    qDebug() << "createControlPanel() start";
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    {
+        QLabel *light_postion_Label = new QLabel("\n光源位置控制:", this);
+        layout->addWidget(light_postion_Label);
+        pPositionSpinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+        layout->addWidget(pPositionSpinbox);
+        pPositionSpinbox->setValueX(m_lightPos.x());
+        pPositionSpinbox->setValueY(m_lightPos.y());
+        pPositionSpinbox->setValueZ(m_lightPos.z());
+        connect(pPositionSpinbox, &PositionSpinbox::spinbox_valueChanged, this, &LightCastersSpot::onPositionChanged);
+    }
+    // 创建ComboBox
+    comboBox = new QComboBox(this);
+    data = prepare_data();
+
+    for (auto it = data.begin(); it != data.end(); ++it)
+    {
+        comboBox->addItem(QString::number(it.key()));
+    }
+
+    // 创建标签
+
+    QLabel *light_attenuation_Label = new QLabel("\n光源衰减控制:", this);
+    layout->addWidget(light_attenuation_Label);
+    labelConstant = new QLabel("Constant: ", this);
+    labelLinear = new QLabel("Linear: ", this);
+    labelQuadratic = new QLabel("Quadratic: ", this);
+    // 将控件添加到布局
+    layout->addWidget(comboBox);
+    layout->addWidget(labelConstant);
+    layout->addWidget(labelLinear);
+    layout->addWidget(labelQuadratic);
+    connect(comboBox, &QComboBox::currentIndexChanged, this, &LightCastersSpot::onDistanceChanged);
+    onDistanceChanged(0);
+    comboBox->setCurrentIndex(4);
+
+    QLabel *light_spot_Label = new QLabel("\n聚光控制:", this);
+    layout->addWidget(light_spot_Label);
+
+    m_checkBox = new QCheckBox("soft spot", this);
+    layout->addWidget(m_checkBox);
+    connect(m_checkBox, &QCheckBox::stateChanged, this, &LightCastersSpot::onSoftButtonChanged);
+
+    QStringList text = {"m_sliderCutOff", "m_sliderOuterCutOff"};
+    std::vector<double> default_value = {m_sliderCutOff, m_sliderOuterCutOff};
+    std::vector<double> steps = {1, 1};
+    std::vector<std::vector<int>> range = {{1, 90}, {1, 90}}; // 正常specular_strength是0-1，不过开放一下看看效果
+    for (int i = 0; i < text.size(); ++i)
+    {
+        light_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this));
+
+        QSize hintSize = light_controls[i]->sizeHint();
+        light_controls[i]->setMinimumSize(hintSize);
+        layout->addWidget(light_controls[i]);
+        connect(light_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+    }
+
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    qDebug() << "createControlPanel() end";
+
+    return panel;
+}
+
 bool LightCastersSpot::event(QEvent *e)
 {
     m_camera.handle(e);
@@ -345,4 +372,82 @@ void LightCastersSpot::handleTimeout()
     m_matrixMove = cur;
     m_matrixLight = (1.0 + sin(cur)) / 2 + 0.5;
     update();
+}
+
+void LightCastersSpot::onPositionChanged()
+{
+    double pos_x = pPositionSpinbox->getValueX();
+    double pos_y = pPositionSpinbox->getValueY();
+    double pos_z = pPositionSpinbox->getValueZ();
+    m_lightPos = QVector3D(pos_x, pos_y, pos_z);
+
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        update();
+    }
+}
+QMap<int, LightCastersSpot::Data> LightCastersSpot::prepare_data()
+{
+    QMap<int, Data> data;
+    data[7] = {1.0, 0.7, 1.8};
+    data[13] = {1.0, 0.35, 0.44};
+    data[20] = {1.0, 0.22, 0.20};
+    data[32] = {1.0, 0.14, 0.07};
+    data[50] = {1.0, 0.09, 0.032};
+    data[65] = {1.0, 0.07, 0.017};
+    data[100] = {1.0, 0.045, 0.0075};
+    data[160] = {1.0, 0.027, 0.0028};
+    data[200] = {1.0, 0.022, 0.0019};
+    data[325] = {1.0, 0.014, 0.0007};
+    data[600] = {1.0, 0.007, 0.0002};
+    data[3250] = {1.0, 0.0014, 0.000007};
+    return data;
+}
+void LightCastersSpot::onDistanceChanged(int index)
+{
+    qDebug() << "current index is " << index;
+    QList<int> distances = {7, 13, 20, 32, 50, 65, 100, 160, 200, 325, 600, 3250};
+    int distance = distances[index];
+    auto point = data.value(distance);
+    qDebug() << point.constant << " " << point.linear << " " << point.quadratic;
+
+    constant = point.constant;
+    linear = point.linear;
+    quadratic = point.quadratic;
+
+    labelConstant->setText(QString("Constant: %1").arg(constant));
+    labelLinear->setText(QString("Linear: %1").arg(linear));
+    labelQuadratic->setText(QString("Quadratic: %1").arg(quadratic));
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        update();
+    }
+}
+void LightCastersSpot::onSliderValueChanged()
+{
+
+    m_sliderCutOff = light_controls[0]->getValue();
+    m_sliderOuterCutOff = light_controls[1]->getValue();
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        update();
+    }
+    // qDebug() << "ambientStrength:" << ambientStrength << ",specularStrength:"
+    //          << specularStrength << ",specularShininess:" << specularShininess;
+}
+
+void LightCastersSpot::onSoftButtonChanged(int state)
+{
+    if (state == Qt::Checked)
+    {
+        light_controls[1]->enable();
+    }
+    else if (state == Qt::Unchecked)
+    {
+        light_controls[1]->disable();
+    }
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        update();
+    }
 }

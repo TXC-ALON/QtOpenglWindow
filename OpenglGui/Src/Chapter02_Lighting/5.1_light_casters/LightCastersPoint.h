@@ -15,12 +15,6 @@
 #include "glWidget.h"
 #include "PositionSpinbox.h"
 #include "QComboBox"
-struct Data
-{
-    double constant;
-    double linear;
-    double quadratic;
-};
 
 class LightCastersPoint : public GLWidget
 {
@@ -45,6 +39,12 @@ private slots:
     void onDistanceChanged(int);
 
 private:
+    struct Data
+    {
+        double constant;
+        double linear;
+        double quadratic;
+    };
     QOpenGLVertexArrayObject m_lightVAO;
     QOpenGLVertexArrayObject m_lightCubeVAO;
     QOpenGLBuffer m_VBO;
@@ -78,8 +78,8 @@ private:
     double linear = 0.09;
     double quadratic = 0.032;
 
-    QMap<int, Data> data;
-    QMap<int, Data> prepare_data();
+    QMap<int, LightCastersPoint::Data> data;
+    QMap<int, LightCastersPoint::Data> prepare_data();
     QComboBox *comboBox;
     QLabel *labelConstant;
     QLabel *labelLinear;

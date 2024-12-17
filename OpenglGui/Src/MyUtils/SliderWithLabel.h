@@ -18,6 +18,10 @@ public:
     // 获取滑块的值
     double getValue() const;
     bool setValue(double value);
+    // 启用滑块和标签
+    void enable();
+    // 禁用滑块和标签
+    void disable();
 signals:
     void slider_valueChanged();
 private slots:

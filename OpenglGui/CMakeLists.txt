@@ -146,7 +146,10 @@ SET(SRC
         Src/Chapter02_Lighting/7.1_review/Basic_Colors.cpp
         Src/Chapter02_Lighting/7.1_review/Light_Materials.h
         Src/Chapter02_Lighting/7.1_review/Light_Materials.cpp
+        Src/Chapter02_Lighting/7.1_review/Light_Multiple.h
+        Src/Chapter02_Lighting/7.1_review/Light_Multiple.cpp
 
+        
         
 
 

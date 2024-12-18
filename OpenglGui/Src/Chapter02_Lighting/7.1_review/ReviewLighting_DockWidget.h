@@ -8,6 +8,7 @@
 #include "glDockWidget.h"
 class Basic_Colors;
 class Light_Materials;
+class Light_Multiple;
 class ReviewLighting_DockWidget : public glDockWidget
 {
     Q_OBJECT
@@ -24,8 +25,9 @@ private:
 public:
     Basic_Colors *pBasic_Colors = nullptr;
     Light_Materials *pLight_Materials = nullptr;
-
+    Light_Multiple *pLight_Multiple = nullptr;
 private slots:
     void pb_Basic_Colors_clicked();
     void pb_Light_Materials_clicked();
+    void pb_Light_Multiple_clicked();
 };

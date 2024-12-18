@@ -3,7 +3,7 @@
 #include <QDebug>
 #include <QTime>
 #include "Manager.h"
-#define POINT_LIGHT_NUMS 4
+#define POINT_LIGHT_NUMS 6
 
 Light_Multiple::Light_Multiple(QWidget *parent)
     : GLWidget(parent),
@@ -151,7 +151,9 @@ void Light_Multiple::initializeGL()
             {0.7f, 0.2f, 2.0f},
             {2.3f, -3.3f, -4.0f},
             {-4.0f, 2.0f, -12.0f},
-            {0.0f, 0.0f, -3.0f}};
+            {0.0f, 0.0f, -3.0f},
+            {1.0f, 1.0f, -5.0f},
+            {1.0f, 1.0f, -3.0f}};
 
         // light
         // 1. 绑定顶点数组对象
@@ -267,12 +269,12 @@ void Light_Multiple::paintGL()
         m_lightShader.setUniformValue(QString("%1.quadratic").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].quadratic);
     }
     // spotLight
-    m_lightShader.setUniformValue("spotLight.position", m_spotlightPos);
+    m_lightShader.setUniformValue("spotLight.position", m_camera.getCameraPos());
 
     m_spotLight.direction = m_camera.getCameraDirection();
     m_spotLight.ambient = {0.0, 0.0, 0.0};
-    m_spotLight.diffuse = {0.0, 1.0, 0.0};
-    m_spotLight.specular = {0.0, 1.0, 0.0};
+    m_spotLight.diffuse = {1.0, 0.0, 0.0};
+    m_spotLight.specular = {1.0, 0.0, 0.0};
     m_spotLight.constant = constant;
     m_spotLight.linear = linear;
     m_spotLight.quadratic = quadratic;
@@ -414,7 +416,9 @@ void Light_Multiple::handleRadio()
             {1.0f, 1.0f, 1.0f},
             {1.0f, 1.0f, 1.0f},
             {1.0f, 1.0f, 1.0f},
-            {1.0f, 1.0f, 1.0f}};
+            {1.0f, 1.0f, 1.0f},
+            {1.0f, 1.0f, 0.0f},
+            {0.0f, 0.0f, 1.0f}};
 
         m_dirLight.direction = {-0.2, -1.0, -0.3};
         m_dirLight.ambient = {0.05, 0.05, 0.05};
@@ -451,7 +455,9 @@ void Light_Multiple::handleRadio()
             {1.0f, 0.6f, 0.0f},
             {1.0f, 0.0f, 0.0f},
             {1.0f, 1.0f, 0.0f},
-            {0.2f, 0.2f, 1.0f}};
+            {0.2f, 0.2f, 1.0f},
+            {1.0f, 1.0f, 0.0f},
+            {0.0f, 1.0f, 0.0f}};
 
         m_dirLight.direction = {-0.2, -1.0, -0.3};
         m_dirLight.ambient = {0.3, 0.24, 0.14};

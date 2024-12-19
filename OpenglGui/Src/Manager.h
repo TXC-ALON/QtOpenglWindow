@@ -98,7 +98,7 @@ public:
     LightCasters_DockWidget *pLightCasters_DockWidget;
     MultiLights_DockWidget *pMultiLights_DockWidget;
     ReviewLighting_DockWidget *pReviewLighting_DockWidget;
-
+    LoadModel_DockWidget *pLoadModel_DockWidget;
 public slots:
     // 定义槽函数来处理接收到的信号
     // dockwidget
@@ -118,6 +118,9 @@ public slots:
     void light_casters_dockwidget();
     void multiple_lights_dockwidget();
     void review_lights_dockwidget();
+
+    // chapter3 Model
+    void load_model_dockwidget();
 public slots:
     // opengl
 public:

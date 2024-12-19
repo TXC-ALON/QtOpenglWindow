@@ -107,7 +107,8 @@
         "qmutex": "cpp",
         "qslider": "cpp",
         "qopenglwidget": "cpp",
-        "qdoublespinbox": "cpp"
+        "qdoublespinbox": "cpp",
+        "qopenglshaderprogram": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

@@ -107,4 +107,9 @@ void Manager::review_lights_dockwidget()
     addDockWidgetToLayout(pReviewLighting_DockWidget);
 }
 
+void Manager::load_model_dockwidget()
+{
+    addDockWidgetToLayout(pLoadModel_DockWidget);
+}
+
 // --OpenglWidget

@@ -11,6 +11,7 @@
 #include "Chapter02_Lighting\5.1_light_casters\LightCasters_DockWidget.h"
 #include "Chapter02_Lighting\6.1_multiple_lights\MultiLights_DockWidget.h"
 #include "Chapter02_Lighting\7.1_review\ReviewLighting_DockWidget.h"
+#include "Chapter03_Model\1.1_load_model\LoadModel_DockWidget.h"
 
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangle.h"
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleIndexed.h"

@@ -9,13 +9,22 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui OpenGL OpenGLWidgets Widgets)
 qt_standard_project_setup()
 
 set(GLM_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/OpenglGui/3rd/glm")
+set(ASSIMP_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/OpenglGui/3rd/assimp")
+
 message("GLM_INCLUDE_DIR is ${GLM_INCLUDE_DIR}")
+message("ASSIMP_INCLUDE_DIR is ${ASSIMP_INCLUDE_DIR} ")
+
 INCLUDE_DIRECTORIES(
         ${GLM_INCLUDE_DIR}
+        ${ASSIMP_INCLUDE_DIR}
         Src
         Src/utils
         Src/MyUtils
 )
+
+
+
+
 SET(SRC
         Src/Chapter_headers.h
         Src/main.cpp
@@ -148,10 +157,17 @@ SET(SRC
         Src/Chapter02_Lighting/7.1_review/Light_Materials.cpp
         Src/Chapter02_Lighting/7.1_review/Light_Multiple.h
         Src/Chapter02_Lighting/7.1_review/Light_Multiple.cpp
-
-        
         
 
+        #第三章 模型加载
+        #1.1 模型加载
+        
+        Src/Chapter03_Model/1.1_load_model/LoadModel_DockWidget.h
+        Src/Chapter03_Model/1.1_load_model/LoadModel_DockWidget.cpp
+        Src/Chapter03_Model/1.1_load_model/LoadModel1.h
+        Src/Chapter03_Model/1.1_load_model/LoadModel1.cpp
+
+        
 
         )
 SET(UI_FILES
@@ -170,6 +186,11 @@ SET(UTILS_FILES
 
         
 )
+
+#Assimp 模型解析库
+LINK_DIRECTORIES (${ASSIMP_INCLUDE_DIR}/assimpLib/)
+LINK_LIBRARIES (assimp-vc142-mt.lib)
+
 set(app_icon_resource_windows "${CMAKE_CURRENT_SOURCE_DIR}/ico.rc")
 qt6_add_resources(RESOURCE_FILES res.qrc )
 #设置输出的格式 exe
@@ -183,6 +204,7 @@ set_target_properties(${ProName} PROPERTIES
         LINK_FLAGS_DEBUG "/SUBSYSTEM:CONSOLE"
     LINK_FLAGS_RELEASE "/SUBSYSTEM:WINDOWS"
 )
+
 
 target_link_libraries(${ProName} PUBLIC
     Qt6::Core

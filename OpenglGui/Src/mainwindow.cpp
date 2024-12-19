@@ -38,6 +38,7 @@ void MainWindow::connectSignals(QWidget *widget)
 {
     connectSignals_Chapter1(widget);
     connectSignals_Chapter2(widget);
+    connectSignals_Chapter3(widget);
 }
 
 void MainWindow::connectSignals_Chapter1(QWidget *widget)
@@ -60,7 +61,10 @@ void MainWindow::connectSignals_Chapter2(QWidget *widget)
     connect(ui->pb_LightMulti, &QPushButton::clicked, Manager::get_instance(), &Manager::multiple_lights_dockwidget);
     connect(ui->pb_LightReview, &QPushButton::clicked, Manager::get_instance(), &Manager::review_lights_dockwidget);
 }
-
+void MainWindow::connectSignals_Chapter3(QWidget *widget)
+{
+    connect(ui->pb_ModelLoad1, &QPushButton::clicked, Manager::get_instance(), &Manager::load_model_dockwidget);
+}
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Escape)

@@ -278,6 +278,15 @@ void LoadModel1::paintGL()
         m_lightShader.setUniformValue(QString("%1.quadratic").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].quadratic);
     }
     // spotLight
+
+    m_spotLight.position = m_camera.getCameraPos();
+    m_spotLight.direction = m_camera.getCameraDirection();
+    m_spotLight.ambient = {0.0, 0.0, 0.0};
+    m_spotLight.diffuse = {1.0, 0.0, 0.0};
+    m_spotLight.specular = {1.0, 0.0, 0.0};
+    m_spotLight.set_basic_clq(6);
+    m_spotLight.cutOff = cos(15 * 3.1415926 / 180.0);
+    m_spotLight.outerCutOff = cos(20 * 3.1415926 / 180.0);
     m_lightShader.setUniformValue("spotLight.position", m_spotLight.position);
     m_lightShader.setUniformValue("spotLight.direction", m_spotLight.direction);
     m_lightShader.setUniformValue("spotLight.ambient", m_spotLight.ambient);

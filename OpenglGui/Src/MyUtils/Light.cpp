@@ -28,6 +28,7 @@ void Light::print_info()
 {
     qDebug() << "Lightname is" << name;
     basic_clq.print();
+    qDebug() << "ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
 }
 
 void Direction_Light::print()

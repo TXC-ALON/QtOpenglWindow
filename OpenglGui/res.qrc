@@ -71,6 +71,9 @@
         <file>Resources/shaders/02_Lighting/06_review_lighting/multiple_lights.frag</file>
         <file>Resources/shaders/02_Lighting/06_review_lighting/multiple_lights.vert</file>
 
+
+        <file>Resources/objects/nanosuit/nanosuit.obj</file>
+
         
     </qresource>
 </RCC>

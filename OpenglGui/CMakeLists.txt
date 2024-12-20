@@ -12,7 +12,7 @@ set(GLM_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/OpenglGui/3rd/glm")
 set(ASSIMP_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/OpenglGui/3rd/assimp")
 
 message("GLM_INCLUDE_DIR is ${GLM_INCLUDE_DIR}")
-message("ASSIMP_INCLUDE_DIR is ${ASSIMP_INCLUDE_DIR} ")
+message("ASSIMP_INCLUDE_DIR is ${ASSIMP_INCLUDE_DIR}")
 
 INCLUDE_DIRECTORIES(
         ${GLM_INCLUDE_DIR}
@@ -177,12 +177,19 @@ SET(UI_FILES
 SET(UTILS_FILES
         Src/utils/CameraUtil.h
         Src/utils/CameraUtil.cpp
+        Src/utils/Config.h
+        Src/utils/Mesh.h
+        Src/utils/Mesh.cpp
+        Src/utils/ModelUtil.h
+        Src/utils/ModelUtil.cpp
+
         Src/MyUtils/ColorButton.h
         Src/MyUtils/ColorButton.cpp
         Src/MyUtils/SliderWithLabel.h
         Src/MyUtils/SliderWithLabel.cpp
         Src/MyUtils/PositionSpinbox.h
         Src/MyUtils/PositionSpinbox.cpp
+        
 
         
 )
@@ -213,3 +220,8 @@ target_link_libraries(${ProName} PUBLIC
     Qt6::OpenGLWidgets
     Qt6::Widgets
 )
+message("{CMAKE_CURRENT_SOURCE_DIR} is ${CMAKE_CURRENT_SOURCE_DIR}")
+message("{CMAKE_RUNTIME_OUTPUT_DIRECTORY} is ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+message("{MY_PROJECT_OUTPUT_DIR} is ${MY_PROJECT_OUTPUT_DIR}")
+file(COPY ${ASSIMP_INCLUDE_DIR}/assimpDll/assimp-vc142-mt.dll
+    DESTINATION ${MY_PROJECT_OUTPUT_DIR})

@@ -17,7 +17,11 @@ LoadModel1::LoadModel1(QWidget *parent)
     m_pointLightPositions.resize(POINT_LIGHT_NUMS);
 
     QStringList text;
-    text << "origin" << "desert" << "factory" << "horror" << "biochemical lab";
+    text << "origin"
+         << "desert"
+         << "factory"
+         << "horror"
+         << "biochemical lab";
     for (int i = 0; i < 5; ++i)
     {
         m_radioButtons[i] = new QRadioButton(text[i], this);
@@ -284,7 +288,7 @@ void LoadModel1::paintGL()
     m_lightShader.setUniformValue("spotLight.quadratic", m_spotLight.quadratic);
     m_lightShader.setUniformValue("spotLight.cutOff", m_spotLight.cutOff);
     m_lightShader.setUniformValue("spotLight.outerCutOff", m_spotLight.outerCutOff);
-
+    m_spotLight.print();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
     {

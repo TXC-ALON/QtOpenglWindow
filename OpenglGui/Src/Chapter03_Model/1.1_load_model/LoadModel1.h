@@ -14,7 +14,7 @@
 #include "glWidget.h"
 #include "CameraUtil.h"
 #include "ModelUtil.h"
-
+#include "Light.h"
 class LoadModel1 : public GLWidget
 {
     Q_OBJECT
@@ -57,48 +57,10 @@ private:
 
     QRadioButton *m_radioButtons[5];
 
-    // styles
-    struct DirLight
-    {
-        QVector3D direction;
-
-        QVector3D ambient;
-        QVector3D diffuse;
-        QVector3D specular;
-    };
-
-    struct PointLight
-    {
-        QVector3D position;
-
-        float constant;
-        float linear;
-        float quadratic;
-
-        QVector3D ambient;
-        QVector3D diffuse;
-        QVector3D specular;
-    };
-
-    struct SpotLight
-    {
-        QVector3D position;
-        QVector3D direction;
-        float cutOff;
-        float outerCutOff;
-
-        float constant;
-        float linear;
-        float quadratic;
-
-        QVector3D ambient;
-        QVector3D diffuse;
-        QVector3D specular;
-    };
-
     QVector4D m_backgroundColor;
-    DirLight m_dirLight;
-    SpotLight m_spotLight;
     std::vector<QVector3D> m_pointLightColors;
-    std::vector<PointLight> m_pointLightValues;
+
+    Direction_Light m_dirLight;
+    Spot_Light m_spotLight;
+    std::vector<Point_Light> m_pointLightValues;
 };

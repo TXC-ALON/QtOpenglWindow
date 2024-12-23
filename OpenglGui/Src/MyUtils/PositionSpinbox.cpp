@@ -1,11 +1,16 @@
 #include "PositionSpinbox.h"
 #include <QVBoxLayout>
 
-PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, double _default_value, QWidget *parent)
+PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, double _default_value, QString name, QWidget *parent)
     : QWidget(parent), minimum(minimum), maximum(maximum), step(step), default_value(_default_value)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-
+    if (name != "")
+    {
+        QString titie = "\n" + name;
+        QLabel *Label = new QLabel(titie, this);
+        layout->addWidget(Label);
+    }
     for (int i = 0; i < label_names.size(); i++)
     {
         QHBoxLayout *h_layout = new QHBoxLayout();

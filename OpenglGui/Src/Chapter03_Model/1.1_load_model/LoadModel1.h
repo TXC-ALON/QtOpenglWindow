@@ -15,6 +15,7 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include <memory>
 class LoadModel1 : public GLWidget
 {
     Q_OBJECT
@@ -26,8 +27,10 @@ protected:
     virtual void initializeGL() override;
     virtual void resizeGL(int w, int h) override;
     virtual void paintGL() override;
-
     virtual bool event(QEvent *e) override;
+
+public:
+    QWidget *createControlPanel() override;
 
 private:
     void handleRadio();
@@ -62,5 +65,5 @@ private:
 
     Direction_Light m_dirLight;
     Spot_Light m_spotLight;
-    std::vector<Point_Light> m_pointLightValues;
+    std::vector<std::unique_ptr<Point_Light>> m_pointLightValues;
 };

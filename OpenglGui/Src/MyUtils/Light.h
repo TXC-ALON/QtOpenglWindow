@@ -1,8 +1,16 @@
 #pragma once
 #include <iostream>
 #include <QVector3D>
+#include <QWidget>
 #include <QMap>
 #include <QString>
+#include <QComboBox>
+#include <QCheckBox>
+#include <ColorButton.h>
+#include <SliderWithLabel.h>
+#include <PositionSpinbox.h>
+#include <QVBoxLayout>
+#include <QObject>
 class BasicLight
 {
 public:
@@ -21,32 +29,41 @@ public:
 
 extern QMap<int, BasicLight> BasicLight_Map;
 
-class Light
+class Light : public QObject
 {
+    Q_OBJECT
 public:
     explicit Light(QString _name = "default_light",
                    const QVector3D &ambient = QVector3D(0.1, 0.1, 0.1),
                    const QVector3D &diffuse = QVector3D(0.5, 0.5, 0.5),
                    const QVector3D &specular = QVector3D(1.0, 1.0, 1.0))
-        : enabled(true), name(_name), ambient(ambient), diffuse(diffuse), specular(specular)
+        : QObject(nullptr), enabled(true), name(_name), ambient(ambient), diffuse(diffuse), specular(specular)
     {
         set_basic_clq(0);
     }
-
+    virtual ~Light();
     // 检查光源是否启用
     bool isEnabled() const;
     void print_info();
 
 public:
     bool enabled;
+    QList<int> level_list = {7, 13, 20, 32, 50, 65, 100, 160, 200, 325, 600, 3250};
     void set_basic_clq(int level)
     {
-        QList<int> level_list = {7, 13, 20, 32, 50, 65, 100, 160, 200, 325, 600, 3250};
         basic_clq = BasicLight_Map[level_list[level]];
         constant = basic_clq.constant;
         linear = basic_clq.linear;
         quadratic = basic_clq.quadratic;
     }
+    QWidget *create_light_clq_panel(QWidget *widget = nullptr);
+    virtual QWidget *create_light_control_panel(QWidget *widget = nullptr)
+    {
+        return nullptr;
+    }
+
+public:
+    void onCLQChanged(int index);
 
 public:
     QString name;
@@ -57,10 +74,16 @@ public:
     QVector3D ambient;
     QVector3D diffuse;
     QVector3D specular;
+
+    QComboBox *comboBox;
+    QLabel *labelConstant;
+    QLabel *labelLinear;
+    QLabel *labelQuadratic;
 };
 
 class Direction_Light : public Light
 {
+    Q_OBJECT
 public:
     // 构造函数
     explicit Direction_Light(QString _name = "default_directionlight",
@@ -69,14 +92,27 @@ public:
                              const QVector3D &diffuse = QVector3D(0.5, 0.5, 0.5),
                              const QVector3D &specular = QVector3D(1.0, 1.0, 1.0))
         : Light(_name, ambient, diffuse, specular), direction(_LightDirection) {}
+    ~Direction_Light()
+    {
+        qDebug() << "Direction_Light destroyed:" << name;
+    }
     void print();
+    virtual QWidget *create_light_control_panel(QWidget *widget = nullptr) override;
 
 public:
     QVector3D direction;
+
+    ColorButton *lightcolor;
+    PositionSpinbox *lightdirection;
+
+public slots:
+    void onLightColorChanged();
+    void onDirectionChanged();
 };
 
 class Point_Light : public Light
 {
+    Q_OBJECT
 public:
     // 构造函数
     explicit Point_Light(QString _name = "default_pointlight",
@@ -88,15 +124,29 @@ public:
         : Light(_name, ambient, diffuse, specular),
           position(_LightPosition),
           direction(_LightDirection) {}
+    ~Point_Light()
+    {
+        qDebug() << "Point_Light destroyed:" << name;
+    }
     void print();
+    virtual QWidget *create_light_control_panel(QWidget *widget = nullptr) override;
 
 public:
     QVector3D position;
     QVector3D direction;
+    ColorButton *lightcolor;
+    PositionSpinbox *lightdirection;
+    PositionSpinbox *lightposition;
+    QWidget *clq_panel = nullptr;
+private slots:
+    void onLightColorChanged();
+    void onPositionChanged();
+    void onDirectionChanged();
 };
 
 class Spot_Light : public Light
 {
+    Q_OBJECT
 public:
     // 构造函数
     explicit Spot_Light(QString _name = "default_spotlight",
@@ -110,13 +160,29 @@ public:
         : Light(_name, ambient, diffuse, specular),
           position(_LightPosition),
           direction(_LightDirection),
-          cutOff(_cutOff),
-          outerCutOff(_outerCutOff) {}
+          cutoff(_cutOff),
+          outercutoff(_outerCutOff) {}
+    ~Spot_Light()
+    {
+        qDebug() << "Spot_Light destroyed:" << name;
+    }
     void print();
+    virtual QWidget *create_light_control_panel(QWidget *widget = nullptr) override;
 
 public:
     QVector3D position;
     QVector3D direction;
-    float cutOff;
-    float outerCutOff;
+    float cutoff;
+    float outercutoff;
+    ColorButton *lightcolor;
+    PositionSpinbox *lightdirection;
+    PositionSpinbox *lightposition;
+    QWidget *clq_panel = nullptr;
+    QList<SliderWithLabel *> light_cutoff_controls;
+private slots:
+    void onLightColorChanged();
+    void onPositionChanged();
+    void onDirectionChanged();
+    void onSoftButtonChanged(int state);
+    void onSlideCutOffChanged();
 };

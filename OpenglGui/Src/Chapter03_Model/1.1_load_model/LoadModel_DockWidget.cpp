@@ -47,7 +47,7 @@ void LoadModel_DockWidget::pb_LoadModel1_clicked()
     std::cout << "pb_LoadModel1_clicked" << std::endl;
     pLoadModel1 = new LoadModel1(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pLoadModel1);
-    // refresh_tool_control(pLoadModel1);
+    refresh_tool_control(pLoadModel1);
 }
 
 // void LoadModel_DockWidget::pb_LoadModel2_clicked()

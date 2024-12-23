@@ -1,6 +1,6 @@
 #include "Light.h"
 #include <QDebug>
-
+#include "Manager.h"
 QMap<int, BasicLight> BasicLight_Map = {
     {7, BasicLight(1.0, 0.7, 1.8)},
     {13, BasicLight(1.0, 0.35, 0.44)},
@@ -19,6 +19,11 @@ void BasicLight::print() const
     qDebug() << "Constant: " << constant << ", Linear: " << linear << ", Quadratic: " << quadratic;
 }
 
+Light::~Light()
+{
+    qDebug() << "Light destroyed:" << name;
+}
+
 bool Light::isEnabled() const
 {
     return enabled;
@@ -31,11 +36,97 @@ void Light::print_info()
     qDebug() << "ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
 }
 
+QWidget *Light::create_light_clq_panel(QWidget *parent)
+{
+    QWidget *light_clq_panel = new QWidget(parent);
+    QVBoxLayout *layout = new QVBoxLayout(light_clq_panel);
+    comboBox = new QComboBox(light_clq_panel);
+    for (auto it = BasicLight_Map.begin(); it != BasicLight_Map.end(); ++it)
+    {
+        comboBox->addItem(QString::number(it.key()));
+    }
+    QLabel *light_attenuation_Label = new QLabel("\n光源衰减控制:", parent);
+    layout->addWidget(light_attenuation_Label);
+    labelConstant = new QLabel("Constant: ", parent);
+    labelLinear = new QLabel("Linear: ", parent);
+    labelQuadratic = new QLabel("Quadratic: ", parent);
+    // 将控件添加到布局
+    layout->addWidget(comboBox);
+    layout->addWidget(labelConstant);
+    layout->addWidget(labelLinear);
+    layout->addWidget(labelQuadratic);
+    connect(comboBox, &QComboBox::currentIndexChanged, this, &Light::onCLQChanged);
+    comboBox->setCurrentIndex(4);
+    return light_clq_panel;
+}
+void Light::onCLQChanged(int index)
+{
+    qDebug() << "Light::current index is " << index;
+    int distance = level_list[index];
+    auto point = BasicLight_Map.value(distance);
+    qDebug() << point.constant << " " << point.linear << " " << point.quadratic;
+    set_basic_clq(index);
+    labelConstant->setText(QString("Constant: %1").arg(constant));
+    labelLinear->setText(QString("Linear: %1").arg(linear));
+    labelQuadratic->setText(QString("Quadratic: %1").arg(quadratic));
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
 void Direction_Light::print()
 {
     qDebug() << "Direction_Light::print()";
     print_info();
     qDebug() << "direction: " << direction;
+}
+QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
+{
+    QWidget *direction_light_panel = new QWidget(parent);
+    QVBoxLayout *layout = new QVBoxLayout(direction_light_panel);
+    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
+    layout->setSpacing(3);
+    direction_light_panel->setLayout(layout); // 确保设置布局
+
+    {
+        lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "方向光方向控制");
+        lightcolor = new ColorButton("平行光颜色", QVector3D(255, 255, 255));
+
+        layout->addWidget(lightdirection);
+        layout->addWidget(lightcolor);
+    }
+
+    {
+        lightdirection->setValueX(direction.x());
+        lightdirection->setValueY(direction.y());
+        lightdirection->setValueZ(direction.z());
+    }
+    {
+        connect(lightcolor, &ColorButton::color_changed, this, &Direction_Light::onLightColorChanged);
+        connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Direction_Light::onDirectionChanged);
+    }
+    direction_light_panel->adjustSize();
+    return direction_light_panel;
+}
+void Direction_Light::onLightColorChanged()
+{
+    QVector3D currentcolor = lightcolor->getColor();
+    qDebug() << "current direction light color is " << currentcolor;
+    ambient = 0.1 * currentcolor;
+    diffuse = 0.5 * currentcolor;
+    specular = 1.0 * currentcolor;
+}
+void Direction_Light::onDirectionChanged()
+{
+    double pos_x = lightdirection->getValueX();
+    double pos_y = lightdirection->getValueY();
+    double pos_z = lightdirection->getValueZ();
+    direction = QVector3D(pos_x, pos_y, pos_z);
+    qDebug() << "current dirction is " << direction;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
 }
 void Point_Light::print()
 {
@@ -45,11 +136,203 @@ void Point_Light::print()
     qDebug() << "direction: " << direction;
 }
 
+QWidget *Point_Light::create_light_control_panel(QWidget *parent)
+{
+    QWidget *point_light_panel = new QWidget(parent);
+    QVBoxLayout *layout = new QVBoxLayout(point_light_panel);
+    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
+    layout->setSpacing(3);
+    point_light_panel->setLayout(layout); // 确保设置布局
+
+    {
+        lightposition = new PositionSpinbox(-10, 10, 0.1, 0.0, "点光源位置控制");
+        lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "点光源方向控制");
+        lightcolor = new ColorButton("点光源颜色", QVector3D(255, 255, 255));
+        clq_panel = this->create_light_clq_panel(point_light_panel);
+        layout->addWidget(lightposition);
+        layout->addWidget(lightdirection);
+        layout->addWidget(lightcolor);
+        layout->addWidget(clq_panel);
+    }
+
+    {
+        lightposition->setValueX(position.x());
+        lightposition->setValueY(position.y());
+        lightposition->setValueZ(position.z());
+        lightdirection->setValueX(direction.x());
+        lightdirection->setValueY(direction.y());
+        lightdirection->setValueZ(direction.z());
+    }
+    {
+        connect(lightcolor, &ColorButton::color_changed, this, &Point_Light::onLightColorChanged);
+        connect(lightposition, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onPositionChanged);
+        connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onDirectionChanged);
+    }
+    point_light_panel->adjustSize();
+    return point_light_panel;
+}
+void Point_Light::onLightColorChanged()
+{
+    QVector3D currentcolor = lightcolor->getColor();
+    qDebug() << "current point light color is " << currentcolor;
+    ambient = 0.1 * currentcolor;
+    diffuse = 0.5 * currentcolor;
+    specular = 1.0 * currentcolor;
+}
+void Point_Light::onPositionChanged()
+{
+    double pos_x = lightposition->getValueX();
+    double pos_y = lightposition->getValueY();
+    double pos_z = lightposition->getValueZ();
+    position = QVector3D(pos_x, pos_y, pos_z);
+    qDebug() << "current position is " << position;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
+void Point_Light::onDirectionChanged()
+{
+    double pos_x = lightdirection->getValueX();
+    double pos_y = lightdirection->getValueY();
+    double pos_z = lightdirection->getValueZ();
+    direction = QVector3D(pos_x, pos_y, pos_z);
+    qDebug() << "current dirction is " << direction;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
 void Spot_Light::print()
 {
     qDebug() << "\nSpot_Light::print()";
     print_info();
     qDebug() << "position: " << position;
     qDebug() << "direction: " << direction;
-    qDebug() << "cutOff: " << cutOff << "outerCutOff: " << outerCutOff;
+    qDebug() << "cutOff: " << cutoff << "outerCutOff: " << outercutoff;
+}
+
+QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
+{
+    QWidget *spot_light_panel = new QWidget(parent);
+    QVBoxLayout *layout = new QVBoxLayout(spot_light_panel);
+    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
+    layout->setSpacing(3);
+    spot_light_panel->setLayout(layout); // 确保设置布局
+
+    {
+        lightposition = new PositionSpinbox(-10, 10, 0.1, 0.0, "聚焦光源位置控制");
+        lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "聚焦光源方向控制");
+        lightcolor = new ColorButton("聚焦光源颜色", QVector3D(255, 255, 255));
+        clq_panel = this->create_light_clq_panel(spot_light_panel);
+
+        layout->addWidget(lightposition);
+        layout->addWidget(lightdirection);
+        layout->addWidget(lightcolor);
+        layout->addWidget(clq_panel);
+    }
+
+    {
+        lightposition->setValueX(position.x());
+        lightposition->setValueY(position.y());
+        lightposition->setValueZ(position.z());
+        lightdirection->setValueX(direction.x());
+        lightdirection->setValueY(direction.y());
+        lightdirection->setValueZ(direction.z());
+    }
+    {
+        connect(lightcolor, &ColorButton::color_changed, this, &Spot_Light::onLightColorChanged);
+        connect(lightposition, &PositionSpinbox::spinbox_valueChanged, this, &Spot_Light::onPositionChanged);
+        connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Spot_Light::onDirectionChanged);
+    }
+
+    {
+        QLabel *light_spot_Label = new QLabel("\n聚光控制:", parent);
+        layout->addWidget(light_spot_Label);
+
+        QCheckBox *m_checkBox = new QCheckBox("soft spot", parent);
+        layout->addWidget(m_checkBox);
+        connect(m_checkBox, &QCheckBox::stateChanged, this, &Spot_Light::onSoftButtonChanged);
+
+        QStringList text = {"cutoff", "outercutoff"};
+        std::vector<double> default_value = {cutoff, outercutoff};
+        std::vector<double> steps = {1, 1};
+        std::vector<std::vector<int>> range = {{1, 90}, {1, 90}}; // 正常specular_strength是0-1，不过开放一下看看效果
+        for (int i = 0; i < text.size(); ++i)
+        {
+            light_cutoff_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent));
+
+            QSize hintSize = light_cutoff_controls[i]->sizeHint();
+            light_cutoff_controls[i]->setMinimumSize(hintSize);
+            layout->addWidget(light_cutoff_controls[i]);
+            connect(light_cutoff_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onSlideCutOffChanged()));
+        }
+    }
+    spot_light_panel->adjustSize();
+    return spot_light_panel;
+}
+void Spot_Light::onLightColorChanged()
+{
+    QVector3D currentcolor = lightcolor->getColor();
+    qDebug() << "current spot light color is " << currentcolor;
+    ambient = 0.1 * currentcolor;
+    diffuse = 0.5 * currentcolor;
+    specular = 1.0 * currentcolor;
+    qDebug() << "onLightColorChanged ,ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
+}
+void Spot_Light::onPositionChanged()
+{
+    double pos_x = lightposition->getValueX();
+    double pos_y = lightposition->getValueY();
+    double pos_z = lightposition->getValueZ();
+    position = QVector3D(pos_x, pos_y, pos_z);
+    qDebug() << "current spot light position is " << position;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
+
+void Spot_Light::onDirectionChanged()
+{
+    double pos_x = lightdirection->getValueX();
+    double pos_y = lightdirection->getValueY();
+    double pos_z = lightdirection->getValueZ();
+    direction = QVector3D(pos_x, pos_y, pos_z);
+    qDebug() << "current spot light dirction is " << direction;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
+
+void Spot_Light::onSoftButtonChanged(int state)
+{
+    if (state == Qt::Checked)
+    {
+        light_cutoff_controls[1]->enable();
+    }
+    else if (state == Qt::Unchecked)
+    {
+        light_cutoff_controls[1]->disable();
+    }
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
+void Spot_Light::onSlideCutOffChanged()
+{
+
+    cutoff = light_cutoff_controls[0]->getValue();
+    outercutoff = light_cutoff_controls[1]->getValue();
+
+    cutoff = cos(cutoff * 3.1415926 / 180.0);
+    outercutoff = cos(outercutoff * 3.1415926 / 180.0);
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+    // qDebug() << "ambientStrength:" << ambientStrength << ",specularStrength:"
+    //          << specularStrength << ",specularShininess:" << specularShininess;
 }

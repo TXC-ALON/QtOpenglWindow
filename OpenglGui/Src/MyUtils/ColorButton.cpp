@@ -52,6 +52,7 @@ void ColorButton::changeColor()
         {
             QColor color = dialog.currentColor();
             setColor(color);
+            emit color_changed();
         }
     }
 }

@@ -18,6 +18,9 @@ public:
 
 public:
     QColor RGBToColor(QVector3D vector);
+
+signals:
+    void color_changed();
 public slots:
     void changeColor();
     // 设置颜色接口

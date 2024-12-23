@@ -14,6 +14,11 @@ LoadModel1::LoadModel1(QWidget *parent)
 {
     m_pointLightColors.resize(POINT_LIGHT_NUMS);
     m_pointLightValues.resize(POINT_LIGHT_NUMS);
+    for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
+    {
+        QString spot_name = "spot_light_" + QString::number(i);
+        m_pointLightValues[i] = std::make_unique<Point_Light>(spot_name);
+    }
     m_pointLightPositions.resize(POINT_LIGHT_NUMS);
 
     QStringList text;
@@ -43,7 +48,6 @@ LoadModel1::~LoadModel1()
     m_textureDiffuse->destroy();
     m_textureSpecular->destroy();
     m_model->destory();
-
     doneCurrent();
 }
 
@@ -62,12 +66,12 @@ void LoadModel1::initializeGL()
     // shader初始化
     {
         bool result = true;
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.vert");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/03_Model/multiple_lights.vert");
         if (!result)
         {
             qDebug() << m_lightShader.log();
         }
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/05_multiple_lights/multiple_lights.frag");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/03_Model/multiple_lights.frag");
         if (!result)
         {
             qDebug() << m_lightShader.log();
@@ -78,12 +82,12 @@ void LoadModel1::initializeGL()
             qDebug() << m_lightShader.log();
         }
 
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/02_Lighting/05_multiple_lights/light_cube.vert");
+        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/03_Model/light_cube.vert");
         if (!result)
         {
             qDebug() << m_lightCubeShader.log();
         }
-        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/05_multiple_lights/light_cube.frag");
+        result = m_lightCubeShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/03_Model/light_cube.frag");
         if (!result)
         {
             qDebug() << m_lightCubeShader.log();
@@ -269,24 +273,19 @@ void LoadModel1::paintGL()
     for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
     {
         QString pointLightStr = QString("pointLights[%1]").arg(i);
-        m_lightShader.setUniformValue(QString("%1.position").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].position);
-        m_lightShader.setUniformValue(QString("%1.ambient").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].ambient);
-        m_lightShader.setUniformValue(QString("%1.diffuse").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].diffuse);
-        m_lightShader.setUniformValue(QString("%1.specular").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].specular);
-        m_lightShader.setUniformValue(QString("%1.constant").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].constant);
-        m_lightShader.setUniformValue(QString("%1.linear").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].linear);
-        m_lightShader.setUniformValue(QString("%1.quadratic").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i].quadratic);
+        m_lightShader.setUniformValue(QString("%1.position").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->position);
+        m_lightShader.setUniformValue(QString("%1.ambient").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->ambient);
+        m_lightShader.setUniformValue(QString("%1.diffuse").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->diffuse);
+        m_lightShader.setUniformValue(QString("%1.specular").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->specular);
+        m_lightShader.setUniformValue(QString("%1.constant").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->constant);
+        m_lightShader.setUniformValue(QString("%1.linear").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->linear);
+        m_lightShader.setUniformValue(QString("%1.quadratic").arg(pointLightStr).toStdString().c_str(), m_pointLightValues[i]->quadratic);
     }
     // spotLight
 
-    m_spotLight.position = m_camera.getCameraPos();
+    // m_spotLight.position = m_camera.getCameraPos();
+    m_spotLight.position = m_spotLight.position;
     m_spotLight.direction = m_camera.getCameraDirection();
-    m_spotLight.ambient = {0.0, 0.0, 0.0};
-    m_spotLight.diffuse = {1.0, 0.0, 0.0};
-    m_spotLight.specular = {1.0, 0.0, 0.0};
-    m_spotLight.set_basic_clq(6);
-    m_spotLight.cutOff = cos(15 * 3.1415926 / 180.0);
-    m_spotLight.outerCutOff = cos(20 * 3.1415926 / 180.0);
     m_lightShader.setUniformValue("spotLight.position", m_spotLight.position);
     m_lightShader.setUniformValue("spotLight.direction", m_spotLight.direction);
     m_lightShader.setUniformValue("spotLight.ambient", m_spotLight.ambient);
@@ -295,8 +294,8 @@ void LoadModel1::paintGL()
     m_lightShader.setUniformValue("spotLight.constant", m_spotLight.constant);
     m_lightShader.setUniformValue("spotLight.linear", m_spotLight.linear);
     m_lightShader.setUniformValue("spotLight.quadratic", m_spotLight.quadratic);
-    m_lightShader.setUniformValue("spotLight.cutOff", m_spotLight.cutOff);
-    m_lightShader.setUniformValue("spotLight.outerCutOff", m_spotLight.outerCutOff);
+    m_lightShader.setUniformValue("spotLight.cutoff", m_spotLight.cutoff);
+    m_lightShader.setUniformValue("spotLight.outercutoff", m_spotLight.outercutoff);
     m_spotLight.print();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
@@ -341,6 +340,28 @@ bool LoadModel1::event(QEvent *e)
     return QWidget::event(e);
 }
 
+QWidget *LoadModel1::createControlPanel()
+{
+    qDebug() << "createControlPanel() start";
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+
+    {
+        QWidget *directionlight_control_panel = m_dirLight.create_light_control_panel();
+        QWidget *pointlight_control_panel = m_pointLightValues[0]->create_light_control_panel();
+        QWidget *spotlight_control_panel = m_spotLight.create_light_control_panel();
+        layout->addWidget(directionlight_control_panel);
+        layout->addWidget(pointlight_control_panel);
+        layout->addWidget(spotlight_control_panel);
+    }
+
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    qDebug() << "createControlPanel() end";
+
+    return panel;
+}
+
 void LoadModel1::handleRadio()
 {
     // origin
@@ -366,18 +387,18 @@ void LoadModel1::handleRadio()
         m_spotLight.constant = 1.0;
         m_spotLight.linear = 0.09;
         m_spotLight.quadratic = 0.032;
-        m_spotLight.cutOff = cos(12.5 * 3.1415926 / 180.0);
-        m_spotLight.outerCutOff = cos(15.0 * 3.1415926 / 180.0);
+        m_spotLight.cutoff = cos(12.5 * 3.1415926 / 180.0);
+        m_spotLight.outercutoff = cos(15.0 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
-            m_pointLightValues[i].position = m_pointLightPositions[i];
-            m_pointLightValues[i].ambient = {0.05, 0.05, 0.05};
-            m_pointLightValues[i].diffuse = {0.8, 0.8, 0.8};
-            m_pointLightValues[i].specular = {1.0, 1.0, 1.0};
-            m_pointLightValues[i].constant = 1.0;
-            m_pointLightValues[i].linear = 0.09;
-            m_pointLightValues[i].quadratic = 0.032;
+            m_pointLightValues[i]->position = m_pointLightPositions[i];
+            m_pointLightValues[i]->ambient = {0.05, 0.05, 0.05};
+            m_pointLightValues[i]->diffuse = {0.8, 0.8, 0.8};
+            m_pointLightValues[i]->specular = {1.0, 1.0, 1.0};
+            m_pointLightValues[i]->constant = 1.0;
+            m_pointLightValues[i]->linear = 0.09;
+            m_pointLightValues[i]->quadratic = 0.032;
         }
     }
     // desert
@@ -403,18 +424,18 @@ void LoadModel1::handleRadio()
         m_spotLight.constant = 1.0;
         m_spotLight.linear = 0.09;
         m_spotLight.quadratic = 0.032;
-        m_spotLight.cutOff = cos(12.5 * 3.1415926 / 180.0);
-        m_spotLight.outerCutOff = cos(13.0 * 3.1415926 / 180.0);
+        m_spotLight.cutoff = cos(12.5 * 3.1415926 / 180.0);
+        m_spotLight.outercutoff = cos(13.0 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
-            m_pointLightValues[i].position = m_pointLightPositions[i];
-            m_pointLightValues[i].ambient = m_pointLightColors[i];
-            m_pointLightValues[i].diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i].specular = m_pointLightColors[i];
-            m_pointLightValues[i].constant = 1.0;
-            m_pointLightValues[i].linear = 0.09;
-            m_pointLightValues[i].quadratic = 0.032;
+            m_pointLightValues[i]->position = m_pointLightPositions[i];
+            m_pointLightValues[i]->ambient = m_pointLightColors[i];
+            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
+            m_pointLightValues[i]->specular = m_pointLightColors[i];
+            m_pointLightValues[i]->constant = 1.0;
+            m_pointLightValues[i]->linear = 0.09;
+            m_pointLightValues[i]->quadratic = 0.032;
         }
     }
     // factory
@@ -440,18 +461,18 @@ void LoadModel1::handleRadio()
         m_spotLight.constant = 1.0;
         m_spotLight.linear = 0.009;
         m_spotLight.quadratic = 0.0032;
-        m_spotLight.cutOff = cos(10.0 * 3.1415926 / 180.0);
-        m_spotLight.outerCutOff = cos(12.5 * 3.1415926 / 180.0);
+        m_spotLight.cutoff = cos(10.0 * 3.1415926 / 180.0);
+        m_spotLight.outercutoff = cos(12.5 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
-            m_pointLightValues[i].position = m_pointLightPositions[i];
-            m_pointLightValues[i].ambient = m_pointLightColors[i];
-            m_pointLightValues[i].diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i].specular = m_pointLightColors[i];
-            m_pointLightValues[i].constant = 1.0;
-            m_pointLightValues[i].linear = 0.09;
-            m_pointLightValues[i].quadratic = 0.032;
+            m_pointLightValues[i]->position = m_pointLightPositions[i];
+            m_pointLightValues[i]->ambient = m_pointLightColors[i];
+            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
+            m_pointLightValues[i]->specular = m_pointLightColors[i];
+            m_pointLightValues[i]->constant = 1.0;
+            m_pointLightValues[i]->linear = 0.09;
+            m_pointLightValues[i]->quadratic = 0.032;
         }
     }
     // horror
@@ -477,21 +498,21 @@ void LoadModel1::handleRadio()
         m_spotLight.constant = 1.0;
         m_spotLight.linear = 0.09;
         m_spotLight.quadratic = 0.032;
-        m_spotLight.cutOff = cos(10.0 * 3.1415926 / 180.0);
-        m_spotLight.outerCutOff = cos(15.0 * 3.1415926 / 180.0);
+        m_spotLight.cutoff = cos(10.0 * 3.1415926 / 180.0);
+        m_spotLight.outercutoff = cos(15.0 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
-            m_pointLightValues[i].position = m_pointLightPositions[i];
-            m_pointLightValues[i].ambient = m_pointLightColors[i];
-            m_pointLightValues[i].diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i].specular = m_pointLightColors[i];
-            m_pointLightValues[i].constant = 1.0;
-            m_pointLightValues[i].linear = 0.14;
-            m_pointLightValues[i].quadratic = 0.07;
+            m_pointLightValues[i]->position = m_pointLightPositions[i];
+            m_pointLightValues[i]->ambient = m_pointLightColors[i];
+            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
+            m_pointLightValues[i]->specular = m_pointLightColors[i];
+            m_pointLightValues[i]->constant = 1.0;
+            m_pointLightValues[i]->linear = 0.14;
+            m_pointLightValues[i]->quadratic = 0.07;
         }
-        m_pointLightValues[2].linear = 0.22;
-        m_pointLightValues[2].quadratic = 0.20;
+        m_pointLightValues[2]->linear = 0.22;
+        m_pointLightValues[2]->quadratic = 0.20;
     }
     // biochemical lab
     else if (m_radioButtons[4]->isChecked())
@@ -516,18 +537,18 @@ void LoadModel1::handleRadio()
         m_spotLight.constant = 1.0;
         m_spotLight.linear = 0.07;
         m_spotLight.quadratic = 0.017;
-        m_spotLight.cutOff = cos(7.0 * 3.1415926 / 180.0);
-        m_spotLight.outerCutOff = cos(10.0 * 3.1415926 / 180.0);
+        m_spotLight.cutoff = cos(7.0 * 3.1415926 / 180.0);
+        m_spotLight.outercutoff = cos(10.0 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
-            m_pointLightValues[i].position = m_pointLightPositions[i];
-            m_pointLightValues[i].ambient = m_pointLightColors[i];
-            m_pointLightValues[i].diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i].specular = m_pointLightColors[i];
-            m_pointLightValues[i].constant = 1.0;
-            m_pointLightValues[i].linear = 0.07;
-            m_pointLightValues[i].quadratic = 0.017;
+            m_pointLightValues[i]->position = m_pointLightPositions[i];
+            m_pointLightValues[i]->ambient = m_pointLightColors[i];
+            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
+            m_pointLightValues[i]->specular = m_pointLightColors[i];
+            m_pointLightValues[i]->constant = 1.0;
+            m_pointLightValues[i]->linear = 0.07;
+            m_pointLightValues[i]->quadratic = 0.017;
         }
     }
 

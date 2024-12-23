@@ -345,7 +345,9 @@ QWidget *LoadModel1::createControlPanel()
     qDebug() << "createControlPanel() start";
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
-
+    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
+    layout->setSpacing(10);
+    panel->setStyleSheet("border: 1px solid red;");
     {
         QWidget *directionlight_control_panel = m_dirLight.create_light_control_panel();
         QWidget *pointlight_control_panel = m_pointLightValues[0]->create_light_control_panel();

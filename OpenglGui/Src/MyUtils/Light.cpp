@@ -45,7 +45,7 @@ QWidget *Light::create_light_clq_panel(QWidget *parent)
     {
         comboBox->addItem(QString::number(it.key()));
     }
-    QLabel *light_attenuation_Label = new QLabel("\n光源衰减控制:", parent);
+    QLabel *light_attenuation_Label = new QLabel("光源衰减控制:", parent);
     layout->addWidget(light_attenuation_Label);
     labelConstant = new QLabel("Constant: ", parent);
     labelLinear = new QLabel("Linear: ", parent);
@@ -84,14 +84,13 @@ QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *direction_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(direction_light_panel);
-    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
-    layout->setSpacing(3);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(1);
     direction_light_panel->setLayout(layout); // 确保设置布局
 
     {
         lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "方向光方向控制");
         lightcolor = new ColorButton("平行光颜色", QVector3D(255, 255, 255));
-
         layout->addWidget(lightdirection);
         layout->addWidget(lightcolor);
     }
@@ -140,8 +139,8 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *point_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(point_light_panel);
-    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
-    layout->setSpacing(3);
+    layout->setContentsMargins(2, 2, 2, 2); // 设置边距为5像素
+    layout->setSpacing(1);
     point_light_panel->setLayout(layout); // 确保设置布局
 
     {
@@ -216,8 +215,8 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *spot_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(spot_light_panel);
-    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
-    layout->setSpacing(3);
+    layout->setContentsMargins(2, 2, 2, 2); // 设置边距为5像素
+    layout->setSpacing(1);
     spot_light_panel->setLayout(layout); // 确保设置布局
 
     {
@@ -247,7 +246,7 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
     }
 
     {
-        QLabel *light_spot_Label = new QLabel("\n聚光控制:", parent);
+        QLabel *light_spot_Label = new QLabel("聚光控制:", parent);
         layout->addWidget(light_spot_Label);
 
         QCheckBox *m_checkBox = new QCheckBox("soft spot", parent);

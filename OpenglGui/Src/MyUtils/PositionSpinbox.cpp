@@ -7,30 +7,65 @@ PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, do
     QVBoxLayout *layout = new QVBoxLayout(this);
     if (name != "")
     {
-        QString titie = "\n" + name;
+        // QString titie = "\n" + name;
+        QString titie = name;
         QLabel *Label = new QLabel(titie, this);
         layout->addWidget(Label);
     }
-    for (int i = 0; i < label_names.size(); i++)
+    bool hlayout = true;
+    if (hlayout)
     {
-        QHBoxLayout *h_layout = new QHBoxLayout();
+        QHBoxLayout *horizon_layout = new QHBoxLayout();
+        horizon_layout->setContentsMargins(1, 1, 1, 1);
+        horizon_layout->setSpacing(1);
+        for (int i = 0; i < label_names.size(); i++)
+        {
+            QHBoxLayout *h_layout = new QHBoxLayout();
+            h_layout->setContentsMargins(0, 0, 0, 0);
+            h_layout->setSpacing(1);
+            QLabel *label = new QLabel(label_names[i], this);
+            QDoubleSpinBox *dspinbox = new QDoubleSpinBox(this);
+            dspinbox->setButtonSymbols(QAbstractSpinBox::NoButtons);
+            dspinbox->setMinimum(minimum);
+            dspinbox->setMaximum(maximum);
+            dspinbox->setSingleStep(step);
+            dspinbox->setValue(_default_value);
+            dspinbox->setAlignment(Qt::AlignRight); // 设置文本对齐方式为右对齐
 
-        QLabel *label = new QLabel(label_names[i], this);
-        QDoubleSpinBox *dspinbox = new QDoubleSpinBox(this);
-        dspinbox->setMinimum(minimum);
-        dspinbox->setMaximum(maximum);
-        dspinbox->setSingleStep(step);
-        dspinbox->setValue(_default_value);
-        dspinbox->setAlignment(Qt::AlignRight); // 设置文本对齐方式为右对齐
+            labels.push_back(label);
+            dspinboxs.push_back(dspinbox);
 
-        labels.push_back(label);
-        dspinboxs.push_back(dspinbox);
+            h_layout->addWidget(label);
+            h_layout->addWidget(dspinbox);
 
-        h_layout->addWidget(label);
-        h_layout->addWidget(dspinbox);
-
-        layout->addLayout(h_layout);
+            horizon_layout->addLayout(h_layout);
+        }
+        layout->addLayout(horizon_layout);
     }
+    else
+    {
+        for (int i = 0; i < label_names.size(); i++)
+        {
+            QHBoxLayout *h_layout = new QHBoxLayout();
+
+            QLabel *label = new QLabel(label_names[i], this);
+            QDoubleSpinBox *dspinbox = new QDoubleSpinBox(this);
+            dspinbox->setMinimum(minimum);
+            dspinbox->setMaximum(maximum);
+            dspinbox->setSingleStep(step);
+            dspinbox->setValue(_default_value);
+            dspinbox->setAlignment(Qt::AlignRight); // 设置文本对齐方式为右对齐
+
+            labels.push_back(label);
+            dspinboxs.push_back(dspinbox);
+
+            h_layout->addWidget(label);
+            h_layout->addWidget(dspinbox);
+
+            layout->addLayout(h_layout);
+        }
+    }
+
     // 连接信号和槽
     connect(dspinboxs[0], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedX(double)));
     connect(dspinboxs[1], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedY(double)));

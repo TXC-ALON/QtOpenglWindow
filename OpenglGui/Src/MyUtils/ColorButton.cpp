@@ -11,6 +11,8 @@ ColorButton::ColorButton(QString title, QVector3D color, QWidget *parent, bool _
     button->setFixedSize(25, 25);                    // 设置按钮的固定大小为25x25像素
     label->setFixedWidth(label->sizeHint().width()); // 设置label的固定宽度
     QHBoxLayout *hLayout = new QHBoxLayout();
+    hLayout->setContentsMargins(0, 0, 0, 0);
+    hLayout->setSpacing(1);
     hLayout->addWidget(label);
     hLayout->addWidget(button);
     hLayout->addWidget(colorlabel);

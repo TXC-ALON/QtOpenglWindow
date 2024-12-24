@@ -27,9 +27,9 @@ public slots:
     void setColor(QColor color);
     // 获取颜色接口
     QVector3D getColor() const;
-    void set_enable(bool enable)
+    void setEnabled(bool enable)
     {
-        dialog_enabled = enable;
+        isEnabled = enable;
     }
 
 private:
@@ -38,7 +38,7 @@ private:
     QLabel *label;
     QLabel *colorlabel;
     QColor currentColor; // 用于存储当前颜色
-    bool dialog_enabled = true;
+    bool isEnabled = true;
 };
 
 #endif // COLORBUTTON_H

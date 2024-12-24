@@ -18,6 +18,7 @@ public:
     // 获取滑块的值
     double getValue() const;
     bool setValue(double value);
+    void setEnabled(bool enabled);
     // 启用滑块和标签
     void enable();
     // 禁用滑块和标签
@@ -37,6 +38,7 @@ private:
     double maximum;
     double step;
     double default_value;
+    bool isEnabled;
 };
 
 #endif // SLIDERWITHLABEL_H

@@ -56,6 +56,11 @@ bool SliderWithLabel::setValue(double value)
     }
     return false;
 }
+void SliderWithLabel::setEnabled(bool enabled)
+{
+    isEnabled = enabled;
+    isEnabled ? enable() : disable();
+}
 // 启用滑块的标签
 void SliderWithLabel::enable()
 {

@@ -6,7 +6,7 @@
 #include <QString>
 #include <QStringList>
 #include <QDoubleSpinBox>
-
+#include <QVector3D>
 class PositionSpinbox : public QWidget
 {
     Q_OBJECT
@@ -22,7 +22,8 @@ public:
     bool setValueX(double value);
     bool setValueY(double value);
     bool setValueZ(double value);
-
+    bool setValue(QVector3D value);
+    void setEnabled(bool enabled);
 signals:
     void spinbox_valueChangedX(double value);
     void spinbox_valueChangedY(double value);
@@ -43,6 +44,7 @@ private:
     double maximum;
     double step;
     double default_value;
+    bool isEnabled;
 };
 
 #endif // POSITIONSPINBOX_H

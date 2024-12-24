@@ -1,6 +1,7 @@
 #include "Light.h"
 #include <QDebug>
 #include "Manager.h"
+#include <cmath>
 QMap<int, BasicLight> BasicLight_Map = {
     {7, BasicLight(1.0, 0.7, 1.8)},
     {13, BasicLight(1.0, 0.35, 0.44)},
@@ -220,6 +221,7 @@ void Spot_Light::print()
     qDebug() << "position: " << position;
     qDebug() << "direction: " << direction;
     qDebug() << "cutOff: " << cutoff << "outerCutOff: " << outercutoff;
+    qDebug() << "cutOff: " << cutoff_angle << "outerCutOff: " << outercutoff_angle;
 }
 
 QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
@@ -231,11 +233,27 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
     spot_light_panel->setLayout(layout); // 确保设置布局
 
     {
+        QHBoxLayout *hlayout = new QHBoxLayout();
+        hlayout->setContentsMargins(2, 2, 2, 2);
+        hlayout->setSpacing(1);
+
+        check_follow_camera_position = new QCheckBox("光源设为相机位置");
+        check_follow_camera_direction = new QCheckBox("方向设为相机方向");
+        check_follow_camera_position->setChecked(follow_camera_position);
+        check_follow_camera_direction->setChecked(follow_camera_direction);
+
+        hlayout->addWidget(check_follow_camera_position);
+        hlayout->addWidget(check_follow_camera_direction);
+
         lightposition = new PositionSpinbox(-10, 10, 0.1, 0.0, "聚焦光源位置控制");
         lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "聚焦光源方向控制");
+        lightposition->setEnabled(!follow_camera_position);
+        lightdirection->setEnabled(!follow_camera_direction);
+
         lightcolor = new ColorButton("聚焦光源颜色", QVector3D(255, 255, 255));
         clq_panel = this->create_light_clq_panel(spot_light_panel);
 
+        layout->addLayout(hlayout);
         layout->addWidget(lightposition);
         layout->addWidget(lightdirection);
         layout->addWidget(lightcolor);
@@ -251,21 +269,50 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
         lightdirection->setValueZ(direction.z());
     }
     {
+        connect(check_follow_camera_position, &QCheckBox::stateChanged, this, [this](int state)
+                {
+            follow_camera_position = state == Qt::Checked;
+            lightposition->setEnabled(!state); });
+        connect(check_follow_camera_direction, &QCheckBox::stateChanged, this, [this](int state)
+                {
+            follow_camera_direction = state == Qt::Checked;
+            lightdirection->setEnabled(!state); });
         connect(lightcolor, &ColorButton::color_changed, this, &Spot_Light::onLightColorChanged);
         connect(lightposition, &PositionSpinbox::spinbox_valueChanged, this, &Spot_Light::onPositionChanged);
         connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Spot_Light::onDirectionChanged);
     }
 
     {
-        QLabel *light_spot_Label = new QLabel("聚光控制:", parent);
-        layout->addWidget(light_spot_Label);
+        // QLabel *light_spot_Label = new QLabel("聚光控制:", parent);
+        // layout->addWidget(light_spot_Label);
 
-        QCheckBox *m_checkBox = new QCheckBox("soft spot", parent);
-        layout->addWidget(m_checkBox);
-        connect(m_checkBox, &QCheckBox::stateChanged, this, &Spot_Light::onSoftButtonChanged);
+        QHBoxLayout *hlayout = new QHBoxLayout();
+        hlayout->setContentsMargins(2, 2, 2, 2);
+        hlayout->setSpacing(1);
+
+        check_soft_spot_light = new QCheckBox("采用柔光", parent);
+        check_fix_soft_spot_light = new QCheckBox("柔光限制", parent);
+        check_soft_spot_light->setChecked(is_soft_spot_light);
+        check_fix_soft_spot_light->setChecked(is_fix_soft_spot_light);
+        hlayout->addWidget(check_soft_spot_light);
+        hlayout->addWidget(check_fix_soft_spot_light);
+        connect(check_fix_soft_spot_light, &QCheckBox::checkStateChanged, this, [this](Qt::CheckState state)
+                { is_fix_soft_spot_light = state == Qt::Checked; });
+
+        connect(check_soft_spot_light, &QCheckBox::checkStateChanged, this, [this](Qt::CheckState state)
+                {
+                    is_soft_spot_light = state == Qt::Checked;
+                    check_fix_soft_spot_light->setEnabled(is_soft_spot_light);
+                    light_cutoff_controls[1]->setEnabled(is_soft_spot_light);
+                    if(!is_soft_spot_light)
+                    {
+                        float temp_outercutoff = light_cutoff_controls[0]->getValue();
+                        light_cutoff_controls[1]->setValue(temp_outercutoff);
+                    } });
+        layout->addLayout(hlayout);
 
         QStringList text = {"cutoff", "outercutoff"};
-        std::vector<double> default_value = {cutoff, outercutoff};
+        std::vector<double> default_value = {10, 15};
         std::vector<double> steps = {1, 1};
         std::vector<std::vector<int>> range = {{1, 90}, {1, 90}}; // 正常specular_strength是0-1，不过开放一下看看效果
         for (int i = 0; i < text.size(); ++i)
@@ -280,6 +327,24 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
     }
     spot_light_panel->adjustSize();
     return spot_light_panel;
+}
+void Spot_Light::update_Position()
+{
+    lightposition->setValue(position);
+}
+void Spot_Light::update_Direction()
+{
+    lightdirection->setValue(direction);
+}
+float Spot_Light::get_cutoff() 
+{
+    cutoff = cos(cutoff_angle * 3.1415926 / 180.0);
+    return cutoff;
+}
+float Spot_Light::get_outercutoff() 
+{
+    outercutoff = cos(outercutoff_angle * 3.1415926 / 180.0);
+    return outercutoff;
 }
 void Spot_Light::onLightColorChanged()
 {
@@ -296,7 +361,7 @@ void Spot_Light::onPositionChanged()
     double pos_y = lightposition->getValueY();
     double pos_z = lightposition->getValueZ();
     position = QVector3D(pos_x, pos_y, pos_z);
-    qDebug() << "current spot light position is " << position;
+    // qDebug() << "current spot light position is " << position;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
@@ -309,7 +374,7 @@ void Spot_Light::onDirectionChanged()
     double pos_y = lightdirection->getValueY();
     double pos_z = lightdirection->getValueZ();
     direction = QVector3D(pos_x, pos_y, pos_z);
-    qDebug() << "current spot light dirction is " << direction;
+    // qDebug() << "current spot light dirction is " << direction;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
@@ -333,16 +398,32 @@ void Spot_Light::onSoftButtonChanged(int state)
 }
 void Spot_Light::onSlideCutOffChanged()
 {
+    float temp_cutoff = light_cutoff_controls[0]->getValue();
+    float temp_outercutoff = light_cutoff_controls[1]->getValue();
+    if (is_soft_spot_light && is_fix_soft_spot_light)
+    {
 
-    cutoff = light_cutoff_controls[0]->getValue();
-    outercutoff = light_cutoff_controls[1]->getValue();
+        temp_outercutoff = temp_outercutoff < temp_cutoff ? temp_cutoff : temp_outercutoff;
+        light_cutoff_controls[1]->setValue(temp_outercutoff); // 这里会触发两次信号槽
+    }
+    if (!is_soft_spot_light)
+    {
+        light_cutoff_controls[1]->setValue(temp_cutoff); // 这里会触发两次信号槽
+    }
+    cutoff_angle = light_cutoff_controls[0]->getValue();
+    outercutoff_angle = light_cutoff_controls[1]->getValue();
 
-    cutoff = cos(cutoff * 3.1415926 / 180.0);
-    outercutoff = cos(outercutoff * 3.1415926 / 180.0);
+    // qDebug() << " cutoff_angle is " << light_cutoff_controls[0]->getValue();
+    // qDebug() << " outercutoff_angle is " << light_cutoff_controls[1]->getValue();
+
+    cutoff = cos(cutoff_angle * 3.1415926 / 180.0);
+    outercutoff = cos(outercutoff_angle * 3.1415926 / 180.0);
+
+    // qDebug() << "real cutoff is " << cutoff;
+    // qDebug() << "real outercutoff is " << outercutoff;
+
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
     }
-    // qDebug() << "ambientStrength:" << ambientStrength << ",specularStrength:"
-    //          << specularStrength << ",specularShininess:" << specularShininess;
 }

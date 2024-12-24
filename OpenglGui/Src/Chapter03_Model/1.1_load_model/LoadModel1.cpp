@@ -284,8 +284,26 @@ void LoadModel1::paintGL()
     // spotLight
 
     // m_spotLight.position = m_camera.getCameraPos();
-    m_spotLight.position = m_spotLight.position;
-    m_spotLight.direction = m_camera.getCameraDirection();
+    if (m_spotLight.follow_camera_position == true)
+    {
+        m_spotLight.position = m_camera.getCameraPos();
+        m_spotLight.update_Position();
+    }
+    else
+    {
+        m_spotLight.position = m_spotLight.position;
+    }
+
+    if (m_spotLight.follow_camera_direction == true)
+    {
+        m_spotLight.direction = m_camera.getCameraDirection();
+        m_spotLight.update_Direction();
+    }
+    else
+    {
+        m_spotLight.direction = m_spotLight.direction;
+    }
+
     m_lightShader.setUniformValue("spotLight.position", m_spotLight.position);
     m_lightShader.setUniformValue("spotLight.direction", m_spotLight.direction);
     m_lightShader.setUniformValue("spotLight.ambient", m_spotLight.ambient);
@@ -294,9 +312,9 @@ void LoadModel1::paintGL()
     m_lightShader.setUniformValue("spotLight.constant", m_spotLight.constant);
     m_lightShader.setUniformValue("spotLight.linear", m_spotLight.linear);
     m_lightShader.setUniformValue("spotLight.quadratic", m_spotLight.quadratic);
-    m_lightShader.setUniformValue("spotLight.cutoff", m_spotLight.cutoff);
-    m_lightShader.setUniformValue("spotLight.outercutoff", m_spotLight.outercutoff);
-    // m_spotLight.print();
+    m_lightShader.setUniformValue("spotLight.cutoff", m_spotLight.get_cutoff());
+    m_lightShader.setUniformValue("spotLight.outercutoff", m_spotLight.get_outercutoff());
+    m_spotLight.print();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
     {
@@ -402,17 +420,6 @@ void LoadModel1::handleRadio()
         m_dirLight.ambient = {0.05, 0.05, 0.05};
         m_dirLight.diffuse = {0.4, 0.4, 0.4};
         m_dirLight.specular = {0.5, 0.5, 0.5};
-
-        m_spotLight.position = m_camera.getCameraPos();
-        m_spotLight.direction = m_camera.getCameraDirection();
-        m_spotLight.ambient = {0.0, 0.0, 0.0};
-        m_spotLight.diffuse = {1.0, 1.0, 1.0};
-        m_spotLight.specular = {1.0, 1.0, 1.0};
-        m_spotLight.constant = 1.0;
-        m_spotLight.linear = 0.09;
-        m_spotLight.quadratic = 0.032;
-        m_spotLight.cutoff = cos(12.5 * 3.1415926 / 180.0);
-        m_spotLight.outercutoff = cos(15.0 * 3.1415926 / 180.0);
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {

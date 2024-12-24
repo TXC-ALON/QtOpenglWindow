@@ -5,7 +5,7 @@ ColorButton::ColorButton(QString title, QVector3D color, QWidget *parent, bool _
       label(new QLabel(title + ":", this)),
       button(new QPushButton("", this)),
       colorlabel(new QLabel("RGB: 255, 255, 255", this)),
-      dialog_enabled(_enabled)
+      isEnabled(_enabled)
 {
     titlename = title;
     button->setFixedSize(25, 25);                    // 设置按钮的固定大小为25x25像素
@@ -46,7 +46,7 @@ QVector3D ColorButton::getColor() const
 
 void ColorButton::changeColor()
 {
-    if (dialog_enabled) // 检查是否启用颜色对话框
+    if (isEnabled) // 检查是否启用颜色对话框
     {
         QColorDialog dialog;
         dialog.setCurrentColor(currentColor);

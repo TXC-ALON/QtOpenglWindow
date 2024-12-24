@@ -160,25 +160,49 @@ public:
         : Light(_name, ambient, diffuse, specular),
           position(_LightPosition),
           direction(_LightDirection),
-          cutoff(_cutOff),
-          outercutoff(_outerCutOff) {}
+          cutoff_angle(_cutOff),
+          outercutoff_angle(_outerCutOff)
+    {
+        cutoff = cos(cutoff_angle * 3.1415926 / 180.0);
+        outercutoff = cos(outercutoff_angle * 3.1415926 / 180.0);
+    }
     ~Spot_Light()
     {
         qDebug() << "Spot_Light destroyed:" << name;
     }
     void print();
     virtual QWidget *create_light_control_panel(QWidget *widget = nullptr) override;
+    void update_Position();
+    void update_Direction();
+    float get_cutoff();
+    float get_outercutoff();
 
 public:
-    QVector3D position;
-    QVector3D direction;
-    float cutoff;
-    float outercutoff;
+    QCheckBox *check_follow_camera_position = nullptr;
+    QCheckBox *check_follow_camera_direction = nullptr;
+    QCheckBox *check_soft_spot_light = nullptr;
+    QCheckBox *check_fix_soft_spot_light = nullptr;
+
     ColorButton *lightcolor;
     PositionSpinbox *lightdirection;
     PositionSpinbox *lightposition;
     QWidget *clq_panel = nullptr;
     QList<SliderWithLabel *> light_cutoff_controls;
+
+public:
+    QVector3D position;
+    QVector3D direction;
+    float cutoff_angle;
+    float outercutoff_angle;
+    float cutoff;
+    float outercutoff;
+
+public:
+    bool follow_camera_position = true;  // 聚光采用相机位置作为光照位置
+    bool follow_camera_direction = true; // 聚光采用相机方向作为光照方向
+    bool is_soft_spot_light = true;      // 是否采用柔光
+    bool is_fix_soft_spot_light = true;  // 设置cutoff一定小于outercutoff
+
 private slots:
     void onLightColorChanged();
     void onPositionChanged();

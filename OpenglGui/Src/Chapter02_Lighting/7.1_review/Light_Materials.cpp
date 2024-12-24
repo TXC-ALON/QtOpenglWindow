@@ -246,7 +246,7 @@ QWidget *Light_Materials::createControlPanel()
         modelcolor = new ColorButton("物体光照");
         QColor model_color = QColor::fromRgbF(current_material.diffuse.x(), current_material.diffuse.y(), current_material.diffuse.z());
         modelcolor->setColor(model_color);
-        modelcolor->set_enable(false);
+        modelcolor->setEnabled(false);
 
         layout->addWidget(lightcolor);
         layout->addWidget(modelcolor);

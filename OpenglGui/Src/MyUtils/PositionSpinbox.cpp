@@ -122,6 +122,29 @@ bool PositionSpinbox::setValueZ(double value)
     return false;
 }
 
+bool PositionSpinbox::setValue(QVector3D value)
+{
+    return setValueX(value.x()) && setValueY(value.y()) && setValueZ(value.z());
+}
+
+void PositionSpinbox::setEnabled(bool enabled)
+{
+    // qDebug() << "enabled is " << enabled;
+    isEnabled = enabled;
+    QString styleSheet = enabled ? "" : "background-color: #D3D3D3; color: #808080;"; // 灰色背景和文字
+
+    for (QDoubleSpinBox *spinBox : dspinboxs)
+    {
+        spinBox->setEnabled(enabled);
+        spinBox->setStyleSheet(styleSheet); // 设置样式表
+    }
+    // for (QLabel *label : labels)
+    // {
+    //     label->setEnabled(enabled);
+    //     label->setStyleSheet(styleSheet); // 设置样式表
+    // }
+}
+
 void PositionSpinbox::onValueChangedX(double value)
 {
     emit spinbox_valueChanged();

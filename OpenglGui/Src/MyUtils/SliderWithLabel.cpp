@@ -9,13 +9,14 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
     }
     int sliderMax = static_cast<int>((maximum - minimum) / step);
     label = new QLabel(label_name, this);
+    label->setMinimumSize(QSize(80, 25)); // 设置最小尺寸
     slider = new QSlider(Qt::Horizontal, this);
     label_slider_value = new QLabel(this);
     label_slider_value->setAlignment(Qt::AlignRight);
 
     QHBoxLayout *layout = new QHBoxLayout(this);
-    layout->setContentsMargins(0, 0, 0, 0); // 移除内部边距
-    // layout->setSpacing(0);                  // 移除内部组件之间的间距
+    layout->setContentsMargins(2, 2, 2, 2);
+    layout->setSpacing(1); // 移除内部组件之间的间距
     layout->addWidget(label);
     layout->addWidget(slider);
     layout->addWidget(label_slider_value);
@@ -28,7 +29,7 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
     slider->setValue(initialSliderValue);
 
     label_slider_value->setText(QString::number(getValue(), 'f', 2));
-
+    this->adjustSize();
     connect(slider, SIGNAL(valueChanged(int)), this, SLOT(onSliderValueChanged(int)));
 }
 

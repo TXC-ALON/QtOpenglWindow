@@ -40,21 +40,30 @@ QWidget *Light::create_light_clq_panel(QWidget *parent)
 {
     QWidget *light_clq_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(light_clq_panel);
+    layout->setContentsMargins(2, 2, 2, 2);
+    layout->setSpacing(1);
     comboBox = new QComboBox(light_clq_panel);
     for (auto it = BasicLight_Map.begin(); it != BasicLight_Map.end(); ++it)
     {
         comboBox->addItem(QString::number(it.key()));
     }
-    QLabel *light_attenuation_Label = new QLabel("光源衰减控制:", parent);
+    QLabel *light_attenuation_Label = new QLabel("光源传播距离:", parent);
     layout->addWidget(light_attenuation_Label);
     labelConstant = new QLabel("Constant: ", parent);
     labelLinear = new QLabel("Linear: ", parent);
     labelQuadratic = new QLabel("Quadratic: ", parent);
+
+    QHBoxLayout *hlayout = new QHBoxLayout();
+    hlayout->setContentsMargins(2, 2, 2, 2);
+    hlayout->setSpacing(1);
+    hlayout->addWidget(labelConstant);
+    hlayout->addWidget(labelLinear);
+    hlayout->addWidget(labelQuadratic);
+
     // 将控件添加到布局
     layout->addWidget(comboBox);
-    layout->addWidget(labelConstant);
-    layout->addWidget(labelLinear);
-    layout->addWidget(labelQuadratic);
+    layout->addLayout(hlayout);
+
     connect(comboBox, &QComboBox::currentIndexChanged, this, &Light::onCLQChanged);
     comboBox->setCurrentIndex(4);
     return light_clq_panel;
@@ -84,7 +93,8 @@ QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *direction_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(direction_light_panel);
-    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setContentsMargins(2, 2, 2, 2);
+
     layout->setSpacing(1);
     direction_light_panel->setLayout(layout); // 确保设置布局
 
@@ -139,7 +149,8 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *point_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(point_light_panel);
-    layout->setContentsMargins(2, 2, 2, 2); // 设置边距为5像素
+    layout->setContentsMargins(2, 2, 2, 2);
+
     layout->setSpacing(1);
     point_light_panel->setLayout(layout); // 确保设置布局
 
@@ -215,7 +226,7 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
 {
     QWidget *spot_light_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(spot_light_panel);
-    layout->setContentsMargins(2, 2, 2, 2); // 设置边距为5像素
+    layout->setContentsMargins(2, 2, 2, 2);
     layout->setSpacing(1);
     spot_light_panel->setLayout(layout); // 确保设置布局
 

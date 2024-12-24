@@ -41,6 +41,8 @@ void glDockWidget::create_tool_example(QWidget *widget)
 void glDockWidget::refresh_tool_control(GLWidget *widget)
 {
     QWidget *newControl = widget->createControlPanel();
+    qDebug() << "newControl Size before adjustSize():" << newControl->size();
+
     if (newControl) // 如果新的控制面板创建成功
     {
         int index = ui->toolBox->indexOf(ui->tool_control);
@@ -51,9 +53,20 @@ void glDockWidget::refresh_tool_control(GLWidget *widget)
         }
         // newControl->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
         ui->tool_control = newControl; // 更新ui->tool_control为新的控件
+        qDebug() << "1 ui->tool_control Size before adjustSize():" << ui->tool_control->size();
+
         ui->toolBox->insertItem(1, ui->tool_control, QString::fromUtf8("\347\244\272\344\276\213\345\217\202\346\225\260"));
         ui->toolBox->setCurrentIndex(1);
+        // ui->tool_control->setFixedWidth(ui->tool_control->width() + 20);
+        qDebug() << "2 ui->tool_control Size before adjustSize():" << ui->tool_control->size();
+        qDebug() << "2 ui->toolBox Size before adjustSize():" << ui->toolBox->size();
+        qDebug() << "3 ui->toolBox Size before adjustSize():" << ui->toolBox->size();
+
         Manager::get_instance()->mainWindow->adjustSize();
+        ui->toolBox->setFixedWidth(ui->toolBox->width() + 20);
+
+        qDebug() << "4 ui->tool_control Size  adjustSize():" << ui->tool_control->size();
+        qDebug() << "4 ui->toolBox Size  adjustSize():" << ui->toolBox->size();
     }
     else
     {

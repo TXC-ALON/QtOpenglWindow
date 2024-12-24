@@ -296,7 +296,7 @@ void LoadModel1::paintGL()
     m_lightShader.setUniformValue("spotLight.quadratic", m_spotLight.quadratic);
     m_lightShader.setUniformValue("spotLight.cutoff", m_spotLight.cutoff);
     m_lightShader.setUniformValue("spotLight.outercutoff", m_spotLight.outercutoff);
-    m_spotLight.print();
+    // m_spotLight.print();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
     {
@@ -345,22 +345,44 @@ QWidget *LoadModel1::createControlPanel()
     qDebug() << "createControlPanel() start";
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
-    layout->setContentsMargins(5, 5, 5, 5); // 设置边距为5像素
+    layout->setContentsMargins(0, 0, 0, 0); // 设置边距为5像素
     layout->setSpacing(10);
-    panel->setStyleSheet("border: 1px solid red;");
+    // panel->setStyleSheet("border: 1px solid red;"); // 方便查看widget的大小布局
     {
+        QLabel *Label_DirectionLight = new QLabel("方向光:", panel);
+        QLabel *Label_PointLight = new QLabel("点光源:", panel);
+        QLabel *Label_SpotLight = new QLabel("聚光:", panel);
+
+        Label_DirectionLight->setStyleSheet("QLabel { font-weight: bold; font-size: 16px;   }");
+        Label_PointLight->setStyleSheet("QLabel { font-weight: bold; font-size: 16px; }");
+        Label_SpotLight->setStyleSheet("QLabel { font-weight: bold;font-size: 16px;  }");
+
         QWidget *directionlight_control_panel = m_dirLight.create_light_control_panel();
         QWidget *pointlight_control_panel = m_pointLightValues[0]->create_light_control_panel();
         QWidget *spotlight_control_panel = m_spotLight.create_light_control_panel();
-        layout->addWidget(directionlight_control_panel);
-        layout->addWidget(pointlight_control_panel);
-        layout->addWidget(spotlight_control_panel);
+        QFrame *separator1 = new QFrame;
+        separator1->setFrameShape(QFrame::HLine);
+        QFrame *separator2 = new QFrame;
+        separator2->setFrameShape(QFrame::HLine);
+        {
+            layout->addWidget(Label_DirectionLight);
+            layout->addWidget(directionlight_control_panel);
+            layout->addWidget(separator1);
+            layout->addWidget(Label_PointLight);
+            layout->addWidget(pointlight_control_panel);
+            layout->addWidget(separator2);
+            layout->addWidget(Label_SpotLight);
+            layout->addWidget(spotlight_control_panel);
+        }
     }
 
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
-    qDebug() << "createControlPanel() end";
+    qDebug() << "Size before adjustSize():" << panel->size();
+    panel->adjustSize();
+    qDebug() << "Size after adjustSize():" << panel->size();
 
+    qDebug() << "createControlPanel() end";
     return panel;
 }
 

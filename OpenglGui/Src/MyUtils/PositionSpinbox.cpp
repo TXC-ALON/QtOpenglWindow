@@ -5,11 +5,14 @@ PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, do
     : QWidget(parent), minimum(minimum), maximum(maximum), step(step), default_value(_default_value)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
+    layout->setContentsMargins(1, 1, 1, 1);
+    layout->setSpacing(1);
     if (name != "")
     {
         // QString titie = "\n" + name;
         QString titie = name;
         QLabel *Label = new QLabel(titie, this);
+        // Label->setStyleSheet("QLabel { font-weight: bold; }");
         layout->addWidget(Label);
     }
     bool hlayout = true;
@@ -21,11 +24,12 @@ PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, do
         for (int i = 0; i < label_names.size(); i++)
         {
             QHBoxLayout *h_layout = new QHBoxLayout();
-            h_layout->setContentsMargins(0, 0, 0, 0);
+            layout->setContentsMargins(1, 1, 1, 1);
             h_layout->setSpacing(1);
             QLabel *label = new QLabel(label_names[i], this);
             QDoubleSpinBox *dspinbox = new QDoubleSpinBox(this);
             dspinbox->setButtonSymbols(QAbstractSpinBox::NoButtons);
+            dspinbox->setMinimumSize(QSize(80, 25)); // 设置最小尺寸
             dspinbox->setMinimum(minimum);
             dspinbox->setMaximum(maximum);
             dspinbox->setSingleStep(step);
@@ -65,6 +69,7 @@ PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, do
             layout->addLayout(h_layout);
         }
     }
+    this->adjustSize();
 
     // 连接信号和槽
     connect(dspinboxs[0], SIGNAL(valueChanged(double)), this, SLOT(onValueChangedX(double)));

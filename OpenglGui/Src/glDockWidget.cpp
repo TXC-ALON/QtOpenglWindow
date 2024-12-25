@@ -41,10 +41,10 @@ void glDockWidget::create_tool_example(QWidget *widget)
 void glDockWidget::refresh_tool_control(GLWidget *widget)
 {
     QWidget *newControl = widget->createControlPanel();
-    qDebug() << "newControl Size before adjustSize():" << newControl->size();
 
     if (newControl) // 如果新的控制面板创建成功
     {
+        // qDebug() << "newControl Size before adjustSize():" << newControl->size();
         int index = ui->toolBox->indexOf(ui->tool_control);
         if (index != -1) // 确保ui->tool_control已经在toolBox中
         {

@@ -1,7 +1,8 @@
 #include "Light.h"
 #include <QDebug>
 #include "Manager.h"
-#include <cmath>
+#include <QtMath>
+
 QMap<int, BasicLight> BasicLight_Map = {
     {7, BasicLight(1.0, 0.7, 1.8)},
     {13, BasicLight(1.0, 0.35, 0.44)},
@@ -115,6 +116,20 @@ QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
         connect(lightcolor, &ColorButton::color_changed, this, &Direction_Light::onLightColorChanged);
         connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Direction_Light::onDirectionChanged);
     }
+    QStringList text = {"x-axis", "y-axis", "z-axis"};
+    std::vector<double> default_value = {0, 0, 0};
+    std::vector<double> steps = {1, 1, 1};
+    std::vector<std::vector<int>> range = {{0, 360}, {0, 360}, {0, 360}};
+    for (int i = 0; i < text.size(); ++i)
+    {
+        light_rotation_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent));
+
+        QSize hintSize = light_rotation_controls[i]->sizeHint();
+        light_rotation_controls[i]->setMinimumSize(hintSize);
+        layout->addWidget(light_rotation_controls[i]);
+        connect(light_rotation_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onRotationChanged()));
+    }
+
     direction_light_panel->adjustSize();
     return direction_light_panel;
 }
@@ -137,6 +152,42 @@ void Direction_Light::onDirectionChanged()
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
     }
+}
+void Direction_Light::onRotationChanged()
+{
+    float angleX = light_rotation_controls[0]->getValue(); // 度数
+    float angleY = light_rotation_controls[1]->getValue(); // 度数
+    float angleZ = light_rotation_controls[2]->getValue(); // 度数
+
+    // 将度数转换为弧度
+    float angleXRadians = qDegreesToRadians(angleX);
+    float angleYRadians = qDegreesToRadians(angleY);
+    float angleZRadians = qDegreesToRadians(angleZ);
+    // 光源的初始位置
+    QVector3D position = QVector3D(0, 0, 1);
+
+    // 绕Z轴旋转
+    float rotatedXz = position.x() * qCos(angleZRadians) - position.y() * qSin(angleZRadians);
+    float rotatedYz = position.x() * qSin(angleZRadians) + position.y() * qCos(angleZRadians);
+    QVector3D tempPositionZ(rotatedXz, rotatedYz, position.z());
+    qDebug() << "tempPositionZ:" << tempPositionZ;
+    // 绕Y轴旋转
+    float rotatedXy = tempPositionZ.x() * qCos(angleYRadians) + tempPositionZ.z() * qSin(angleYRadians);
+    float rotatedZy = -tempPositionZ.x() * qSin(angleYRadians) + tempPositionZ.z() * qCos(angleYRadians);
+    QVector3D tempPositionY(rotatedXy, tempPositionZ.y(), rotatedZy);
+
+    // 绕X轴旋转
+    float rotatedYx = tempPositionY.y() * qCos(angleXRadians) - tempPositionY.z() * qSin(angleXRadians);
+    float rotatedZx = tempPositionY.y() * qSin(angleXRadians) + tempPositionY.z() * qCos(angleXRadians);
+    QVector3D newPosition(rotatedXy, rotatedYx, rotatedZx);
+
+    // 更新光源位置
+    position = newPosition;
+    qDebug() << "New Position:" << position;
+    QVector3D normalizedPosition = position.normalized();
+    direction = -normalizedPosition;
+    qDebug() << "onRotationChanged() direction is " << direction;
+    lightdirection->setValue(direction);
 }
 void Point_Light::print()
 {
@@ -179,6 +230,7 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
         connect(lightposition, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onPositionChanged);
         connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onDirectionChanged);
     }
+
     point_light_panel->adjustSize();
     return point_light_panel;
 }
@@ -336,12 +388,12 @@ void Spot_Light::update_Direction()
 {
     lightdirection->setValue(direction);
 }
-float Spot_Light::get_cutoff() 
+float Spot_Light::get_cutoff()
 {
     cutoff = cos(cutoff_angle * 3.1415926 / 180.0);
     return cutoff;
 }
-float Spot_Light::get_outercutoff() 
+float Spot_Light::get_outercutoff()
 {
     outercutoff = cos(outercutoff_angle * 3.1415926 / 180.0);
     return outercutoff;

@@ -66,4 +66,12 @@ private:
     Direction_Light m_dirLight;
     Spot_Light m_spotLight;
     std::vector<std::unique_ptr<Point_Light>> m_pointLightValues;
+
+    // 绘制坐标轴
+    void drawAxes(QMatrix4x4 mvp);
+    void initializeAxes();
+
+    QOpenGLShaderProgram m_program_Axe;
+    QOpenGLVertexArrayObject m_VAO_Axe;
+    QOpenGLBuffer m_VBO_Axe;
 };

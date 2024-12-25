@@ -101,13 +101,15 @@ public:
 
 public:
     QVector3D direction;
+    QVector3D lastdirection = QVector3D(0, 0, 0);
 
     ColorButton *lightcolor;
     PositionSpinbox *lightdirection;
-
+    QList<SliderWithLabel *> light_rotation_controls;
 public slots:
     void onLightColorChanged();
     void onDirectionChanged();
+    void onRotationChanged();
 };
 
 class Point_Light : public Light

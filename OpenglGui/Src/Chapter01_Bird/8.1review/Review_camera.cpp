@@ -24,7 +24,8 @@ Review_Camera::~Review_Camera()
     m_VAO.destroy();
     m_texture[0]->destroy();
     m_texture[1]->destroy();
-
+    m_VAO_Axe.destroy();
+    m_VBO_Axe.destroy();
     doneCurrent();
 }
 

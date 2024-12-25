@@ -47,6 +47,8 @@ LoadModel1::~LoadModel1()
     m_lightCubeVAO.destroy();
     m_textureDiffuse->destroy();
     m_textureSpecular->destroy();
+    m_VAO_Axe.destroy();
+    m_VBO_Axe.destroy();
     m_model->destory();
     doneCurrent();
 }
@@ -227,6 +229,7 @@ void LoadModel1::initializeGL()
         }
         m_projection.perspective(45.0, 1.0 * width() / height(), 0.1, 100.0);
     }
+    initializeAxes();
     // 相机类初始化
     m_camera.init();
 }
@@ -314,7 +317,7 @@ void LoadModel1::paintGL()
     m_lightShader.setUniformValue("spotLight.quadratic", m_spotLight.quadratic);
     m_lightShader.setUniformValue("spotLight.cutoff", m_spotLight.get_cutoff());
     m_lightShader.setUniformValue("spotLight.outercutoff", m_spotLight.get_outercutoff());
-    m_spotLight.print();
+    // m_spotLight.print();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_lightVAO);
     for (int i = 0; i < m_cubePositions.size(); ++i)
     {
@@ -331,6 +334,9 @@ void LoadModel1::paintGL()
     m_textureDiffuse->release();
     m_textureSpecular->release();
     m_lightShader.release();
+
+    QMatrix4x4 mvp = m_projection * m_camera.getViewMatrix();
+    drawAxes(mvp);
 
     // lamp object
     m_lightCubeShader.bind();
@@ -349,6 +355,14 @@ void LoadModel1::paintGL()
         glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
     }
 
+    {
+        QMatrix4x4 model;
+        model.translate(m_dirLight.direction * (-5));
+        model.scale(1.5);
+        m_lightCubeShader.setUniformValue("model", model);
+        m_lightCubeShader.setUniformValue("lightColor", m_dirLight.lightcolor->getColor());
+        glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
+    }
     m_lightCubeShader.release();
 }
 
@@ -415,11 +429,6 @@ void LoadModel1::handleRadio()
             {1.0f, 1.0f, 1.0f},
             {1.0f, 1.0f, 1.0f},
             {1.0f, 1.0f, 1.0f}};
-
-        m_dirLight.direction = {-0.2, -1.0, -0.3};
-        m_dirLight.ambient = {0.05, 0.05, 0.05};
-        m_dirLight.diffuse = {0.4, 0.4, 0.4};
-        m_dirLight.specular = {0.5, 0.5, 0.5};
 
         for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
         {
@@ -584,4 +593,73 @@ void LoadModel1::handleRadio()
     }
 
     update();
+}
+
+void LoadModel1::drawAxes(QMatrix4x4 mvp)
+{
+    m_program_Axe.bind();
+    m_VAO_Axe.bind();
+    glLineWidth(3.0f);
+    // 设置线宽为2.0，可以根据需要调整这个值
+    glEnable(GL_LINE_SMOOTH); // 启用点平滑
+    for (int i = 0; i < 3; ++i)
+    {
+        glDrawArrays(GL_LINES, i * 2, 2); // 每个轴由两个顶点组成
+    }
+    m_VAO_Axe.release();
+
+    m_program_Axe.setUniformValue("mvp", mvp);
+    m_program_Axe.release();
+}
+
+void LoadModel1::initializeAxes()
+{
+    float vertices_axes[] = {
+        0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+        10.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+        // Y轴
+        0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 10.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+        // Z轴
+        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f,
+        0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 1.0f};
+
+    // shader初始化
+    {
+        bool result = true;
+
+        // no uniform
+        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/01_Bird/08_review/review_axes.vert");
+        if (!result)
+        {
+            qDebug() << m_program_Axe.log();
+        }
+        result = m_program_Axe.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/01_Bird/08_review/review_axes.frag");
+        if (!result)
+        {
+            qDebug() << m_program_Axe.log();
+        }
+        result = m_program_Axe.link();
+        if (!result)
+        {
+            qDebug() << m_program_Axe.log();
+        }
+    }
+    {
+        // 1. 绑定顶点数组对象
+        m_VAO_Axe.create();
+        m_VAO_Axe.bind();
+        // 2. 把顶点数组复制到缓冲中供OpenGL使用
+        m_VBO_Axe.create();
+        m_VBO_Axe.bind();
+        // 将顶点数据分配到VBO中，第一个参数为数据指针，第二个参数为数据的字节长度
+        m_VBO_Axe.allocate(vertices_axes, sizeof(vertices_axes));
+        // 3. 设置顶点属性指针
+        // 位置属性
+        m_program_Axe.setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 6);
+        m_program_Axe.enableAttributeArray(0);
+        // 颜色属性
+        m_program_Axe.setAttributeBuffer(1, GL_FLOAT, sizeof(GLfloat) * 3, 3, sizeof(GLfloat) * 6);
+        m_program_Axe.enableAttributeArray(1);
+    }
 }

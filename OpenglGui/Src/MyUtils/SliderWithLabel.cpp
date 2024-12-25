@@ -1,7 +1,7 @@
 #include "SliderWithLabel.h"
 
-SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value, QWidget *parent)
-    : QWidget(parent), titlename(label_name), minimum(minimum), maximum(maximum), step(step), default_value(_default_value)
+SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value, QWidget *parent, int _sliderIndex)
+    : QWidget(parent), titlename(label_name), minimum(minimum), maximum(maximum), step(step), default_value(_default_value), sliderIndex(_sliderIndex)
 {
     if (default_value < minimum || default_value > maximum)
     {
@@ -80,6 +80,6 @@ void SliderWithLabel::disable()
 void SliderWithLabel::onSliderValueChanged(int value)
 {
     label_slider_value->setText(QString::number(getValue(), 'f', 2));
-    // qDebug() << "onSliderValueChanged " << titlename << " value is" << getValue();
-    emit slider_valueChanged();
+    qDebug() << sliderIndex << " onSliderValueChanged " << titlename << " value is" << getValue();
+    emit slider_valueChanged(sliderIndex);
 }

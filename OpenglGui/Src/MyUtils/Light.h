@@ -11,6 +11,7 @@
 #include <PositionSpinbox.h>
 #include <QVBoxLayout>
 #include <QObject>
+#include <QtMath>
 class BasicLight
 {
 public:
@@ -101,15 +102,39 @@ public:
 
 public:
     QVector3D direction;
-    QVector3D lastdirection = QVector3D(0, 0, 0);
-
+    float lastAngleX = 0;
+    float lastAngleY = 0;
+    float lastAngleZ = 0;
+    QVector3D position = QVector3D(0, 0, 1);
     ColorButton *lightcolor;
     PositionSpinbox *lightdirection;
     QList<SliderWithLabel *> light_rotation_controls;
 public slots:
     void onLightColorChanged();
     void onDirectionChanged();
-    void onRotationChanged();
+    void onRotationChanged(int index);
+
+public:
+    QVector3D rotateAroundX(const QVector3D &v, float angle)
+    {
+        float y = v.y() * qCos(angle) + v.z() * qSin(angle);
+        float z = -v.y() * qSin(angle) + v.z() * qCos(angle);
+        return QVector3D(v.x(), y, z);
+    }
+
+    QVector3D rotateAroundY(const QVector3D &v, float angle)
+    {
+        float x = v.x() * qCos(angle) + v.z() * qSin(angle);
+        float z = -v.x() * qSin(angle) + v.z() * qCos(angle);
+        return QVector3D(x, v.y(), z);
+    }
+
+    QVector3D rotateAroundZ(const QVector3D &v, float angle)
+    {
+        float x = v.x() * qCos(angle) - v.y() * qSin(angle);
+        float y = v.x() * qSin(angle) + v.y() * qCos(angle);
+        return QVector3D(x, y, v.z());
+    }
 };
 
 class Point_Light : public Light

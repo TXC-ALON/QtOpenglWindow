@@ -13,7 +13,7 @@ class SliderWithLabel : public QWidget
 
 public:
     // 构造函数声明
-    explicit SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value = 0.0, QWidget *parent = nullptr);
+    explicit SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value = 0.0, QWidget *parent = nullptr, int _sliderIndex = -1);
 
     // 获取滑块的值
     double getValue() const;
@@ -24,7 +24,7 @@ public:
     // 禁用滑块和标签
     void disable();
 signals:
-    void slider_valueChanged();
+    void slider_valueChanged(int index = -1);
 private slots:
     // 滑块值变化时的槽函数
     void onSliderValueChanged(int value);
@@ -34,6 +34,7 @@ private:
     QLabel *label;
     QSlider *slider;
     QLabel *label_slider_value;
+    int sliderIndex = -1;
     double minimum;
     double maximum;
     double step;

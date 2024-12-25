@@ -1,7 +1,6 @@
 #include "Light.h"
 #include <QDebug>
 #include "Manager.h"
-#include <QtMath>
 
 QMap<int, BasicLight> BasicLight_Map = {
     {7, BasicLight(1.0, 0.7, 1.8)},
@@ -122,12 +121,11 @@ QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
     std::vector<std::vector<int>> range = {{0, 360}, {0, 360}, {0, 360}};
     for (int i = 0; i < text.size(); ++i)
     {
-        light_rotation_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent));
-
+        light_rotation_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent, i));
         QSize hintSize = light_rotation_controls[i]->sizeHint();
         light_rotation_controls[i]->setMinimumSize(hintSize);
         layout->addWidget(light_rotation_controls[i]);
-        connect(light_rotation_controls[i], SIGNAL(slider_valueChanged()), this, SLOT(onRotationChanged()));
+        connect(light_rotation_controls[i], &SliderWithLabel::slider_valueChanged, this, &Direction_Light::onRotationChanged);
     }
 
     direction_light_panel->adjustSize();
@@ -153,42 +151,90 @@ void Direction_Light::onDirectionChanged()
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
     }
 }
-void Direction_Light::onRotationChanged()
+// void Direction_Light::onRotationChanged(int index)
+// {
+//     float angleX = light_rotation_controls[0]->getValue(); // 度数
+//     float angleY = light_rotation_controls[1]->getValue(); // 度数
+//     float angleZ = light_rotation_controls[2]->getValue(); // 度数
+
+//     // 将度数转换为弧度
+//     float angleXRadians = qDegreesToRadians(angleX);
+//     float angleYRadians = qDegreesToRadians(angleY);
+//     float angleZRadians = qDegreesToRadians(angleZ);
+//     // 光源的初始位置
+//     QVector3D position = QVector3D(0, 0, 1);
+
+//     // 绕Z轴旋转
+//     float rotatedXz = position.x() * qCos(angleZRadians) - position.y() * qSin(angleZRadians);
+//     float rotatedYz = position.x() * qSin(angleZRadians) + position.y() * qCos(angleZRadians);
+//     QVector3D tempPositionZ(rotatedXz, rotatedYz, position.z());
+//     qDebug() << "tempPositionZ:" << tempPositionZ;
+//     // 绕Y轴旋转
+//     float rotatedXy = tempPositionZ.x() * qCos(angleYRadians) + tempPositionZ.z() * qSin(angleYRadians);
+//     float rotatedZy = -tempPositionZ.x() * qSin(angleYRadians) + tempPositionZ.z() * qCos(angleYRadians);
+//     QVector3D tempPositionY(rotatedXy, tempPositionZ.y(), rotatedZy);
+
+//     // 绕X轴旋转
+//     float rotatedYx = tempPositionY.y() * qCos(angleXRadians) - tempPositionY.z() * qSin(angleXRadians);
+//     float rotatedZx = tempPositionY.y() * qSin(angleXRadians) + tempPositionY.z() * qCos(angleXRadians);
+//     QVector3D newPosition(rotatedXy, rotatedYx, rotatedZx);
+
+//     // 更新光源位置
+//     position = newPosition;
+//     qDebug() << "New Position:" << position;
+//     QVector3D normalizedPosition = position.normalized();
+//     direction = -normalizedPosition;
+//     qDebug() << "onRotationChanged() direction is " << direction;
+//     lightdirection->setValue(direction);
+// }
+
+void Direction_Light::onRotationChanged(int index)
 {
-    float angleX = light_rotation_controls[0]->getValue(); // 度数
-    float angleY = light_rotation_controls[1]->getValue(); // 度数
-    float angleZ = light_rotation_controls[2]->getValue(); // 度数
+    qDebug() << "Direction_Light::onRotationChanged index is " << index;
+    float angleX = light_rotation_controls[0]->getValue();
+    float angleY = light_rotation_controls[1]->getValue();
+    float angleZ = light_rotation_controls[2]->getValue();
 
     // 将度数转换为弧度
     float angleXRadians = qDegreesToRadians(angleX);
     float angleYRadians = qDegreesToRadians(angleY);
     float angleZRadians = qDegreesToRadians(angleZ);
-    // 光源的初始位置
-    QVector3D position = QVector3D(0, 0, 1);
 
-    // 绕Z轴旋转
-    float rotatedXz = position.x() * qCos(angleZRadians) - position.y() * qSin(angleZRadians);
-    float rotatedYz = position.x() * qSin(angleZRadians) + position.y() * qCos(angleZRadians);
-    QVector3D tempPositionZ(rotatedXz, rotatedYz, position.z());
-    qDebug() << "tempPositionZ:" << tempPositionZ;
-    // 绕Y轴旋转
-    float rotatedXy = tempPositionZ.x() * qCos(angleYRadians) + tempPositionZ.z() * qSin(angleYRadians);
-    float rotatedZy = -tempPositionZ.x() * qSin(angleYRadians) + tempPositionZ.z() * qCos(angleYRadians);
-    QVector3D tempPositionY(rotatedXy, tempPositionZ.y(), rotatedZy);
+    // 计算增量
+    float deltaAngleX = angleXRadians - lastAngleX;
+    float deltaAngleY = angleYRadians - lastAngleY;
+    float deltaAngleZ = angleZRadians - lastAngleZ;
 
-    // 绕X轴旋转
-    float rotatedYx = tempPositionY.y() * qCos(angleXRadians) - tempPositionY.z() * qSin(angleXRadians);
-    float rotatedZx = tempPositionY.y() * qSin(angleXRadians) + tempPositionY.z() * qCos(angleXRadians);
-    QVector3D newPosition(rotatedXy, rotatedYx, rotatedZx);
+    // 应用旋转
+    switch (index)
+    {
+    case 0: // X轴
+        position = rotateAroundX(position, deltaAngleX);
+        break;
+    case 1: // Y轴
+        position = rotateAroundY(position, deltaAngleY);
+        break;
+    case 2: // Z轴
+        position = rotateAroundZ(position, deltaAngleZ);
+        break;
+    }
 
-    // 更新光源位置
-    position = newPosition;
+    // 更新上一次的旋转角度
+    lastAngleX = angleXRadians;
+    lastAngleY = angleYRadians;
+    lastAngleZ = angleZRadians;
+
+    // 归一化位置向量
+    position = position.normalized();
+
+    // 更新方向向量
+    direction = -position; // 假设方向始终指向原点
+
     qDebug() << "New Position:" << position;
-    QVector3D normalizedPosition = position.normalized();
-    direction = -normalizedPosition;
     qDebug() << "onRotationChanged() direction is " << direction;
     lightdirection->setValue(direction);
 }
+
 void Point_Light::print()
 {
     qDebug() << "Point_Light::print()";
@@ -369,7 +415,7 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
         std::vector<std::vector<int>> range = {{1, 90}, {1, 90}}; // 正常specular_strength是0-1，不过开放一下看看效果
         for (int i = 0; i < text.size(); ++i)
         {
-            light_cutoff_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent));
+            light_cutoff_controls.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], parent, i));
 
             QSize hintSize = light_cutoff_controls[i]->sizeHint();
             light_cutoff_controls[i]->setMinimumSize(hintSize);

@@ -39,9 +39,20 @@ void ColorButton::setColor(QColor color)
     colorlabel->setText(QString("RGB: %1, %2, %3").arg(color.red()).arg(color.green()).arg(color.blue()));
 }
 
-QVector3D ColorButton::getColor() const
+void ColorButton::setColor(QVector3D color)
 {
-    return QVector3D(currentColor.redF(), currentColor.greenF(), currentColor.blueF());
+    qreal red = color.x();
+    qreal green = color.y();
+    qreal blue = color.z();
+    // 创建QColor对象
+    currentColor = QColor::fromRgbF(red, green, blue);
+    setColor(currentColor);
+}
+
+QVector3D ColorButton::getColor()
+{
+    currentColor_Vec = QVector3D(currentColor.redF(), currentColor.greenF(), currentColor.blueF());
+    return currentColor_Vec;
 }
 
 void ColorButton::changeColor()

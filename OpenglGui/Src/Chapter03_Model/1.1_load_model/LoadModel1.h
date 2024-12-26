@@ -16,6 +16,7 @@
 #include "ModelUtil.h"
 #include "Light.h"
 #include <memory>
+#include <QComboBox>
 class LoadModel1 : public GLWidget
 {
     Q_OBJECT
@@ -66,6 +67,12 @@ private:
     Direction_Light m_dirLight;
     Spot_Light m_spotLight;
     std::vector<std::unique_ptr<Point_Light>> m_pointLightValues;
+
+    QWidget *currentPointLightPanel = nullptr;
+    QComboBox *pointlightComboBox;
+    void onPointLightSelected(int index);
+    QVBoxLayout *layout;
+    void replaceWidget(QVBoxLayout *layout, QWidget *oldWidget, QWidget *newWidget);
 
     // 绘制坐标轴
     void drawAxes(QMatrix4x4 mvp);

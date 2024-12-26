@@ -37,7 +37,7 @@ void Light::print_info()
     qDebug() << "ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
 }
 
-QWidget *Light::create_light_clq_panel(QWidget *parent)
+QWidget *Light::create_light_clq_panel(QWidget *parent, int clq_index)
 {
     QWidget *light_clq_panel = new QWidget(parent);
     QVBoxLayout *layout = new QVBoxLayout(light_clq_panel);
@@ -66,12 +66,13 @@ QWidget *Light::create_light_clq_panel(QWidget *parent)
     layout->addLayout(hlayout);
 
     connect(comboBox, &QComboBox::currentIndexChanged, this, &Light::onCLQChanged);
-    comboBox->setCurrentIndex(4);
+    comboBox->setCurrentIndex(clq_index);
     return light_clq_panel;
 }
 void Light::onCLQChanged(int index)
 {
     qDebug() << "Light::current index is " << index;
+    clq_level = index;
     int distance = level_list[index];
     auto point = BasicLight_Map.value(distance);
     qDebug() << point.constant << " " << point.linear << " " << point.quadratic;
@@ -254,30 +255,34 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
 
     {
         lightposition = new PositionSpinbox(-10, 10, 0.1, 0.0, "点光源位置控制");
-        lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "点光源方向控制");
+        // lightdirection = new PositionSpinbox(-10, 10, 0.1, 0.0, "点光源方向控制");
         lightcolor = new ColorButton("点光源颜色", QVector3D(255, 255, 255));
-        clq_panel = this->create_light_clq_panel(point_light_panel);
+        clq_panel = this->create_light_clq_panel(point_light_panel, clq_level);
         layout->addWidget(lightposition);
-        layout->addWidget(lightdirection);
+        // layout->addWidget(lightdirection);
         layout->addWidget(lightcolor);
         layout->addWidget(clq_panel);
     }
 
     {
+        qDebug() << "Point_Light create_light_control_panel current position is <<" << position;
         lightposition->setValueX(position.x());
         lightposition->setValueY(position.y());
         lightposition->setValueZ(position.z());
-        lightdirection->setValueX(direction.x());
-        lightdirection->setValueY(direction.y());
-        lightdirection->setValueZ(direction.z());
+        // lightdirection->setValueX(direction.x());
+        // lightdirection->setValueY(direction.y());
+        // lightdirection->setValueZ(direction.z());
+        lightcolor->setColor(specular);
     }
     {
         connect(lightcolor, &ColorButton::color_changed, this, &Point_Light::onLightColorChanged);
         connect(lightposition, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onPositionChanged);
-        connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onDirectionChanged);
+        // connect(lightdirection, &PositionSpinbox::spinbox_valueChanged, this, &Point_Light::onDirectionChanged);
     }
 
     point_light_panel->adjustSize();
+    qDebug() << "Point_Light return";
+
     return point_light_panel;
 }
 void Point_Light::onLightColorChanged()
@@ -349,7 +354,7 @@ QWidget *Spot_Light::create_light_control_panel(QWidget *parent)
         lightdirection->setEnabled(!follow_camera_direction);
 
         lightcolor = new ColorButton("聚焦光源颜色", QVector3D(255, 255, 255));
-        clq_panel = this->create_light_clq_panel(spot_light_panel);
+        clq_panel = this->create_light_clq_panel(spot_light_panel, clq_level);
 
         layout->addLayout(hlayout);
         layout->addWidget(lightposition);

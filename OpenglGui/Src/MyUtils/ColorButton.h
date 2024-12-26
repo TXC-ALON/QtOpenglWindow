@@ -18,15 +18,17 @@ public:
 
 public:
     QColor RGBToColor(QVector3D vector);
-
+    QColor currentColor; // 用于存储当前颜色
 signals:
     void color_changed();
 public slots:
     void changeColor();
     // 设置颜色接口
     void setColor(QColor color);
+    void setColor(QVector3D color);
+
     // 获取颜色接口
-    QVector3D getColor() const;
+    QVector3D getColor();
     void setEnabled(bool enable)
     {
         isEnabled = enable;
@@ -37,7 +39,8 @@ private:
     QPushButton *button;
     QLabel *label;
     QLabel *colorlabel;
-    QColor currentColor; // 用于存储当前颜色
+
+    QVector3D currentColor_Vec;
     bool isEnabled = true;
 };
 

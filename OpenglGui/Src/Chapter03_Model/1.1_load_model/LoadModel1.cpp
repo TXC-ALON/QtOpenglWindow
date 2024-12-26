@@ -14,13 +14,20 @@ LoadModel1::LoadModel1(QWidget *parent)
 {
     m_pointLightColors.resize(POINT_LIGHT_NUMS);
     m_pointLightValues.resize(POINT_LIGHT_NUMS);
-    for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-    {
-        QString spot_name = "spot_light_" + QString::number(i);
-        m_pointLightValues[i] = std::make_unique<Point_Light>(spot_name);
-    }
     m_pointLightPositions.resize(POINT_LIGHT_NUMS);
 
+    m_pointLightPositions = {
+        {0.7f, 0.2f, 2.0f},
+        {2.3f, -3.3f, -4.0f},
+        {-4.0f, 2.0f, -12.0f},
+        {0.0f, 0.0f, -3.0f}};
+    qDebug() << "set point lightts";
+    for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
+    {
+        QString pointlight_name = "point_light_" + QString::number(i);
+        m_pointLightValues[i] = std::make_unique<Point_Light>(pointlight_name, m_pointLightPositions[i]);
+        m_pointLightValues[i]->print();
+    }
     QStringList text;
     text << "origin"
          << "desert"
@@ -159,11 +166,6 @@ void LoadModel1::initializeGL()
             {1.5f, 0.2f, -1.5f},
             {-1.3f, 1.0f, -1.5f}};
         // point lights
-        m_pointLightPositions = {
-            {0.7f, 0.2f, 2.0f},
-            {2.3f, -3.3f, -4.0f},
-            {-4.0f, 2.0f, -12.0f},
-            {0.0f, 0.0f, -3.0f}};
 
         // light
         // 1. 绑定顶点数组对象
@@ -229,6 +231,7 @@ void LoadModel1::initializeGL()
         }
         m_projection.perspective(45.0, 1.0 * width() / height(), 0.1, 100.0);
     }
+
     initializeAxes();
     // 相机类初始化
     m_camera.init();
@@ -345,13 +348,13 @@ void LoadModel1::paintGL()
     m_lightCubeShader.setUniformValue("view", m_camera.getViewMatrix());
     // we now draw as many light bulbs as we have point lights.
     QOpenGLVertexArrayObject::Binder vaoBinder1(&m_lightCubeVAO);
-    for (int i = 0; i < m_pointLightPositions.size(); ++i)
+    for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
     {
         QMatrix4x4 model;
-        model.translate(m_pointLightPositions[i]);
+        model.translate(m_pointLightValues[i]->position);
         model.scale(0.2);
         m_lightCubeShader.setUniformValue("model", model);
-        m_lightCubeShader.setUniformValue("lightColor", m_pointLightColors[i]);
+        m_lightCubeShader.setUniformValue("lightColor", m_pointLightValues[i]->specular);
         glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
     }
 
@@ -374,47 +377,58 @@ bool LoadModel1::event(QEvent *e)
 
 QWidget *LoadModel1::createControlPanel()
 {
-    qDebug() << "createControlPanel() start";
+    // qDebug() << "createControlPanel() start";
     QWidget *panel = new QWidget();
-    QVBoxLayout *layout = new QVBoxLayout(panel);
+    layout = new QVBoxLayout(panel);
     layout->setContentsMargins(0, 0, 0, 0); // 设置边距为5像素
     layout->setSpacing(10);
     // panel->setStyleSheet("border: 1px solid red;"); // 方便查看widget的大小布局
     {
+
         QLabel *Label_DirectionLight = new QLabel("方向光:", panel);
         QLabel *Label_PointLight = new QLabel("点光源:", panel);
+        QLabel *Label_current_PointLight = new QLabel("当前点光源:", panel);
         QLabel *Label_SpotLight = new QLabel("聚光:", panel);
-
+        pointlightComboBox = new QComboBox(panel);
+        for (int i = 0; i < m_pointLightValues.size(); i++)
+        {
+            pointlightComboBox->addItem(QString::number(i));
+        }
         Label_DirectionLight->setStyleSheet("QLabel { font-weight: bold; font-size: 16px;   }");
         Label_PointLight->setStyleSheet("QLabel { font-weight: bold; font-size: 16px; }");
+        Label_current_PointLight->setStyleSheet("QLabel { font-weight: bold; font-size: 13px; }");
         Label_SpotLight->setStyleSheet("QLabel { font-weight: bold;font-size: 16px;  }");
 
         QWidget *directionlight_control_panel = m_dirLight.create_light_control_panel();
-        QWidget *pointlight_control_panel = m_pointLightValues[0]->create_light_control_panel();
+        currentPointLightPanel = m_pointLightValues[0]->create_light_control_panel();
         QWidget *spotlight_control_panel = m_spotLight.create_light_control_panel();
+
         QFrame *separator1 = new QFrame;
         separator1->setFrameShape(QFrame::HLine);
         QFrame *separator2 = new QFrame;
         separator2->setFrameShape(QFrame::HLine);
-        {
-            layout->addWidget(Label_DirectionLight);
-            layout->addWidget(directionlight_control_panel);
-            layout->addWidget(separator1);
-            layout->addWidget(Label_PointLight);
-            layout->addWidget(pointlight_control_panel);
-            layout->addWidget(separator2);
-            layout->addWidget(Label_SpotLight);
-            layout->addWidget(spotlight_control_panel);
-        }
-    }
 
+        layout->addWidget(Label_DirectionLight);
+        layout->addWidget(directionlight_control_panel);
+        layout->addWidget(separator1);
+        layout->addWidget(Label_current_PointLight);
+        layout->addWidget(pointlightComboBox);
+        layout->addWidget(Label_PointLight);
+        layout->addWidget(currentPointLightPanel);
+        layout->addWidget(separator2);
+        layout->addWidget(Label_SpotLight);
+        layout->addWidget(spotlight_control_panel);
+    }
+    {
+        connect(pointlightComboBox, &QComboBox::currentIndexChanged, this, &LoadModel1::onPointLightSelected);
+    }
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
-    qDebug() << "Size before adjustSize():" << panel->size();
+    // qDebug() << "Size before adjustSize():" << panel->size();
     panel->adjustSize();
-    qDebug() << "Size after adjustSize():" << panel->size();
+    // qDebug() << "Size after adjustSize():" << panel->size();
 
-    qDebug() << "createControlPanel() end";
+    // qDebug() << "createControlPanel() end";
     return panel;
 }
 
@@ -430,16 +444,16 @@ void LoadModel1::handleRadio()
             {1.0f, 1.0f, 1.0f},
             {1.0f, 1.0f, 1.0f}};
 
-        for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        {
-            m_pointLightValues[i]->position = m_pointLightPositions[i];
-            m_pointLightValues[i]->ambient = {0.05, 0.05, 0.05};
-            m_pointLightValues[i]->diffuse = {0.8, 0.8, 0.8};
-            m_pointLightValues[i]->specular = {1.0, 1.0, 1.0};
-            m_pointLightValues[i]->constant = 1.0;
-            m_pointLightValues[i]->linear = 0.09;
-            m_pointLightValues[i]->quadratic = 0.032;
-        }
+        // for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
+        // {
+        //     // m_pointLightValues[i]->position  = m_pointLightPositions[i];
+        //     // m_pointLightValues[i]->ambient   = { 0.05, 0.05, 0.05 };
+        //     // m_pointLightValues[i]->diffuse   = { 0.8, 0.8, 0.8 };
+        //     // m_pointLightValues[i]->specular  = { 1.0, 1.0, 1.0 };
+        //     // m_pointLightValues[i]->constant  = 1.0;
+        //     // m_pointLightValues[i]->linear    = 0.09;
+        //     // m_pointLightValues[i]->quadratic = 0.032;
+        // }
     }
     // desert
     else if (m_radioButtons[1]->isChecked())
@@ -593,6 +607,58 @@ void LoadModel1::handleRadio()
     }
 
     update();
+}
+
+void LoadModel1::onPointLightSelected(int index)
+{
+    qDebug() << "change ! current index light = " << index;
+
+    if (index < 0 || index > m_pointLightValues.size())
+    {
+        qDebug() << "overrange!!!" << index;
+        return;
+    }
+    // 删除旧的点光源控制面板
+    if (currentPointLightPanel)
+    {
+        currentPointLightPanel->deleteLater();
+    }
+    QWidget *newPointLightPanel = m_pointLightValues[index]->create_light_control_panel();
+    qDebug() << "onPointLightSelected !!!" << index;
+    m_pointLightValues[index]->print();
+    // 使用辅助函数替换控件
+    replaceWidget(layout, currentPointLightPanel, newPointLightPanel);
+    // 更新当前点光源控制面板的引用
+    currentPointLightPanel = newPointLightPanel;
+    newPointLightPanel = nullptr;
+}
+
+void LoadModel1::replaceWidget(QVBoxLayout *layout, QWidget *oldWidget, QWidget *newWidget)
+{
+    if (layout && oldWidget && newWidget)
+    {
+        // 将旧的widget从布局中移除，并隐藏
+        int index = layout->indexOf(oldWidget);
+        layout->removeWidget(oldWidget);
+        oldWidget->hide();
+        // 获取旧widget在布局中的位置
+        if (index != -1)
+        {
+            // 在相同的位置插入新widget
+            layout->insertWidget(index, newWidget);
+        }
+        else
+        {
+            // 如果旧widget不在布局中，直接添加新widget
+            layout->addWidget(newWidget);
+        }
+
+        // 显示新widget
+        newWidget->show();
+
+        // 确保删除旧widget
+        oldWidget->deleteLater();
+    }
 }
 
 void LoadModel1::drawAxes(QMatrix4x4 mvp)

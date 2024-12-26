@@ -57,7 +57,7 @@ public:
         linear = basic_clq.linear;
         quadratic = basic_clq.quadratic;
     }
-    QWidget *create_light_clq_panel(QWidget *widget = nullptr);
+    QWidget *create_light_clq_panel(QWidget *widget = nullptr, int clq_index = 4);
     virtual QWidget *create_light_control_panel(QWidget *widget = nullptr)
     {
         return nullptr;
@@ -68,6 +68,7 @@ public:
 
 public:
     QString name;
+    int clq_level = 4;
     BasicLight basic_clq; // constant,linear,quadratic
     float constant;
     float linear;
@@ -143,8 +144,8 @@ class Point_Light : public Light
 public:
     // 构造函数
     explicit Point_Light(QString _name = "default_pointlight",
-                         const QVector3D &_LightPosition = QVector3D(0, 0, 1),
-                         const QVector3D &_LightDirection = QVector3D(0, 0, -1),
+                         QVector3D _LightPosition = QVector3D(0, 0, 1),
+                         QVector3D _LightDirection = QVector3D(0, 0, -1),
                          const QVector3D &ambient = QVector3D(0.1, 0.1, 0.1),
                          const QVector3D &diffuse = QVector3D(0.5, 0.5, 0.5),
                          const QVector3D &specular = QVector3D(1.0, 1.0, 1.0))

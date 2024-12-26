@@ -224,6 +224,7 @@ void LoadModel1::initializeGL()
 void LoadModel1::resizeGL(int w, int h)
 {
     glViewport(0, 0, w, h);
+    update();
 }
 
 void LoadModel1::paintGL()

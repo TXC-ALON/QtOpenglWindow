@@ -12,13 +12,14 @@
 #include <iostream>
 #include "Chapter_headers.h"
 #include <Manager.h>
-
+#include <QKeyEvent>
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
       ui(new Ui::MainWindow)
 {
     std::cout << "start MainWindow " << std::endl;
     ui->setupUi(this);
+    tabifyDockWidget(ui->dw_example, ui->dw_menu);
     setupWidget(this);
 }
 

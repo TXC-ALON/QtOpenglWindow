@@ -72,16 +72,31 @@ public:
     template <typename T>
     void addDockWidgetToLayout(T *&widget)
     {
+        // 创建一个新的GLWidget，这里假设addOpenGLWidgetToLayout是一个已经定义好的函数
         GLWidget *temp_gl = new GLWidget(mainWindow);
         addOpenGLWidgetToLayout(temp_gl);
+
+        // 清除之前的DockWidget，这里假设ClearDockWidget是一个已经定义好的函数
         ClearDockWidget();
+
+        // 创建一个新的T类型的widget
         widget = new T(mainWindow);
-        mainWindow->ui->dw_example = widget->ui->dw_example;
-        widget->ui->dw_example = nullptr;
-        mainWindow->ui->dw_example->setObjectName("dw_example");
+
+        // 设置新widget的最小尺寸
         widget->setMinimumSize(QSize(200, 170));
-        mainWindow->addDockWidget(Qt::DockWidgetArea::RightDockWidgetArea, mainWindow->ui->dw_example);
-        UpdateDockWidget();
+
+        // 将新widget的dw_example与mainWindow中的dw_example关联
+        mainWindow->ui->dw_example = widget->ui->dw_example;
+
+        // 将新widget添加到QMainWindow的右侧
+        mainWindow->addDockWidget(Qt::RightDockWidgetArea, mainWindow->ui->dw_example);
+
+        // 合并dw_example和dw_menu为一个标签页
+        mainWindow->tabifyDockWidget(mainWindow->ui->dw_example, mainWindow->ui->dw_menu);
+
+        // 确保dw_example是当前显示的标签
+        mainWindow->ui->dw_example->setVisible(true);
+        mainWindow->ui->dw_example->raise();
     }
 
 public:

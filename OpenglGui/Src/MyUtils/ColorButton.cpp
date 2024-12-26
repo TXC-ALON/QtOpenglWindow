@@ -34,7 +34,7 @@ QColor ColorButton::RGBToColor(QVector3D vector)
 void ColorButton::setColor(QColor color)
 {
     currentColor = color;
-    qDebug() << titlename << " setcolor is " << currentColor.redF() << " , " << currentColor.greenF() << " , " << currentColor.blueF();
+    // qDebug() << titlename << " setcolor is " << currentColor.redF() << " , " << currentColor.greenF() << " , " << currentColor.blueF();
     button->setStyleSheet(QString("background-color: %1").arg(currentColor.name()));
     colorlabel->setText(QString("RGB: %1, %2, %3").arg(color.red()).arg(color.green()).arg(color.blue()));
 }

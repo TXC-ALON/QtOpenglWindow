@@ -382,7 +382,7 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
     }
     if (m_pressedKeys.contains(m_keyMap[SEE]))
     {
-        qDebug() << "Camera See_origin";
+        // qDebug() << "Camera See_origin";
         this->See_origin();
     }
 

@@ -71,11 +71,11 @@ QWidget *Light::create_light_clq_panel(QWidget *parent, int clq_index)
 }
 void Light::onCLQChanged(int index)
 {
-    qDebug() << "Light::current index is " << index;
+    // qDebug() << "Light::current index is " << index;
     clq_level = index;
     int distance = level_list[index];
     auto point = BasicLight_Map.value(distance);
-    qDebug() << point.constant << " " << point.linear << " " << point.quadratic;
+    // qDebug() << point.constant << " " << point.linear << " " << point.quadratic;
     set_basic_clq(index);
     labelConstant->setText(QString("Constant: %1").arg(constant));
     labelLinear->setText(QString("Linear: %1").arg(linear));
@@ -135,7 +135,7 @@ QWidget *Direction_Light::create_light_control_panel(QWidget *parent)
 void Direction_Light::onLightColorChanged()
 {
     QVector3D currentcolor = lightcolor->getColor();
-    qDebug() << "current direction light color is " << currentcolor;
+    // qDebug() << "current direction light color is " << currentcolor;
     ambient = 0.1 * currentcolor;
     diffuse = 0.5 * currentcolor;
     specular = 1.0 * currentcolor;
@@ -146,7 +146,7 @@ void Direction_Light::onDirectionChanged()
     double pos_y = lightdirection->getValueY();
     double pos_z = lightdirection->getValueZ();
     direction = QVector3D(pos_x, pos_y, pos_z);
-    qDebug() << "current dirction is " << direction;
+    // qDebug() << "current dirction is " << direction;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
@@ -191,7 +191,7 @@ void Direction_Light::onDirectionChanged()
 
 void Direction_Light::onRotationChanged(int index)
 {
-    qDebug() << "Direction_Light::onRotationChanged index is " << index;
+    // qDebug() << "Direction_Light::onRotationChanged index is " << index;
     float angleX = light_rotation_controls[0]->getValue();
     float angleY = light_rotation_controls[1]->getValue();
     float angleZ = light_rotation_controls[2]->getValue();
@@ -231,8 +231,8 @@ void Direction_Light::onRotationChanged(int index)
     // 更新方向向量
     direction = -position; // 假设方向始终指向原点
 
-    qDebug() << "New Position:" << position;
-    qDebug() << "onRotationChanged() direction is " << direction;
+    // qDebug() << "New Position:" << position;
+    // qDebug() << "onRotationChanged() direction is " << direction;
     lightdirection->setValue(direction);
 }
 
@@ -265,7 +265,7 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
     }
 
     {
-        qDebug() << "Point_Light create_light_control_panel current position is <<" << position;
+        // qDebug() << "Point_Light create_light_control_panel current position is <<" << position;
         lightposition->setValueX(position.x());
         lightposition->setValueY(position.y());
         lightposition->setValueZ(position.z());
@@ -281,14 +281,14 @@ QWidget *Point_Light::create_light_control_panel(QWidget *parent)
     }
 
     point_light_panel->adjustSize();
-    qDebug() << "Point_Light return";
+    // qDebug() << "Point_Light return";
 
     return point_light_panel;
 }
 void Point_Light::onLightColorChanged()
 {
     QVector3D currentcolor = lightcolor->getColor();
-    qDebug() << "current point light color is " << currentcolor;
+    // qDebug() << "current point light color is " << currentcolor;
     ambient = 0.1 * currentcolor;
     diffuse = 0.5 * currentcolor;
     specular = 1.0 * currentcolor;
@@ -299,7 +299,7 @@ void Point_Light::onPositionChanged()
     double pos_y = lightposition->getValueY();
     double pos_z = lightposition->getValueZ();
     position = QVector3D(pos_x, pos_y, pos_z);
-    qDebug() << "current position is " << position;
+    // qDebug() << "current position is " << position;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
@@ -311,7 +311,7 @@ void Point_Light::onDirectionChanged()
     double pos_y = lightdirection->getValueY();
     double pos_z = lightdirection->getValueZ();
     direction = QVector3D(pos_x, pos_y, pos_z);
-    qDebug() << "current dirction is " << direction;
+    // qDebug() << "current dirction is " << direction;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
@@ -452,11 +452,11 @@ float Spot_Light::get_outercutoff()
 void Spot_Light::onLightColorChanged()
 {
     QVector3D currentcolor = lightcolor->getColor();
-    qDebug() << "current spot light color is " << currentcolor;
+    // qDebug() << "current spot light color is " << currentcolor;
     ambient = 0.1 * currentcolor;
     diffuse = 0.5 * currentcolor;
     specular = 1.0 * currentcolor;
-    qDebug() << "onLightColorChanged ,ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
+    // qDebug() << "onLightColorChanged ,ambient: " << ambient << "diffuse: " << diffuse << "specular: " << specular;
 }
 void Spot_Light::onPositionChanged()
 {

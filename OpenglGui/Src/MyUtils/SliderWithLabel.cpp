@@ -80,6 +80,6 @@ void SliderWithLabel::disable()
 void SliderWithLabel::onSliderValueChanged(int value)
 {
     label_slider_value->setText(QString::number(getValue(), 'f', 2));
-    qDebug() << sliderIndex << " onSliderValueChanged " << titlename << " value is" << getValue();
+    // qDebug() << sliderIndex << " onSliderValueChanged " << titlename << " value is" << getValue();
     emit slider_valueChanged(sliderIndex);
 }

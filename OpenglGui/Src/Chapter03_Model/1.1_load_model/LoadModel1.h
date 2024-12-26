@@ -59,10 +59,7 @@ private:
 
     std::unique_ptr<ModelUtil> m_model;
 
-    QRadioButton *m_radioButtons[5];
-
-    QVector4D m_backgroundColor;
-    std::vector<QVector3D> m_pointLightColors;
+    QVector4D m_backgroundColor = {0.1, 0.1, 0.1, 1.0};
 
     Direction_Light m_dirLight;
     Spot_Light m_spotLight;

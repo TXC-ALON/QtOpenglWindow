@@ -12,37 +12,21 @@ LoadModel1::LoadModel1(QWidget *parent)
       m_lightPos(1.2f, 1.0f, 2.0f),
       m_camera(this)
 {
-    m_pointLightColors.resize(POINT_LIGHT_NUMS);
     m_pointLightValues.resize(POINT_LIGHT_NUMS);
     m_pointLightPositions.resize(POINT_LIGHT_NUMS);
 
     m_pointLightPositions = {
         {0.7f, 0.2f, 2.0f},
         {2.3f, -3.3f, -4.0f},
-        {-4.0f, 2.0f, -12.0f},
+        {-4.0f, 2.0f, 3.0f},
         {0.0f, 0.0f, -3.0f}};
-    qDebug() << "set point lightts";
+    // qDebug() << "set point lights";
     for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
     {
         QString pointlight_name = "point_light_" + QString::number(i);
         m_pointLightValues[i] = std::make_unique<Point_Light>(pointlight_name, m_pointLightPositions[i]);
-        m_pointLightValues[i]->print();
+        // m_pointLightValues[i]->print();
     }
-    QStringList text;
-    text << "origin"
-         << "desert"
-         << "factory"
-         << "horror"
-         << "biochemical lab";
-    for (int i = 0; i < 5; ++i)
-    {
-        m_radioButtons[i] = new QRadioButton(text[i], this);
-        m_radioButtons[i]->setStyleSheet("QRadioButton {color : white;}");
-        m_radioButtons[i]->setGeometry(10, 20 * i, 120, 20);
-        connect(m_radioButtons[i], &QRadioButton::clicked, this, &LoadModel1::handleRadio);
-    }
-    m_radioButtons[0]->setChecked(true);
-    handleRadio();
 }
 
 LoadModel1::~LoadModel1()
@@ -155,7 +139,7 @@ void LoadModel1::initializeGL()
             -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f};
         // cube positions
         m_cubePositions = {
-            {0.0f, 0.0f, 0.0f},
+            {-3.0f, 0.0f, 0.0f},
             {2.0f, 5.0f, -15.0f},
             {-1.5f, -2.2f, -2.5f},
             {-3.8f, -2.0f, -12.3f},
@@ -329,8 +313,8 @@ void LoadModel1::paintGL()
     }
     // model from Assimp
     QMatrix4x4 model;
-    model.scale(0.2);
-    model.translate(0.0, 1.0, 0.0);
+    model.scale(0.15);
+    model.translate(0.0, -7.0, 0.0);
     m_lightShader.setUniformValue("model", model);
     m_model->Draw(m_lightShader);
 
@@ -348,6 +332,8 @@ void LoadModel1::paintGL()
     m_lightCubeShader.setUniformValue("view", m_camera.getViewMatrix());
     // we now draw as many light bulbs as we have point lights.
     QOpenGLVertexArrayObject::Binder vaoBinder1(&m_lightCubeVAO);
+
+    // 点光源的位置颜色设置
     for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
     {
         QMatrix4x4 model;
@@ -356,11 +342,12 @@ void LoadModel1::paintGL()
         m_lightCubeShader.setUniformValue("model", model);
         m_lightCubeShader.setUniformValue("lightColor", m_pointLightValues[i]->specular);
         glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
+        // m_pointLightValues[i]->print();
     }
-
+    // 方向光的显示(实际上应该是很远的地方传入的平行光)
     {
         QMatrix4x4 model;
-        model.translate(m_dirLight.direction * (-5));
+        model.translate(m_dirLight.direction * (-15));
         model.scale(1.5);
         m_lightCubeShader.setUniformValue("model", model);
         m_lightCubeShader.setUniformValue("lightColor", m_dirLight.lightcolor->getColor());
@@ -432,186 +419,9 @@ QWidget *LoadModel1::createControlPanel()
     return panel;
 }
 
-void LoadModel1::handleRadio()
-{
-    // origin
-    if (m_radioButtons[0]->isChecked())
-    {
-        m_backgroundColor = {0.1, 0.1, 0.1, 1.0};
-        m_pointLightColors = {
-            {1.0f, 1.0f, 1.0f},
-            {1.0f, 1.0f, 1.0f},
-            {1.0f, 1.0f, 1.0f},
-            {1.0f, 1.0f, 1.0f}};
-
-        // for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        // {
-        //     // m_pointLightValues[i]->position  = m_pointLightPositions[i];
-        //     // m_pointLightValues[i]->ambient   = { 0.05, 0.05, 0.05 };
-        //     // m_pointLightValues[i]->diffuse   = { 0.8, 0.8, 0.8 };
-        //     // m_pointLightValues[i]->specular  = { 1.0, 1.0, 1.0 };
-        //     // m_pointLightValues[i]->constant  = 1.0;
-        //     // m_pointLightValues[i]->linear    = 0.09;
-        //     // m_pointLightValues[i]->quadratic = 0.032;
-        // }
-    }
-    // desert
-    else if (m_radioButtons[1]->isChecked())
-    {
-        m_backgroundColor = {0.75, 0.52, 0.3, 1.0};
-        m_pointLightColors = {
-            {1.0f, 0.6f, 0.0f},
-            {1.0f, 0.0f, 0.0f},
-            {1.0f, 1.0f, 0.0f},
-            {0.2f, 0.2f, 1.0f}};
-
-        m_dirLight.direction = {-0.2, -1.0, -0.3};
-        m_dirLight.ambient = {0.3, 0.24, 0.14};
-        m_dirLight.diffuse = {0.7, 0.42, 0.26};
-        m_dirLight.specular = {0.5, 0.5, 0.5};
-
-        m_spotLight.position = m_camera.getCameraPos();
-        m_spotLight.direction = m_camera.getCameraDirection();
-        m_spotLight.ambient = {0.0, 0.0, 0.0};
-        m_spotLight.diffuse = {0.8, 0.8, 0.0};
-        m_spotLight.specular = {0.8, 0.8, 0.0};
-        m_spotLight.constant = 1.0;
-        m_spotLight.linear = 0.09;
-        m_spotLight.quadratic = 0.032;
-        m_spotLight.cutoff = cos(12.5 * 3.1415926 / 180.0);
-        m_spotLight.outercutoff = cos(13.0 * 3.1415926 / 180.0);
-
-        for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        {
-            m_pointLightValues[i]->position = m_pointLightPositions[i];
-            m_pointLightValues[i]->ambient = m_pointLightColors[i];
-            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i]->specular = m_pointLightColors[i];
-            m_pointLightValues[i]->constant = 1.0;
-            m_pointLightValues[i]->linear = 0.09;
-            m_pointLightValues[i]->quadratic = 0.032;
-        }
-    }
-    // factory
-    else if (m_radioButtons[2]->isChecked())
-    {
-        m_backgroundColor = {0.1, 0.1, 0.1, 1.0};
-        m_pointLightColors = {
-            {0.2f, 0.2f, 0.6f},
-            {0.3f, 0.3f, 0.7f},
-            {0.0f, 0.0f, 0.3f},
-            {0.4f, 0.4f, 0.4f}};
-
-        m_dirLight.direction = {-0.2, -1.0, -0.3};
-        m_dirLight.ambient = {0.05, 0.05, 0.1};
-        m_dirLight.diffuse = {0.2, 0.2, 0.7};
-        m_dirLight.specular = {0.7, 0.7, 0.7};
-
-        m_spotLight.position = m_camera.getCameraPos();
-        m_spotLight.direction = m_camera.getCameraDirection();
-        m_spotLight.ambient = {0.0, 0.0, 0.0};
-        m_spotLight.diffuse = {1.0, 1.0, 1.0};
-        m_spotLight.specular = {1.0, 1.0, 1.0};
-        m_spotLight.constant = 1.0;
-        m_spotLight.linear = 0.009;
-        m_spotLight.quadratic = 0.0032;
-        m_spotLight.cutoff = cos(10.0 * 3.1415926 / 180.0);
-        m_spotLight.outercutoff = cos(12.5 * 3.1415926 / 180.0);
-
-        for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        {
-            m_pointLightValues[i]->position = m_pointLightPositions[i];
-            m_pointLightValues[i]->ambient = m_pointLightColors[i];
-            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i]->specular = m_pointLightColors[i];
-            m_pointLightValues[i]->constant = 1.0;
-            m_pointLightValues[i]->linear = 0.09;
-            m_pointLightValues[i]->quadratic = 0.032;
-        }
-    }
-    // horror
-    else if (m_radioButtons[3]->isChecked())
-    {
-        m_backgroundColor = {0.0, 0.0, 0.0, 1.0};
-        m_pointLightColors = {
-            {0.1f, 0.1f, 0.1f},
-            {0.1f, 0.1f, 0.1f},
-            {0.1f, 0.1f, 0.1f},
-            {0.3f, 0.1f, 0.1f}};
-
-        m_dirLight.direction = {-0.2, -1.0, -0.3};
-        m_dirLight.ambient = {0.0, 0.0, 0.0};
-        m_dirLight.diffuse = {0.05, 0.05, 0.05};
-        m_dirLight.specular = {0.2, 0.2, 0.2};
-
-        m_spotLight.position = m_camera.getCameraPos();
-        m_spotLight.direction = m_camera.getCameraDirection();
-        m_spotLight.ambient = {0.0, 0.0, 0.0};
-        m_spotLight.diffuse = {1.0, 1.0, 1.0};
-        m_spotLight.specular = {1.0, 1.0, 1.0};
-        m_spotLight.constant = 1.0;
-        m_spotLight.linear = 0.09;
-        m_spotLight.quadratic = 0.032;
-        m_spotLight.cutoff = cos(10.0 * 3.1415926 / 180.0);
-        m_spotLight.outercutoff = cos(15.0 * 3.1415926 / 180.0);
-
-        for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        {
-            m_pointLightValues[i]->position = m_pointLightPositions[i];
-            m_pointLightValues[i]->ambient = m_pointLightColors[i];
-            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i]->specular = m_pointLightColors[i];
-            m_pointLightValues[i]->constant = 1.0;
-            m_pointLightValues[i]->linear = 0.14;
-            m_pointLightValues[i]->quadratic = 0.07;
-        }
-        m_pointLightValues[2]->linear = 0.22;
-        m_pointLightValues[2]->quadratic = 0.20;
-    }
-    // biochemical lab
-    else if (m_radioButtons[4]->isChecked())
-    {
-        m_backgroundColor = {0.9, 0.9, 0.9, 1.0};
-        m_pointLightColors = {
-            {0.4f, 0.7f, 0.1f},
-            {0.4f, 0.7f, 0.1f},
-            {0.4f, 0.7f, 0.1f},
-            {0.4f, 0.7f, 0.1f}};
-
-        m_dirLight.direction = {-0.2, -1.0, -0.3};
-        m_dirLight.ambient = {0.5, 0.5, 0.5};
-        m_dirLight.diffuse = {1.0, 1.0, 1.0};
-        m_dirLight.specular = {1.0, 1.0, 1.0};
-
-        m_spotLight.position = m_camera.getCameraPos();
-        m_spotLight.direction = m_camera.getCameraDirection();
-        m_spotLight.ambient = {0.0, 0.0, 0.0};
-        m_spotLight.diffuse = {0.0, 1.0, 0.0};
-        m_spotLight.specular = {0.0, 1.0, 0.0};
-        m_spotLight.constant = 1.0;
-        m_spotLight.linear = 0.07;
-        m_spotLight.quadratic = 0.017;
-        m_spotLight.cutoff = cos(7.0 * 3.1415926 / 180.0);
-        m_spotLight.outercutoff = cos(10.0 * 3.1415926 / 180.0);
-
-        for (int i = 0; i < POINT_LIGHT_NUMS; ++i)
-        {
-            m_pointLightValues[i]->position = m_pointLightPositions[i];
-            m_pointLightValues[i]->ambient = m_pointLightColors[i];
-            m_pointLightValues[i]->diffuse = m_pointLightColors[i] * 0.1;
-            m_pointLightValues[i]->specular = m_pointLightColors[i];
-            m_pointLightValues[i]->constant = 1.0;
-            m_pointLightValues[i]->linear = 0.07;
-            m_pointLightValues[i]->quadratic = 0.017;
-        }
-    }
-
-    update();
-}
-
 void LoadModel1::onPointLightSelected(int index)
 {
-    qDebug() << "change ! current index light = " << index;
+    // qDebug() << "change ! current index light = " << index;
 
     if (index < 0 || index > m_pointLightValues.size())
     {
@@ -624,8 +434,8 @@ void LoadModel1::onPointLightSelected(int index)
         currentPointLightPanel->deleteLater();
     }
     QWidget *newPointLightPanel = m_pointLightValues[index]->create_light_control_panel();
-    qDebug() << "onPointLightSelected !!!" << index;
-    m_pointLightValues[index]->print();
+    // qDebug( ) << "onPointLightSelected !!!" << index;
+    // m_pointLightValues[index]->print();
     // 使用辅助函数替换控件
     replaceWidget(layout, currentPointLightPanel, newPointLightPanel);
     // 更新当前点光源控制面板的引用

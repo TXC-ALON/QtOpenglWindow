@@ -16,7 +16,7 @@ class BasicLight
 {
 public:
     // 默认构造函数
-    BasicLight(double c = 1.0, double l = 0.7, double q = 1.8)
+    BasicLight(double c = 1.0, double l = 0.09, double q = 0.032)
         : constant(c), linear(l), quadratic(q) {}
 
     // 成员函数，用于输出光的参数
@@ -40,7 +40,7 @@ public:
                    const QVector3D &specular = QVector3D(1.0, 1.0, 1.0))
         : QObject(nullptr), enabled(true), name(_name), ambient(ambient), diffuse(diffuse), specular(specular)
     {
-        set_basic_clq(0);
+        set_basic_clq(4);
     }
     virtual ~Light();
     // 检查光源是否启用
@@ -151,7 +151,9 @@ public:
                          const QVector3D &specular = QVector3D(1.0, 1.0, 1.0))
         : Light(_name, ambient, diffuse, specular),
           position(_LightPosition),
-          direction(_LightDirection) {}
+          direction(_LightDirection)
+    {
+    }
     ~Point_Light()
     {
         qDebug() << "Point_Light destroyed:" << name;

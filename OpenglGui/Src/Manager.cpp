@@ -14,25 +14,54 @@ void Manager::UpdateDockWidget()
 {
     mainWindow->update();
 }
-void Manager::setGLwidget(GLWidget *widget)
+void Manager::onInitialized()
 {
-    if (widget == nullptr)
+    qDebug() << "Initialized signal received";
+    GLWidget *oldWidget = mainWindow->ui->openGLWidget;
+    if (oldWidget != nullptr)
     {
-        std::cout << "widget == nullptr" << std::endl;
+        mainWindow->ui->gridLayout_3->removeWidget(oldWidget);
+        oldWidget->hide(); // 隐藏旧的 widget
+        oldWidget->deleteLater();
+    }
+}
+void Manager::setGLwidget(GLWidget *newWidget)
+{
+    if (newWidget == nullptr)
+    {
+        std::cout << "newWidget == nullptr" << std::endl;
         return;
     }
-    // std::cout << "setGLwidget" << std::endl;
 
-    if (mainWindow->ui->openGLWidget != nullptr)
+    // 检查 newWidget 是否具有 initialized 信号
+    const QMetaObject *metaObj = newWidget->metaObject();
+    int signalIndex = metaObj->indexOfSignal("initialized()");
+    qDebug() << "signalIndex is" << signalIndex;
+
+    if (signalIndex >= 0)
+    {
+        // 如果已经有 openGLWidget, 那么先隐藏它而不是立即删除
+        GLWidget *oldWidget = mainWindow->ui->openGLWidget;
+        connect(newWidget, SIGNAL(initialized()), this, SLOT(onInitialized()));
+        newWidget->setMinimumSize(QSize(800, 600));
+        mainWindow->ui->openGLWidget = newWidget;
+        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+        // mainWindow->ui->openGLWidget->hide( );todo 设置这个不知为何会崩溃,后续研究一下
+        // qDebug( ) << "mainWindow->ui->openGLWidget->hide( );";
+        // mainWindow->ui->openGLWidget->show( );
+        // qDebug( ) << "mainWindow->ui->openGLWidget->show( );";
+    }
+    else
     {
         mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
         delete mainWindow->ui->openGLWidget;
         mainWindow->ui->openGLWidget = nullptr;
+        newWidget->setMinimumSize(QSize(800, 600));
+        mainWindow->ui->openGLWidget = newWidget;
+        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
     }
-    widget->setMinimumSize(QSize(800, 600));
-    mainWindow->ui->openGLWidget = widget;
-    mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
 }
+
 void Manager::ClearGL()
 {
     if (mainWindow->ui->openGLWidget)

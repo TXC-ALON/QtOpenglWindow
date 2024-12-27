@@ -203,8 +203,16 @@ void LoadModel1::initializeGL()
     }
     // load model
     {
+        // 获取可执行文件所在的目录
+        QString executableDir = QCoreApplication::applicationDirPath();
+
+        // 构建相对路径
+        QString modelPath = QDir(executableDir).filePath("Resources/objects/nanosuit/nanosuit.obj");
+        qDebug() << "executableDir is" << executableDir;
+        qDebug() << "modelPath is" << modelPath;
+
         // use the model in src file path
-        m_model = std::make_unique<ModelUtil>(QString("%1").arg("C:/Users/Administrator/Desktop/OpenglWindow/OpenglGui/Resources/objects/nanosuit/nanosuit.obj"), context());
+        m_model = std::make_unique<ModelUtil>(modelPath, context());
     }
     // MVP
     {
@@ -219,6 +227,8 @@ void LoadModel1::initializeGL()
     initializeAxes();
     // 相机类初始化
     m_camera.init();
+    emit initialized();
+    qDebug() << "initialized!!";
 }
 
 void LoadModel1::resizeGL(int w, int h)

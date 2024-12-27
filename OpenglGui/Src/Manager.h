@@ -56,6 +56,7 @@ public:
     void UpdateGL();
     void ClearDockWidget();
     void UpdateDockWidget();
+    void onInitialized();
     void setGLwidget(GLWidget *widget);
 
     template <typename T>

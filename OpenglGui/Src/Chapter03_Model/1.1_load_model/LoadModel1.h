@@ -32,9 +32,8 @@ protected:
 
 public:
     QWidget *createControlPanel() override;
-
-private:
-    void handleRadio();
+signals:
+    void initialized();
 
 private:
     QOpenGLVertexArrayObject m_lightVAO;

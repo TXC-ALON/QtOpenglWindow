@@ -1,23 +1,22 @@
 #include "ModelUtil.h"
 
-
 ModelUtil::ModelUtil(QString path, QOpenGLContext *context)
     : m_context(context), directory(path), m_positiveX(FLT_MIN), m_positiveY(FLT_MIN), m_positiveZ(FLT_MIN), m_negativeX(FLT_MAX), m_negativeY(FLT_MAX), m_negativeZ(FLT_MAX), m_scaleFactor(1.0)
 {
     Assimp::Importer import;
-    const aiScene   *scene = import.ReadFile(directory.absolutePath( ).toUtf8( ), aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace);
+    const aiScene *scene = import.ReadFile(directory.absolutePath().toUtf8(), aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_CalcTangentSpace);
     if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
     {
-        qDebug( ) << "ERROR::ASSIMP::" << import.GetErrorString( );
+        qDebug() << "ERROR::ASSIMP::" << import.GetErrorString();
         return;
     }
-    qDebug( ) << "ASSIMP has loaded :" << directory.absolutePath( );
-    directory.cdUp( );
+    qDebug() << "ASSIMP has loaded :" << directory.absolutePath();
+    directory.cdUp();
     processNode(scene->mRootNode, scene);
-    calculateNDCParam( );
+    calculateNDCParam();
 }
 
-ModelUtil::~ModelUtil( )
+ModelUtil::~ModelUtil()
 {
     // delete textures
     for (auto &texture : texturesLoaded)
@@ -44,11 +43,11 @@ void ModelUtil::Draw(QOpenGLShaderProgram *shader)
     }
 }
 
-void ModelUtil::destory( )
+void ModelUtil::destory()
 {
     for (auto &texture : texturesLoaded)
     {
-        texture->texture.destroy( );
+        texture->texture.destroy();
     }
 }
 
@@ -56,12 +55,12 @@ void ModelUtil::destory( )
  * \brief ModelUtil::getNDCMatrix 转换为NDC坐标系所需的矩阵
  * \return
  */
-QMatrix4x4 ModelUtil::getNDCMatrix( )
+QMatrix4x4 ModelUtil::getNDCMatrix()
 {
     return m_modelMatrix;
 }
 
-float ModelUtil::getNDCScaleFactor( )
+float ModelUtil::getNDCScaleFactor()
 {
     return m_scaleFactor;
 }
@@ -82,10 +81,10 @@ void ModelUtil::processNode(aiNode *node, const aiScene *scene)
     }
 }
 
-std::unique_ptr< Mesh > ModelUtil::processMesh(aiMesh *mesh, const aiScene *scene)
+std::unique_ptr<Mesh> ModelUtil::processMesh(aiMesh *mesh, const aiScene *scene)
 {
     //  初始化网格
-    std::unique_ptr< Mesh > newMesh(new Mesh(m_context->functions( )));
+    std::unique_ptr<Mesh> newMesh(new Mesh(m_context->functions()));
     // 遍历网格的每个顶点
     for (unsigned int i = 0; i < mesh->mNumVertices; ++i)
     {
@@ -93,12 +92,12 @@ std::unique_ptr< Mesh > ModelUtil::processMesh(aiMesh *mesh, const aiScene *scen
         Vertex vertex;
         // 位置
         vertex.Position = QVector3D(mesh->mVertices[i].x, mesh->mVertices[i].y, mesh->mVertices[i].z);
-        m_positiveX     = std::max(m_positiveX, vertex.Position.x( ));
-        m_positiveY     = std::max(m_positiveX, vertex.Position.y( ));
-        m_positiveZ     = std::max(m_positiveX, vertex.Position.z( ));
-        m_negativeX     = std::min(m_positiveX, vertex.Position.x( ));
-        m_negativeY     = std::min(m_positiveX, vertex.Position.y( ));
-        m_negativeZ     = std::min(m_positiveX, vertex.Position.z( ));
+        m_positiveX = std::max(m_positiveX, vertex.Position.x());
+        m_positiveY = std::max(m_positiveX, vertex.Position.y());
+        m_positiveZ = std::max(m_positiveX, vertex.Position.z());
+        m_negativeX = std::min(m_positiveX, vertex.Position.x());
+        m_negativeY = std::min(m_positiveX, vertex.Position.y());
+        m_negativeZ = std::min(m_positiveX, vertex.Position.z());
         // 法向量N
         if (mesh->mNormals)
         {
@@ -143,31 +142,31 @@ std::unique_ptr< Mesh > ModelUtil::processMesh(aiMesh *mesh, const aiScene *scen
     aiMaterial *material = scene->mMaterials[mesh->mMaterialIndex];
 
     // 1. 漫反射贴图
-    std::vector< Texture * > diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
-    newMesh->textures.insert(newMesh->textures.end( ), diffuseMaps.begin( ), diffuseMaps.end( ));
+    std::vector<Texture *> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
+    newMesh->textures.insert(newMesh->textures.end(), diffuseMaps.begin(), diffuseMaps.end());
     // 2. 镜面贴图
-    std::vector< Texture * > specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
-    newMesh->textures.insert(newMesh->textures.end( ), specularMaps.begin( ), specularMaps.end( ));
+    std::vector<Texture *> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
+    newMesh->textures.insert(newMesh->textures.end(), specularMaps.begin(), specularMaps.end());
     // 3. 法向量图
-    std::vector< Texture * > normalMaps = loadMaterialTextures(material, aiTextureType_HEIGHT, "texture_normal");
-    newMesh->textures.insert(newMesh->textures.end( ), normalMaps.begin( ), normalMaps.end( ));
+    std::vector<Texture *> normalMaps = loadMaterialTextures(material, aiTextureType_HEIGHT, "texture_normal");
+    newMesh->textures.insert(newMesh->textures.end(), normalMaps.begin(), normalMaps.end());
     // 4. 高度图
-    std::vector< Texture * > heightMaps = loadMaterialTextures(material, aiTextureType_AMBIENT, "texture_height");
-    newMesh->textures.insert(newMesh->textures.end( ), heightMaps.begin( ), heightMaps.end( ));
+    std::vector<Texture *> heightMaps = loadMaterialTextures(material, aiTextureType_AMBIENT, "texture_height");
+    newMesh->textures.insert(newMesh->textures.end(), heightMaps.begin(), heightMaps.end());
 
     // 在顶点索引加载完成后需要进行 setupMesh
-    newMesh->setupMesh( );
+    newMesh->setupMesh();
     return newMesh;
 }
 
-std::vector< Texture * > ModelUtil::loadMaterialTextures(aiMaterial *mat, aiTextureType type, QString typeName)
+std::vector<Texture *> ModelUtil::loadMaterialTextures(aiMaterial *mat, aiTextureType type, QString typeName)
 {
-    std::vector< Texture * > textures;
+    std::vector<Texture *> textures;
     for (unsigned int i = 0; i < mat->GetTextureCount(type); ++i)
     {
         aiString str;
         mat->GetTexture(type, i, &str);
-        QString strPath(str.C_Str( ));
+        QString strPath(str.C_Str());
         // 检查纹理是否在之前加载过，如果是，则继续到下一个迭代:跳过加载新纹理
         bool skip = false;
         for (auto &texture : texturesLoaded)
@@ -183,25 +182,25 @@ std::vector< Texture * > ModelUtil::loadMaterialTextures(aiMaterial *mat, aiText
         {
             // 如果材质还没有加载，加载它
             QImage data(directory.filePath(strPath));
-            if (!data.isNull( ))
+            if (!data.isNull())
             {
                 Texture *texture = new Texture;
                 texture->texture.setData(data);
                 texture->type = typeName;
                 texture->path = strPath;
                 textures.push_back(texture);
-                texturesLoaded.push_back(texture);    // store it as texture loaded for entire model, to ensure we won't unnecesery load duplicate textures.
+                texturesLoaded.push_back(texture); // store it as texture loaded for entire model, to ensure we won't unnecesery load duplicate textures.
             }
             else
             {
-                qDebug( ) << "invalid texture : " << directory.filePath(str.C_Str( ));
+                qDebug() << "invalid texture : " << directory.filePath(str.C_Str());
             }
         }
     }
     return textures;
 }
 
-void ModelUtil::calculateNDCParam( )
+void ModelUtil::calculateNDCParam()
 {
     if (m_positiveX == FLT_MIN || m_positiveY == FLT_MIN || m_positiveZ == FLT_MIN || m_negativeX == FLT_MAX || m_negativeY == FLT_MAX || m_negativeZ == FLT_MAX)
     {
@@ -209,14 +208,14 @@ void ModelUtil::calculateNDCParam( )
     }
 
     float maxLen = m_positiveX - m_negativeX;
-    maxLen       = std::max(maxLen, m_positiveY - m_negativeY);
-    maxLen       = std::max(maxLen, m_positiveZ - m_negativeZ);
+    maxLen = std::max(maxLen, m_positiveY - m_negativeY);
+    maxLen = std::max(maxLen, m_positiveZ - m_negativeZ);
 
     double centerX = (m_positiveX + m_negativeX) / 2;
     double centerY = (m_positiveY + m_negativeY) / 2;
     double centerZ = (m_positiveZ + m_negativeZ) / 2;
 
-    m_modelMatrix.setToIdentity( );
+    m_modelMatrix.setToIdentity();
     m_modelMatrix.translate(-centerX, -centerY, -centerZ);
     if (maxLen > 0)
     {

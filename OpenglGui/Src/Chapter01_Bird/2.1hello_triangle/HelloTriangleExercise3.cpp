@@ -94,9 +94,10 @@ void HelloTriangleExercise3::paintGL()
     m_program[0].bind();
     m_VAO[0].bind();
     glDrawArrays(GL_TRIANGLES, 0, 3);
-
+    set_orth_projection(m_program[0]);
     m_program[1].bind();
     m_VAO[1].bind();
+    set_orth_projection(m_program[1]);
     glDrawArrays(GL_TRIANGLES, 0, 3);
 
     m_VAO[1].release();

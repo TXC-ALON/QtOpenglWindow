@@ -104,6 +104,17 @@ void GLWidget::end_paintGL()
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 }
 
+void GLWidget::set_orth_projection(QOpenGLShaderProgram &m_program)
+{
+    QMatrix4x4 m_projection;
+    m_projection.setToIdentity();
+    // const float aspectRatio = static_cast<float>(width()) / static_cast<float>(height());
+    const float aspectRatio = static_cast<float>(width()) / static_cast<float>(height());
+    const float orthoSize = 1.0f; // 可以根据需要调整这个值来改变三角形的大小
+    m_projection.ortho(-orthoSize * aspectRatio, orthoSize * aspectRatio, -orthoSize, orthoSize, -1.0f, 1.0f);
+    m_program.setUniformValue("projection", m_projection);
+}
+
 void GLWidget::FPS_Show(bool close, bool real_time_render_close)
 {
     show_Fps = !close;

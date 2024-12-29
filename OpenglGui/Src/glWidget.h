@@ -12,6 +12,9 @@
 #include <QTime>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLBuffer>
 enum DrawMode
 {
     PointMode,
@@ -43,6 +46,8 @@ protected:
     virtual void custom_paintGL();
     void init_paintGL();
     void end_paintGL();
+
+    void set_orth_projection(QOpenGLShaderProgram &m_program);
 
 private:
     bool real_time_render = false;

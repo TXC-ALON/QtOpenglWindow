@@ -76,6 +76,7 @@ void HelloTriangle::custom_paintGL()
     init_paintGL();
     m_program.bind();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
+    set_orth_projection(m_program);
     glDrawArrays(GL_TRIANGLES, 0, 3);
     m_program.release();
 }

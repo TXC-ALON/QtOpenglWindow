@@ -92,6 +92,7 @@ void HelloTriangleIndexed::paintGL()
     init_paintGL();
     m_program.bind();
     QOpenGLVertexArrayObject::Binder vaoBinder(&m_VAO);
+    set_orth_projection(m_program);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     m_program.release();
     end_paintGL();

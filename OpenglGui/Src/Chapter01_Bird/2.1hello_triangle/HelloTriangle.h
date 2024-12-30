@@ -1,11 +1,6 @@
 #ifndef HELLOTRIANGLE_H
 #define HELLOTRIANGLE_H
 
-#include <QOpenGLWidget>
-#include <QOpenGLFunctions_3_3_Core>
-#include <QOpenGLVertexArrayObject>
-#include <QOpenGLBuffer>
-#include <QOpenGLShaderProgram>
 #include "glWidget.h"
 class HelloTriangle : public GLWidget
 {

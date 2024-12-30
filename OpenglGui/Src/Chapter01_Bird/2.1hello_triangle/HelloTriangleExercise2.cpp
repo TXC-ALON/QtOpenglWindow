@@ -91,6 +91,7 @@ void HelloTriangleExercise2::paintGL()
     glDrawArrays(GL_TRIANGLES, 0, 3);
     QOpenGLVertexArrayObject::Binder vaoBinder1(&m_VAO[1]);
     glDrawArrays(GL_TRIANGLES, 0, 3);
+    set_orth_projection(m_program);
     m_program.release();
     end_paintGL();
 }

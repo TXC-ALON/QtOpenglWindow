@@ -40,6 +40,7 @@ void MainWindow::connectSignals(QWidget *widget)
     connectSignals_Chapter1(widget);
     connectSignals_Chapter2(widget);
     connectSignals_Chapter3(widget);
+    connectSignals_Chapter4(widget);
 }
 
 void MainWindow::connectSignals_Chapter1(QWidget *widget)
@@ -65,6 +66,10 @@ void MainWindow::connectSignals_Chapter2(QWidget *widget)
 void MainWindow::connectSignals_Chapter3(QWidget *widget)
 {
     connect(ui->pb_ModelLoad1, &QPushButton::clicked, Manager::get_instance(), &Manager::load_model_dockwidget);
+}
+void MainWindow::connectSignals_Chapter4(QWidget *widget)
+{
+    connect(ui->pb_AdvancedOpenGL, &QPushButton::clicked, Manager::get_instance(), &Manager::load_advancedOpenGL_dockwidget);
 }
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {

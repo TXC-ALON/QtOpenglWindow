@@ -141,4 +141,9 @@ void Manager::load_model_dockwidget()
     addDockWidgetToLayout(pLoadModel_DockWidget);
 }
 
+void Manager::load_advancedOpenGL_dockwidget()
+{
+    addDockWidgetToLayout(pAdvancedOpenGL_DockWidget);
+}
+
 // --OpenglWidget

@@ -1,22 +1,10 @@
 #pragma once
-#include <QOpenGLWidget>
-#include <QOpenGLFunctions_3_3_Core>
-#include <QOpenGLVertexArrayObject>
-#include <QOpenGLBuffer>
-#include <QOpenGLShaderProgram>
-#include <QOpenGLTexture>
-#include <QMatrix4x4>
-#include <QTimer>
-#include <QSlider>
-#include <QLabel>
-#include <QCheckBox>
-#include <QRadioButton>
+
 #include "glWidget.h"
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
-#include <memory>
-#include <QComboBox>
+
 class LoadModel1 : public GLWidget
 {
     Q_OBJECT

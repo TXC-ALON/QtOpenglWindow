@@ -33,7 +33,7 @@
        <enum>Qt::FocusPolicy::NoFocus</enum>
       </property>
       <property name="currentIndex">
-       <number>2</number>
+       <number>3</number>
       </property>
       <widget class="QWidget" name="tab01_bird">
        <attribute name="title">
@@ -128,22 +128,6 @@
           </property>
           <property name="text">
            <string>复习</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="pb_clear">
-          <property name="minimumSize">
-           <size>
-            <width>60</width>
-            <height>40</height>
-           </size>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">QPushButton{background-color: rgb(170, 255, 255); color: red;}</string>
-          </property>
-          <property name="text">
-           <string>清空</string>
           </property>
          </widget>
         </item>
@@ -272,7 +256,7 @@
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="tab_Model">
+      <widget class="QWidget" name="tab03_Model">
        <attribute name="title">
         <string>模型</string>
        </attribute>
@@ -311,6 +295,39 @@
           <property name="sizeHint" stdset="0">
            <size>
             <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab04_Advanced">
+       <attribute name="title">
+        <string>高级篇</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_3">
+        <item>
+         <widget class="QPushButton" name="pb_AdvancedOpenGL">
+          <property name="minimumSize">
+           <size>
+            <width>60</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>高级OpenGL</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_4">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>670</width>
             <height>20</height>
            </size>
           </property>

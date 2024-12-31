@@ -167,6 +167,33 @@ SET(SRC
         Src/Chapter03_Model/1.1_load_model/LoadModel1.h
         Src/Chapter03_Model/1.1_load_model/LoadModel1.cpp
 
+        #第四章 高级OpenGL
+        Src/Chapter04_AdvancedOpenGL/AdvancedOpenGL_DockWidget.h
+        Src/Chapter04_AdvancedOpenGL/AdvancedOpenGL_DockWidget.cpp
+        Src/Chapter04_AdvancedOpenGL/Depth_testng.h
+        Src/Chapter04_AdvancedOpenGL/Depth_testng.cpp
+        Src/Chapter04_AdvancedOpenGL/Stencil_testing.h
+        Src/Chapter04_AdvancedOpenGL/Stencil_testing.cpp
+        Src/Chapter04_AdvancedOpenGL/Blending.h
+        Src/Chapter04_AdvancedOpenGL/Blending.cpp
+        Src/Chapter04_AdvancedOpenGL/Face_culling.h
+        Src/Chapter04_AdvancedOpenGL/Face_culling.cpp
+        Src/Chapter04_AdvancedOpenGL/Frame_buffers.h
+        Src/Chapter04_AdvancedOpenGL/Frame_buffers.cpp
+        Src/Chapter04_AdvancedOpenGL/Cubemaps.h
+        Src/Chapter04_AdvancedOpenGL/Cubemaps.cpp
+        Src/Chapter04_AdvancedOpenGL/Advanced_Data.h
+        Src/Chapter04_AdvancedOpenGL/Advanced_Data.cpp
+        Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.h
+        Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.cpp
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader.h
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader.cpp
+        Src/Chapter04_AdvancedOpenGL/Instancing.h
+        Src/Chapter04_AdvancedOpenGL/Instancing.cpp
+        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing.h
+        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing.cpp
+
+
         
 
         )

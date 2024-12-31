@@ -30,6 +30,7 @@ private:
     void connectSignals_Chapter1(QWidget *widget);
     void connectSignals_Chapter2(QWidget *widget);
     void connectSignals_Chapter3(QWidget *widget);
+    void connectSignals_Chapter4(QWidget *widget);
 
 private slots:
 };

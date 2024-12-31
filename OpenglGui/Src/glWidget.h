@@ -2,19 +2,28 @@
 #define GLWIDGET_H
 
 #include <QOpenGLWidget>
-#include <QCheckBox>
+#include <QOpenGLBuffer>
 #include <QOpenGLFunctions_3_3_Core>
-#include <QPushButton>
-#include <QVBoxLayout>
-#include <QSlider>
-#include <QLabel>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLTexture>
+#include <QMatrix4x4>
+
 #include <QDebug>
 #include <QTime>
 #include <QTimer>
 #include <QElapsedTimer>
-#include <QOpenGLShaderProgram>
-#include <QOpenGLVertexArrayObject>
-#include <QOpenGLBuffer>
+
+// 布局和控件
+#include <QVBoxLayout>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QPushButton>
+#include <QSlider>
+#include <QLabel>
+#include <QRadioButton>
+
+#include <memory>
 enum DrawMode
 {
     PointMode,

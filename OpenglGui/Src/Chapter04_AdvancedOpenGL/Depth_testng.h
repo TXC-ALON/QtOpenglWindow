@@ -23,5 +23,18 @@ signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    QOpenGLVertexArrayObject m_cubeVAO, m_planeVAO;
+    QOpenGLBuffer m_cubeVBO, m_planeVBO;
+
+    QOpenGLShaderProgram m_program;
+
+    std::unique_ptr<QOpenGLTexture> m_texture[2];
+
+    QMatrix4x4 m_model;
+    QMatrix4x4 m_view;
+    QMatrix4x4 m_projection;
+
+    CameraUtil m_camera;
+
+    bool m_depthViewEnabled;
 };

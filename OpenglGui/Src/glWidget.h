@@ -22,7 +22,7 @@
 #include <QSlider>
 #include <QLabel>
 #include <QRadioButton>
-
+#include <QMessageBox>
 #include <memory>
 enum DrawMode
 {

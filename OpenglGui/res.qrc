@@ -1,5 +1,19 @@
 <RCC>
     <qresource prefix="/">
+        <file>Resources/software/OpenglWindow.ico</file>
+
+        <file>Resources/textures/container.jpg</file>
+        <file>Resources/textures/container2.png</file>
+        <file>Resources/textures/container2_specular.png</file>
+        <file>Resources/textures/matrix.jpg</file>
+        <file>Resources/textures/awesomeface.png</file>
+        <file>Resources/textures/wall.jpg</file>
+        <file>Resources/textures/metal.png</file>
+        <file>Resources/textures/marble.jpg</file>
+        <file>Resources/textures/grass.png</file>
+
+        <file>Resources/objects/nanosuit/nanosuit.obj</file>
+
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.frag</file>
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle1.frag</file>
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.vert</file>
@@ -27,13 +41,8 @@
         <file>Resources/shaders/01_Bird/08_review/origin.vert</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.frag</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.vert</file>
-        <file>Resources/textures/container.jpg</file>
-        <file>Resources/textures/container2.png</file>
-        <file>Resources/textures/container2_specular.png</file>
-        <file>Resources/textures/matrix.jpg</file>
-        <file>Resources/textures/awesomeface.png</file>
-        <file>Resources/textures/wall.jpg</file>
-        <file>Resources/software/OpenglWindow.ico</file>
+
+
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.frag</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.vert</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting_exercise3.frag</file>
@@ -74,14 +83,15 @@
         <file>Resources/shaders/03_Model/multiple_lights.vert</file>
         <file>Resources/shaders/03_Model/light_cube.frag</file>
         <file>Resources/shaders/03_Model/light_cube.vert</file>
-        <file>Resources/objects/nanosuit/nanosuit.obj</file>
+
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.frag</file>
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.vert</file>
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing_view.frag</file>
-        <file>Resources/textures/metal.png</file>
-        <file>Resources/textures/marble.jpg</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_testing.frag</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_testing.vert</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_single_color.frag</file>
+        <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.vert</file>
+        <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.frag</file>
+
     </qresource>
 </RCC>

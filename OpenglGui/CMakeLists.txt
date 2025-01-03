@@ -174,24 +174,38 @@ SET(SRC
         Src/Chapter04_AdvancedOpenGL/Depth_testng.cpp
         Src/Chapter04_AdvancedOpenGL/Stencil_testing.h
         Src/Chapter04_AdvancedOpenGL/Stencil_testing.cpp
-        Src/Chapter04_AdvancedOpenGL/Blending.h
-        Src/Chapter04_AdvancedOpenGL/Blending.cpp
+        Src/Chapter04_AdvancedOpenGL/Blending_discard.h
+        Src/Chapter04_AdvancedOpenGL/Blending_discard.cpp
+        Src/Chapter04_AdvancedOpenGL/Blending_sort.h
+        Src/Chapter04_AdvancedOpenGL/Blending_sort.cpp
         Src/Chapter04_AdvancedOpenGL/Face_culling.h
         Src/Chapter04_AdvancedOpenGL/Face_culling.cpp
         Src/Chapter04_AdvancedOpenGL/Frame_buffers.h
         Src/Chapter04_AdvancedOpenGL/Frame_buffers.cpp
-        Src/Chapter04_AdvancedOpenGL/Cubemaps.h
-        Src/Chapter04_AdvancedOpenGL/Cubemaps.cpp
-        Src/Chapter04_AdvancedOpenGL/Advanced_Data.h
-        Src/Chapter04_AdvancedOpenGL/Advanced_Data.cpp
+        Src/Chapter04_AdvancedOpenGL/Frame_buffers_exercise1.h
+        Src/Chapter04_AdvancedOpenGL/Frame_buffers_exercise1.cpp
+        Src/Chapter04_AdvancedOpenGL/Cubemaps_skybox.h
+        Src/Chapter04_AdvancedOpenGL/Cubemaps_skybox.cpp
+        Src/Chapter04_AdvancedOpenGL/Cubemaps_environment_mapping.h
+        Src/Chapter04_AdvancedOpenGL/Cubemaps_environment_mapping.cpp
         Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.h
         Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.cpp
-        Src/Chapter04_AdvancedOpenGL/Geometry_Shader.h
-        Src/Chapter04_AdvancedOpenGL/Geometry_Shader.cpp
-        Src/Chapter04_AdvancedOpenGL/Instancing.h
-        Src/Chapter04_AdvancedOpenGL/Instancing.cpp
-        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing.h
-        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing.cpp
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_houses.h
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_houses.cpp
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_exploding.h
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_exploding.cpp
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_normals.h
+        Src/Chapter04_AdvancedOpenGL/Geometry_Shader_normals.cpp
+        Src/Chapter04_AdvancedOpenGL/Instancing_quads.h
+        Src/Chapter04_AdvancedOpenGL/Instancing_quads.cpp
+        Src/Chapter04_AdvancedOpenGL/Asteroids.h
+        Src/Chapter04_AdvancedOpenGL/Asteroids.cpp
+        Src/Chapter04_AdvancedOpenGL/Asteroids_instanced.h
+        Src/Chapter04_AdvancedOpenGL/Asteroids_instanced.cpp
+        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing_msaa.h
+        Src/Chapter04_AdvancedOpenGL/Anti_Aliasing_msaa.cpp
+        Src/Chapter04_AdvancedOpenGL/Anti_aliasing_offscreen.h
+        Src/Chapter04_AdvancedOpenGL/Anti_aliasing_offscreen.cpp
 
 
         

@@ -95,7 +95,12 @@
         <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.vert</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.frag</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.frag</file>
-        <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.vert</file>
+        <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.vert</file>    
+         
+        <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers.frag</file>
+        <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers.vert</file>
+        <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.frag</file>
+        <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.vert</file>
 
 
     </qresource>

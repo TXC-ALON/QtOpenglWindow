@@ -23,6 +23,9 @@
 #include <QLabel>
 #include <QRadioButton>
 #include <QMessageBox>
+#include <QButtonGroup>
+
+// 标准库
 #include <memory>
 enum DrawMode
 {

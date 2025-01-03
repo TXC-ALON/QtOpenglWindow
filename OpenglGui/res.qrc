@@ -11,6 +11,8 @@
         <file>Resources/textures/metal.png</file>
         <file>Resources/textures/marble.jpg</file>
         <file>Resources/textures/grass.png</file>
+        <file>Resources/textures/window.png</file>
+
 
         <file>Resources/objects/nanosuit/nanosuit.obj</file>
 
@@ -92,6 +94,9 @@
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_single_color.frag</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.vert</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.frag</file>
+        <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.frag</file>
+        <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.vert</file>
+
 
     </qresource>
 </RCC>

@@ -110,7 +110,8 @@
         "qdoublespinbox": "cpp",
         "qopenglshaderprogram": "cpp",
         "qmessagebox": "cpp",
-        "qradiobutton": "cpp"
+        "qradiobutton": "cpp",
+        "unordered_set": "cpp"
     },
     "workbench.editor.wrapTabs": true,
     "workbench.editor.pinnedTabsOnSeparateRow": true,

@@ -223,7 +223,9 @@ SET(UTILS_FILES
         Src/utils/Mesh.cpp
         Src/utils/ModelUtil.h
         Src/utils/ModelUtil.cpp
-
+        Src/utils/ShaderUtil.h
+        Src/utils/CubemapTextureUtil.h
+        
         Src/MyUtils/ColorButton.h
         Src/MyUtils/ColorButton.cpp
         Src/MyUtils/SliderWithLabel.h

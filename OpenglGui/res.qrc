@@ -13,6 +13,12 @@
         <file>Resources/textures/grass.png</file>
         <file>Resources/textures/window.png</file>
 
+        <file>Resources/textures/skybox/right.jpg</file>
+        <file>Resources/textures/skybox/top.jpg</file>
+        <file>Resources/textures/skybox/front.jpg</file>
+        <file>Resources/textures/skybox/left.jpg</file>
+        <file>Resources/textures/skybox/bottom.jpg</file>
+        <file>Resources/textures/skybox/back.jpg</file>
 
         <file>Resources/objects/nanosuit/nanosuit.obj</file>
 
@@ -102,6 +108,12 @@
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.frag</file>
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.vert</file>
 
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps.frag</file>
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps.vert</file>
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/skybox.frag</file>
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/skybox.vert</file>
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.frag</file>
+        <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.vert</file>   
 
     </qresource>
 </RCC>

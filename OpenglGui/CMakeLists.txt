@@ -225,6 +225,9 @@ SET(UTILS_FILES
         Src/utils/ModelUtil.cpp
         Src/utils/ShaderUtil.h
         Src/utils/CubemapTextureUtil.h
+        Src/utils/OpenGLUniformbufferObject.h
+        Src/utils/OpenGLUniformbufferObject.cpp
+
         
         Src/MyUtils/ColorButton.h
         Src/MyUtils/ColorButton.cpp

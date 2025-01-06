@@ -3,7 +3,7 @@
 
 #include <QOpenGLFunctions_3_3_Core>
 #include <QOpenGLContext>
-
+#include <QOpenGLVersionFunctionsFactory>
 class OpenGLUniformbufferObject
 {
 public:
@@ -15,15 +15,15 @@ public:
     void bind();
     void release();
     // 设置某一个数据
-    void setData(int index, const GLvoid* data);
+    void setData(int index, const GLvoid *data);
 
 private:
-    QOpenGLFunctions_3_3_Core* m_glFunc;
+    QOpenGLFunctions_3_3_Core *m_glFunc;
     // UBO
     std::vector<GLuint> m_shaderIds;
     QString m_uboStructName;
     QStringList m_uboElementNames;
-    char** m_charNames;
+    char **m_charNames;
 
     GLuint m_ubo;
     GLint m_uboSize;

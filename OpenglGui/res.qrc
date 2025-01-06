@@ -115,5 +115,11 @@
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.frag</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.vert</file>   
 
+        <file>Resources/shaders/04_Advanced/06_Advanced_glsl/advanced_glsl.vert</file>
+        <file>Resources/shaders/04_Advanced/06_Advanced_glsl/red.frag</file>   
+        <file>Resources/shaders/04_Advanced/06_Advanced_glsl/yellow.frag</file>   
+        <file>Resources/shaders/04_Advanced/06_Advanced_glsl/green.frag</file>  
+        <file>Resources/shaders/04_Advanced/06_Advanced_glsl/blue.frag</file>   
+ 
     </qresource>
 </RCC>

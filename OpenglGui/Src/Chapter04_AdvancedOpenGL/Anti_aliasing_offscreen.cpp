@@ -1,6 +1,6 @@
 
 #include "Anti_aliasing_offscreen.h"
-#define MSAA_LEVEL 4
+#define MSAA_LEVEL 16
 Anti_aliasing_offscreen::Anti_aliasing_offscreen(QWidget *parent)
     : GLWidget(parent),
       cubeVBO(QOpenGLBuffer::VertexBuffer),
@@ -30,11 +30,12 @@ void Anti_aliasing_offscreen::initializeGL()
     initializeOpenGLFunctions();
 
     glEnable(GL_DEPTH_TEST);
-
+    glClearColor(0.3f, 0.1f, 0.1f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     // shader初始化
     {
-        m_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.vert",
-                                                ":/Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.frag");
+        m_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing.vert",
+                                                ":/Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing.frag");
         m_screenshader = std::make_unique<ShaderUtil>(":/Resources/shaders/04_Advanced/09_Anti_aliasing/aa_post.vert",
                                                       ":/Resources/shaders/04_Advanced/09_Anti_aliasing/aa_post.frag");
         if (!m_shader->isLinked())
@@ -143,62 +144,69 @@ void Anti_aliasing_offscreen::initializeGL()
         qDebug() << "ERROR::FRAMEBUFFER:: Intermediate framebuffer is not complete!";
     }
     // 相机类初始化
+    qDebug() << " initializeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
+
     m_camera.init();
 }
 
 void Anti_aliasing_offscreen::resizeGL(int w, int h)
 {
-    // 调整视口大小
-    glViewport(0, 0, w, h);
+    // 获取当前的设备像素比率
+    qreal ratio = devicePixelRatioF();
+    qDebug() << " resizeGL ratio:" << ratio;
+    // 调整视口大小，使用逻辑尺寸乘以设备像素比率得到物理像素尺寸
+    glViewport(0, 0, w * ratio, h * ratio);
 
+    // 创建或更新 FBO 时也考虑到设备像素比率
     QOpenGLFramebufferObjectFormat format;
     format.setAttachment(QOpenGLFramebufferObject::CombinedDepthStencil);
     format.setSamples(MSAA_LEVEL);
-    m_multisampleFBO.reset(new QOpenGLFramebufferObject(w, h, format));
-    m_intermediateFBO.reset(new QOpenGLFramebufferObject(w, h, QOpenGLFramebufferObject::NoAttachment));
+
+    m_multisampleFBO.reset(new QOpenGLFramebufferObject(w * ratio, h * ratio, format));
+    m_intermediateFBO.reset(new QOpenGLFramebufferObject(w * ratio, h * ratio, QOpenGLFramebufferObject::NoAttachment));
+
+    qDebug() << " resizeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
 }
 
 void Anti_aliasing_offscreen::paintGL()
 {
-    // 1. 绘制到多重采样 FBO
+    QSize widgetSize = this->size();
+    qreal ratio = devicePixelRatioF(); // 获取设备像素比率
+    qDebug() << "QOpenGLWidget size:" << widgetSize.width() << "x" << widgetSize.height();
+    qDebug() << "QOpenGLWidget physical size:" << widgetSize.width() * ratio << "x" << widgetSize.height() * ratio;
+    // 1. Render to multisample FBO
     m_multisampleFBO->bind();
+    glViewport(0, 0, m_multisampleFBO->size().width(), m_multisampleFBO->size().height()); // Set viewport to match FBO size
+
     glEnable(GL_DEPTH_TEST);
-    glClearColor(0.1f, 0.1f, 0.5f, 1.0f);
+    glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     m_shader->bind();
     m_model.setToIdentity();
     m_model.rotate(-45, QVector3D(1, 1, 0));
     m_projection.setToIdentity();
-    m_projection.perspective(m_camera.getFov(), 1.0 * width() / height(), 0.1, 100.0);
+    m_projection.perspective(m_camera.getFov(), 1.0 * m_multisampleFBO->size().width() / m_multisampleFBO->size().height(), 0.1, 100.0); // Use FBO's aspect ratio
     m_shader->setUniformValue("projection", m_projection);
     m_shader->setUniformValue("view", m_camera.getViewMatrix());
     m_shader->setUniformValue("model", m_model);
 
     cubeVAO.bind();
-    glDrawArrays(GL_TRIANGLES, 0, 36);
-    cubeVAO.release();
-    m_shader->release();
-    m_multisampleFBO->release();
+    glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
 
-    // 2. 将多重采样 FBO 的内容复制到普通 FBO
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, m_multisampleFBO->handle());
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_intermediateFBO->handle());
-    glBlitFramebuffer(0, 0, width(), height(), 0, 0, width(), height(), GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    // Blit the multisampled FBO to the default framebuffer (screen)
     GLuint defaultFBO = QOpenGLContext::currentContext()->defaultFramebufferObject();
-    glBindFramebuffer(GL_FRAMEBUFFER, defaultFBO);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, m_multisampleFBO->handle());
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, defaultFBO);
 
-    // 3. 绘制屏幕四边形
-    glDisable(GL_DEPTH_TEST);
-    m_screenshader->bind();
-    m_screenshader->setUniformValue("screenTexture", 0);
+    // Ensure the viewport matches the widget size before blitting
+    // Ensure the viewport matches the widget's physical size before blitting
+    glViewport(0, 0, widgetSize.width() * ratio, widgetSize.height() * ratio);
 
-    quadVAO.bind();
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, m_intermediateFBO->texture());
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-    quadVAO.release();
-    m_screenshader->release();
+    glBlitFramebuffer(
+        0, 0, m_multisampleFBO->size().width(), m_multisampleFBO->size().height(),
+        0, 0, widgetSize.width() * ratio, widgetSize.height() * ratio,
+        GL_COLOR_BUFFER_BIT, GL_LINEAR);
 }
 
 bool Anti_aliasing_offscreen::event(QEvent *e)
@@ -206,3 +214,6 @@ bool Anti_aliasing_offscreen::event(QEvent *e)
     m_camera.handle(e);
     return QWidget::event(e);
 }
+
+// 折腾了一天，发现那个锯齿就是因为因为屏幕纹理又变回了一个只有单一采样点的普通纹理，
+// 像是边缘检测这样的后期处理滤镜会重新导致锯齿。

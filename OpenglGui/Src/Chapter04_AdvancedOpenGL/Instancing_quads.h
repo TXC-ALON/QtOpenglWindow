@@ -4,6 +4,8 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include "OpenGLUniformbufferObject.h"
 class Instancing_quads : public GLWidget
 {
     Q_OBJECT
@@ -18,10 +20,17 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    QWidget *createControlPanel() override;
+    // QWidget *createControlPanel() override;
 signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    void handleLoggedMessage(const QOpenGLDebugMessage &debugMessage);
+
+private:
+    QOpenGLVertexArrayObject m_quadVAO;
+    QOpenGLBuffer m_quadVBO, m_instanceVBO;
+    std::unique_ptr<ShaderUtil> m_shader;
+
+    CameraUtil m_camera;
 };

@@ -127,7 +127,14 @@
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/default.vert</file> 
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.frag</file>
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.vert</file>
-        <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.geom</file>     
-
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.geom</file>   
+        <file>Resources/shaders/04_Advanced/08_Instances/instancing.frag</file>   
+        <file>Resources/shaders/04_Advanced/08_Instances/instancing.vert</file>     
+        <file>Resources/shaders/04_Advanced/08_Instances/asteroids.frag</file>   
+        <file>Resources/shaders/04_Advanced/08_Instances/asteroids.vert</file>    
+        <file>Resources/shaders/04_Advanced/08_Instances/asteroids_instanced.frag</file>   
+        <file>Resources/shaders/04_Advanced/08_Instances/asteroids_instanced.vert</file>           
+        <file>Resources/shaders/04_Advanced/08_Instances/planet.frag</file>   
+        <file>Resources/shaders/04_Advanced/08_Instances/planet.vert</file>   
     </qresource>
 </RCC>

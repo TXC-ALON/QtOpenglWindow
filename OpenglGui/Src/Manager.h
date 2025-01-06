@@ -13,7 +13,7 @@
 #include <QMutex>
 #include <QMutexLocker>
 #include <QDebug>
-
+#include <QSurfaceFormat>
 #include "Chapter_headers.h"
 class MainWindow;
 class Manager : public QObject
@@ -58,6 +58,7 @@ public:
     void UpdateDockWidget();
     void onInitialized();
     void setGLwidget(GLWidget *widget);
+    void setupSurfaceFormat(int samples);
 
     template <typename T>
     void addOpenGLWidgetToLayout(T *&widget)

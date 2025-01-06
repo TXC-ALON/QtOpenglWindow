@@ -62,6 +62,16 @@ void Manager::setGLwidget(GLWidget *newWidget)
     }
 }
 
+void Manager::setupSurfaceFormat(int samples)
+{
+    QSurfaceFormat format;
+    format.setSamples(samples);                     // 设置多采样级别
+    format.setDepthBufferSize(24);                  // 设置深度缓冲区大小
+    format.setStencilBufferSize(8);                 // 设置模板缓冲区大小
+    format.setVersion(3, 3);                        // 设置OpenGL版本
+    format.setProfile(QSurfaceFormat::CoreProfile); // 设置OpenGL核心模式
+    QSurfaceFormat::setDefaultFormat(format);
+}
 void Manager::ClearGL()
 {
     if (mainWindow->ui->openGLWidget)

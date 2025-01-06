@@ -6,6 +6,7 @@
 #include "Light.h"
 #include "ShaderUtil.h"
 #include <QSurfaceFormat>
+#include <QOpenGLFramebufferObject>
 class Anti_aliasing_offscreen : public GLWidget
 {
     Q_OBJECT
@@ -38,4 +39,7 @@ private:
     std::unique_ptr<ShaderUtil> m_screenshader;
 
     CameraUtil m_camera;
+
+    std::unique_ptr<QOpenGLFramebufferObject> m_multisampleFBO;
+    std::unique_ptr<QOpenGLFramebufferObject> m_intermediateFBO;
 };

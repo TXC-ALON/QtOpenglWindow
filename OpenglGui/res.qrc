@@ -102,24 +102,32 @@
         <file>Resources/shaders/04_Advanced/03_Blending/blending_discard.frag</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.frag</file>
         <file>Resources/shaders/04_Advanced/03_Blending/blending_sort.vert</file>    
-         
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers.frag</file>
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers.vert</file>
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.frag</file>
         <file>Resources/shaders/04_Advanced/04_Framebuffers/framebuffers_screen.vert</file>
-
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps.frag</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps.vert</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/skybox.frag</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/skybox.vert</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.frag</file>
         <file>Resources/shaders/04_Advanced/05_Cubemaps/cubemaps_environment.vert</file>   
-
         <file>Resources/shaders/04_Advanced/06_Advanced_glsl/advanced_glsl.vert</file>
         <file>Resources/shaders/04_Advanced/06_Advanced_glsl/red.frag</file>   
         <file>Resources/shaders/04_Advanced/06_Advanced_glsl/yellow.frag</file>   
         <file>Resources/shaders/04_Advanced/06_Advanced_glsl/green.frag</file>  
         <file>Resources/shaders/04_Advanced/06_Advanced_glsl/blue.frag</file>   
- 
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_houses.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_houses.vert</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_houses.geom</file>  
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_exploding.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_exploding.vert</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/geometry_shader_exploding.geom</file> 
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/default.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/default.vert</file> 
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.vert</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.geom</file>     
+
     </qresource>
 </RCC>

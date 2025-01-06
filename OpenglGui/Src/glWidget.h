@@ -13,7 +13,7 @@
 #include <QTime>
 #include <QTimer>
 #include <QElapsedTimer>
-
+#include <QOpenGLDebugLogger>
 // 布局和控件
 #include <QVBoxLayout>
 #include <QCheckBox>

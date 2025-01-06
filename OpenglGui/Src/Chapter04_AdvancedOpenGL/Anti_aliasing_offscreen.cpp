@@ -1,5 +1,6 @@
 
 #include "Anti_aliasing_offscreen.h"
+#define MSAA_LEVEL 4
 Anti_aliasing_offscreen::Anti_aliasing_offscreen(QWidget *parent)
     : GLWidget(parent),
       cubeVBO(QOpenGLBuffer::VertexBuffer),
@@ -29,7 +30,6 @@ void Anti_aliasing_offscreen::initializeGL()
     initializeOpenGLFunctions();
 
     glEnable(GL_DEPTH_TEST);
-    glEnable(GL_MULTISAMPLE);
 
     // shader初始化
     {
@@ -127,7 +127,7 @@ void Anti_aliasing_offscreen::initializeGL()
     // 创建多重采样 FBO
     QOpenGLFramebufferObjectFormat multisampleFormat;
     multisampleFormat.setAttachment(QOpenGLFramebufferObject::CombinedDepthStencil);
-    multisampleFormat.setSamples(4); // 设置多重采样级别
+    multisampleFormat.setSamples(MSAA_LEVEL); // 设置多重采样级别
     m_multisampleFBO = std::make_unique<QOpenGLFramebufferObject>(this->size(), multisampleFormat);
 
     if (!m_multisampleFBO->isValid())
@@ -153,7 +153,7 @@ void Anti_aliasing_offscreen::resizeGL(int w, int h)
 
     QOpenGLFramebufferObjectFormat format;
     format.setAttachment(QOpenGLFramebufferObject::CombinedDepthStencil);
-    format.setSamples(4);
+    format.setSamples(MSAA_LEVEL);
     m_multisampleFBO.reset(new QOpenGLFramebufferObject(w, h, format));
     m_intermediateFBO.reset(new QOpenGLFramebufferObject(w, h, QOpenGLFramebufferObject::NoAttachment));
 }
@@ -199,28 +199,6 @@ void Anti_aliasing_offscreen::paintGL()
     glDrawArrays(GL_TRIANGLES, 0, 6);
     quadVAO.release();
     m_screenshader->release();
-
-    // GLuint defaultFBO = QOpenGLContext::currentContext()->defaultFramebufferObject();
-    // qDebug() << "defaultFBO is " << defaultFBO;
-    // glBindFramebuffer(GL_FRAMEBUFFER, defaultFBO);
-    // glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-    // glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-    // // draw scene as normal
-    // m_shader->bind();
-    // // MVP
-    // m_model.setToIdentity();
-    // m_model.rotate(-45, QVector3D(1, 1, 0));
-    // m_projection.setToIdentity();
-    // m_projection.perspective(m_camera.getFov(), 1.0 * width() / height(), 0.1, 100.0);
-    // m_shader->setUniformValue("projection", m_projection);
-    // m_shader->setUniformValue("view", m_camera.getViewMatrix());
-    // m_shader->setUniformValue("model", m_model);
-
-    // // cubes
-    // cubeVAO.bind();
-    // glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
-    // cubeVAO.release();
 }
 
 bool Anti_aliasing_offscreen::event(QEvent *e)

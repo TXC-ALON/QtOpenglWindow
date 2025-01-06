@@ -4,6 +4,8 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include "OpenGLUniformbufferObject.h"
 class Asteroids : public GLWidget
 {
     Q_OBJECT
@@ -17,11 +19,21 @@ protected:
     virtual void paintGL() override;
     virtual bool event(QEvent *e) override;
 
+private:
+    void handleLoggedMessage(const QOpenGLDebugMessage &debugMessage);
+
 public:
-    QWidget *createControlPanel() override;
+    // QWidget *createControlPanel() override;
 signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    std::unique_ptr<ShaderUtil> m_shader;
+
+    std::unique_ptr<ModelUtil> m_modelPlanet;
+    std::unique_ptr<ModelUtil> m_modelRock;
+
+    std::vector<QMatrix4x4> m_modelMatrices;
+
+    CameraUtil m_camera;
 };

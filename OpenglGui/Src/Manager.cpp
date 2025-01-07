@@ -153,6 +153,7 @@ void Manager::load_model_dockwidget()
 
 void Manager::load_advancedOpenGL_dockwidget()
 {
+    qDebug() << "load_advancedOpenGL_dockwidget";
     addDockWidgetToLayout(pAdvancedOpenGL_DockWidget);
 }
 

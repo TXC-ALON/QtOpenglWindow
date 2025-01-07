@@ -93,12 +93,14 @@ public:
         // 将新widget添加到QMainWindow的右侧
         mainWindow->addDockWidget(Qt::RightDockWidgetArea, mainWindow->ui->dw_example);
 
-        // 合并dw_example和dw_menu为一个标签页
-        mainWindow->tabifyDockWidget(mainWindow->ui->dw_example, mainWindow->ui->dw_menu);
-
         // 确保dw_example是当前显示的标签
         mainWindow->ui->dw_example->setVisible(true);
+        // 合并dw_example和dw_menu为一个标签页
+        mainWindow->tabifyDockWidget(mainWindow->ui->dw_example, mainWindow->ui->dw_model);
+        // tabifyDockWidget(ui->dw_example, ui->dw_camera);
         mainWindow->ui->dw_example->raise();
+        mainWindow->addDockWidget(Qt::RightDockWidgetArea, mainWindow->ui->dw_camera);
+        mainWindow->adjustSize();
     }
 
 public:

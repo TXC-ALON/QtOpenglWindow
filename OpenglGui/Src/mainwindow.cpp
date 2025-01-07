@@ -19,7 +19,10 @@ MainWindow::MainWindow(QWidget *parent)
 {
     std::cout << "start MainWindow " << std::endl;
     ui->setupUi(this);
-    tabifyDockWidget(ui->dw_example, ui->dw_menu);
+    tabifyDockWidget(ui->dw_example, ui->dw_model);
+    addDockWidget(Qt::RightDockWidgetArea, ui->dw_camera);
+    // tabifyDockWidget(ui->dw_example, ui->dw_camera);
+
     setupWidget(this);
 }
 

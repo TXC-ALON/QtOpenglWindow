@@ -1,8 +1,9 @@
 #include "CameraUtil.h"
-
+#include "Manager.h"
 CameraUtil::CameraUtil(QWidget *widget)
-    : m_widget(widget),
-      m_yaw(-89.5),
+    : QObject(nullptr),
+      m_widget(widget),
+      m_yaw(-1.56),
       m_pitch(0.0),
       m_moveSpeed(1.8),
       m_sensitivity(0.01),
@@ -24,6 +25,18 @@ CameraUtil::CameraUtil(QWidget *widget)
     m_keyMap[ENABLE] = Qt::Key_E;
     m_keyMap[RESET] = Qt::Key_C;
     m_keyMap[SEE] = Qt::Key_P;
+    QWidget *camera_widget = create_camera_panel(widget);
+    Manager::get_instance()->UpdateCameraDockWidget(camera_widget);
+}
+
+CameraUtil::~CameraUtil()
+{
+    // if (camera_panel != nullptr)
+    // {
+    //     delete camera_panel;
+    //     camera_panel = nullptr;
+    // }
+    // qDebug( ) << "CameraUtil destroyed";
 }
 
 void CameraUtil::init()
@@ -35,10 +48,10 @@ void CameraUtil::init()
 void CameraUtil::reset()
 {
     // 重置成员变量为初始值
-    m_yaw = -89.5;
+    m_yaw = -1.56; // −89.5× 180/3.141592653589793 ≈−1.5607966406573186
     m_pitch = 0.0;
     // m_cameraDirection = QVector3D(cos(-90) * cos(0), sin(0), sin(-90) * cos(0));
-    // m_cameraDirection = QVector3D(0 * 1, 0, -1 * 1);
+    // m_cameraDirection = QVector3D(0 * 1, 0, -1 * 1) = (0,0,-1);
 
     m_moveSpeed = 1.8;
     m_sensitivity = 0.01;
@@ -52,7 +65,15 @@ void CameraUtil::reset()
     m_isMouseMoveDisabled = false;
     m_isPitchConstrained = true;
     // m_lastMousePos = m_widget->geometry().center();
-
+    QVector3D camera_params = QVector3D(getYaw(), getPitch(), getFov());
+    if (camera_params_spinbox)
+    {
+        camera_params_spinbox->setValue(camera_params);
+    }
+    else
+    {
+        // qDebug( ) << "reset ! camera_params_spinbox is nullptr";
+    }
     calculateCameraDirection();
     printParameters();
     // calculateViewMatrix();
@@ -100,12 +121,12 @@ void CameraUtil::See_origin()
 }
 void CameraUtil::printParameters()
 {
-    qDebug() << "Camera Parameters:";
-    qDebug() << "Yaw:" << m_yaw;
-    qDebug() << "Pitch:" << m_pitch;
-    qDebug() << "Field of View (FOV):" << m_fov;
-    qDebug() << "Camera Position:" << m_cameraPos;
-    qDebug() << "Camera Up Vector:" << m_cameraUp;
+    // qDebug( ) << "Camera Parameters:";
+    // qDebug( ) << "Yaw:" << m_yaw;
+    // qDebug( ) << "Pitch:" << m_pitch;
+    // qDebug( ) << "Field of View (FOV):" << m_fov;
+    // qDebug( ) << "Camera Position:" << m_cameraPos;
+    // qDebug( ) << "Camera Up Vector:" << m_cameraUp;
 
     // 如果需要打印其他成员变量，可以继续添加类似的调试信息
 }
@@ -282,7 +303,117 @@ QMatrix4x4 CameraUtil::getViewMatrix()
     return m_view;
 }
 
+QWidget *CameraUtil::create_camera_panel(QWidget *parent)
+{
+    if (camera_panel != nullptr)
+    {
+        delete camera_panel;
+        camera_panel = nullptr;
+    }
+    camera_panel = new QWidget(parent);
+    QVBoxLayout *layout = new QVBoxLayout(camera_panel);
+    layout->setContentsMargins(2, 2, 2, 2);
+    layout->setSpacing(1);
+    QLabel *camera_Label = new QLabel("相机设置:", parent);
+    layout->addWidget(camera_Label);
+    {
+        QStringList position_label = {"X", "Y", "Z"};
+        QStringList direction_label = {"X", "Y", "Z"};
+        QStringList params_label = {"yaw", "pitch", "fov"};
+
+        camera_position_spinbox = new PositionSpinbox(-1000, 1000, 0.1, 0.0, "摄像机位置", camera_panel, position_label);
+        // camera_direction_spinbox = new PositionSpinbox(-100, 100, 0.1, 0.0, "摄像机视点", camera_panel, direction_label);
+        camera_params_spinbox = new PositionSpinbox(-100, 100, 0.1, 0.0, "摄像机参数", camera_panel, params_label);
+
+        layout->addWidget(camera_position_spinbox);
+        // layout->addWidget(camera_direction_spinbox);
+        layout->addWidget(camera_params_spinbox);
+    }
+
+    QVector3D camera_position = getCameraPos();
+    QVector3D camera_diretion = getCameraDirection();
+    QVector3D camera_params = QVector3D(getYaw(), getPitch(), getFov());
+    // qDebug( ) << "init current camera_params  is " << camera_params;
+    {
+        camera_position_spinbox->setValue(camera_position);
+        // camera_direction_spinbox->setValue(camera_diretion);
+        camera_params_spinbox->setValue(camera_params);
+    }
+    connect(camera_position_spinbox, &PositionSpinbox::spinbox_valueChanged, this, &CameraUtil::onPositionChanged);
+    connect(camera_params_spinbox, &PositionSpinbox::spinbox_valueChanged, this, &CameraUtil::onParamsChanged);
+
+    QSpacerItem *camera_verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(camera_verticalSpacer);
+    return camera_panel;
+}
+
 //***************************************** handle event *********************************************
+
+void CameraUtil::onPositionChanged()
+{
+    if (!camera_position_spinbox)
+    {
+        return;
+    }
+    double pos_x = camera_position_spinbox->getValueX();
+    double pos_y = camera_position_spinbox->getValueY();
+    double pos_z = camera_position_spinbox->getValueZ();
+    QVector3D camera_position = QVector3D(pos_x, pos_y, pos_z);
+    setCameraPos(camera_position);
+    // qDebug() << "current camera_position  is " << camera_position;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
+
+void CameraUtil::onParamsChanged()
+{
+    if (!m_isMouseMoveDisabled)
+    {
+        return;
+    }
+    if (!camera_params_spinbox)
+    {
+        return;
+    }
+    double yaw = camera_params_spinbox->getValueX();
+    double pitch = camera_params_spinbox->getValueY();
+    double fov = camera_params_spinbox->getValueZ();
+    QVector3D camera_params0 = QVector3D(yaw, pitch, fov);
+    // qDebug( ) << "current camera_params0  is " << camera_params0;
+
+    if (m_isPitchConstrained)
+    {
+        // 89° ≈ 1.55
+        if (m_pitch > 1.55)
+        {
+            m_pitch = 1.55;
+        }
+        else if (m_pitch < -1.55)
+        {
+            m_pitch = -1.55;
+        }
+    }
+    // if (m_fov > 45.0)
+    // {
+    //     m_fov = 45.0;
+    // }
+    if (m_fov < 1.0)
+    {
+        m_fov = 1.0;
+    }
+    setYaw(yaw);
+    setPitch(pitch);
+    setFov(fov);
+    QVector3D camera_params = QVector3D(yaw, pitch, fov);
+    calculateCameraDirection();
+    // qDebug( ) << "current camera_params  is " << camera_params;
+    if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
+    {
+        Manager::get_instance()->mainWindow->ui->openGLWidget->update();
+    }
+}
 
 void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
 {
@@ -316,7 +447,16 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
     // qDebug() << "2 m_yaw = " << m_yaw << ", m_pitch = " << m_pitch;
 
     calculateCameraDirection();
-
+    if (camera_params_spinbox)
+    {
+        QVector3D camera_params = QVector3D(getYaw(), getPitch(), getFov());
+        // qDebug( ) << "handleMouseMoveEvent" << camera_params;
+        camera_params_spinbox->setValue(camera_params);
+    }
+    else
+    {
+        // qDebug( ) << "camera_params_spinbox is nullpter";
+    }
     m_widget->update();
 }
 
@@ -330,6 +470,11 @@ void CameraUtil::handleWheelEvent(QWheelEvent *event)
     else if (m_fov < 1.0)
     {
         m_fov = 1.0;
+    }
+    if (camera_params_spinbox)
+    {
+        QVector3D camera_params = QVector3D(getYaw(), getPitch(), getFov());
+        camera_params_spinbox->setValue(camera_params);
     }
     m_widget->update();
 }
@@ -366,18 +511,21 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
     if (m_pressedKeys.contains(m_keyMap[DISABLE]))
     {
         m_isMouseMoveDisabled = true;
+        move_position_enabled = true;
         m_widget->setCursor(Qt::ArrowCursor);
     }
     // 启用鼠标监控
     if (m_pressedKeys.contains(m_keyMap[ENABLE]))
     {
         m_isMouseMoveDisabled = false;
+        move_position_enabled = false;
         m_widget->setCursor(Qt::BlankCursor); // 鼠标不可见
     }
     // 重置摄像机
     if (m_pressedKeys.contains(m_keyMap[RESET]))
     {
-        qDebug() << "Camera reset";
+        // qDebug( ) << "Camera reset";
+        move_position_enabled = false;
         this->reset();
     }
     if (m_pressedKeys.contains(m_keyMap[SEE]))
@@ -385,7 +533,11 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
         // qDebug() << "Camera See_origin";
         this->See_origin();
     }
-
+    if (camera_position_spinbox)
+    {
+        QVector3D camera_position = getCameraPos();
+        camera_position_spinbox->setValue(camera_position);
+    }
     m_widget->update();
 }
 
@@ -397,6 +549,7 @@ void CameraUtil::calculateCameraDirection()
 {
     m_cameraDirection = QVector3D(cos(m_yaw) * cos(m_pitch), sin(m_pitch), sin(m_yaw) * cos(m_pitch));
     m_cameraDirection.normalize();
+    // qDebug( ) << "m_cameraDirection is " << m_cameraDirection;
 }
 
 /*!

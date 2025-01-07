@@ -22,7 +22,6 @@ void Manager::onInitialized()
     {
         mainWindow->ui->gridLayout_3->removeWidget(oldWidget);
         oldWidget->hide(); // 隐藏旧的 widget
-        oldWidget->deleteLater();
     }
 }
 void Manager::setGLwidget(GLWidget *newWidget)
@@ -38,28 +37,37 @@ void Manager::setGLwidget(GLWidget *newWidget)
     int signalIndex = metaObj->indexOfSignal("initialized()");
     qDebug() << "signalIndex is" << signalIndex;
 
-    if (signalIndex >= 0)
-    {
-        // 如果已经有 openGLWidget, 那么先隐藏它而不是立即删除
-        GLWidget *oldWidget = mainWindow->ui->openGLWidget;
-        connect(newWidget, SIGNAL(initialized()), this, SLOT(onInitialized()));
-        newWidget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
-        // mainWindow->ui->openGLWidget->hide( );todo 设置这个不知为何会崩溃,后续研究一下
-        // qDebug( ) << "mainWindow->ui->openGLWidget->hide( );";
-        // mainWindow->ui->openGLWidget->show( );
-        // qDebug( ) << "mainWindow->ui->openGLWidget->show( );";
-    }
-    else
-    {
-        mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
-        delete mainWindow->ui->openGLWidget;
-        mainWindow->ui->openGLWidget = nullptr;
-        newWidget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
-    }
+    // if (signalIndex >= 0)
+    // {
+    //     // 如果已经有 openGLWidget, 那么先隐藏它而不是立即删除
+    //     GLWidget *oldWidget = mainWindow->ui->openGLWidget;
+    //     connect(newWidget, SIGNAL(initialized()), this, SLOT(onInitialized()));
+    //     newWidget->setMinimumSize(QSize(800, 600));
+    //     mainWindow->ui->openGLWidget = newWidget;
+    //     mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+    //     delete oldWidget;
+    //     // mainWindow->ui->openGLWidget->hide( );
+    //     // todo 设置这个不知为何会崩溃,后续研究一下
+    //     // qDebug( ) << "mainWindow->ui->openGLWidget->hide( );";
+    //     // mainWindow->ui->openGLWidget->show( );
+    //     // qDebug( ) << "mainWindow->ui->openGLWidget->show( );";
+    // }
+    // else
+    // {
+    //     mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+    //     delete mainWindow->ui->openGLWidget;
+    //     mainWindow->ui->openGLWidget = nullptr;
+    //     newWidget->setMinimumSize(QSize(800, 600));
+    //     mainWindow->ui->openGLWidget = newWidget;
+    //     mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+    // }
+
+    mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+    delete mainWindow->ui->openGLWidget;
+    mainWindow->ui->openGLWidget = nullptr;
+    newWidget->setMinimumSize(QSize(800, 600));
+    mainWindow->ui->openGLWidget = newWidget;
+    mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
 }
 
 void Manager::setupSurfaceFormat(int samples)
@@ -72,18 +80,49 @@ void Manager::setupSurfaceFormat(int samples)
     format.setProfile(QSurfaceFormat::CoreProfile); // 设置OpenGL核心模式
     QSurfaceFormat::setDefaultFormat(format);
 }
+void Manager::UpdateCameraDockWidget(QWidget *camera_widget)
+{
+    qDebug() << "start UpdateCameraDockWidget";
+    qDebug() << "dw_camera address:" << static_cast<void *>(mainWindow->ui->dw_camera);
+    qDebug() << "camera_widget address:" << static_cast<void *>(mainWindow->ui->camera_widget);
+    if (mainWindow->ui->dw_camera && mainWindow->ui->camera_widget)
+    {
+        mainWindow->ui->gridLayout_9->removeWidget(mainWindow->ui->camera_widget);
+        delete mainWindow->ui->camera_widget;
+        mainWindow->ui->camera_widget = nullptr;
+        mainWindow->ui->camera_widget = camera_widget;
+        mainWindow->ui->gridLayout_9->addWidget(mainWindow->ui->camera_widget);
+    }
+    else
+    {
+        qDebug() << "UpdateCameraDockWidget failed";
+    }
+}
 void Manager::ClearGL()
 {
+    qDebug() << "Manager::ClearGL() start";
+
     if (mainWindow->ui->openGLWidget)
     {
         mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
         delete mainWindow->ui->openGLWidget;
         mainWindow->ui->openGLWidget = nullptr;
     }
+    if (mainWindow->ui->dw_camera && mainWindow->ui->camera_widget)
+    {
+        mainWindow->ui->gridLayout_9->removeWidget(mainWindow->ui->camera_widget);
+        delete mainWindow->ui->camera_widget;
+        mainWindow->ui->camera_widget = nullptr;
+        mainWindow->ui->camera_widget = new QWidget(mainWindow->ui->dw_camera);
+        mainWindow->ui->gridLayout_9->addWidget(mainWindow->ui->camera_widget);
+    }
+    qDebug() << "Manager::ClearGL() end";
 }
 void Manager::UpdateGL()
 {
+    qDebug() << "Manager::UpdateGL() start";
     mainWindow->update();
+    qDebug() << "Manager::UpdateGL() end";
 }
 
 ////Dockwidget

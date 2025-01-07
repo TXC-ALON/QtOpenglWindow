@@ -13,7 +13,8 @@ class PositionSpinbox : public QWidget
 
 public:
     // 构造函数声明
-    explicit PositionSpinbox(double minimum, double maximum, double step, double _default_value = 0.0, QString name = "", QWidget *parent = nullptr);
+    explicit PositionSpinbox(double minimum, double maximum, double step, double _default_value = 0.0,
+                             QString name = "", QWidget *parent = nullptr, QStringList _label_names = {"X", "Y", "Z"});
 
     // 获取滑块的值
     double getValueX() const;

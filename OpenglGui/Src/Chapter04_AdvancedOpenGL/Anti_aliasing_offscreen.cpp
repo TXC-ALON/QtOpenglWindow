@@ -11,16 +11,20 @@ Anti_aliasing_offscreen::Anti_aliasing_offscreen(QWidget *parent)
 }
 Anti_aliasing_offscreen::~Anti_aliasing_offscreen()
 {
+    qDebug() << "~Anti_aliasing_offscreen start";
     makeCurrent();
     cubeVAO.destroy();
     cubeVBO.destroy();
     quadVAO.destroy();
     quadVBO.destroy();
     doneCurrent();
+    qDebug() << "~Anti_aliasing_offscreen end";
 }
 
 void Anti_aliasing_offscreen::initializeGL()
 {
+    qDebug() << "Anti_aliasing_offscreen initializeGL start";
+
     if (!context())
     {
         qCritical() << "Cant't get OpenGL contex";
@@ -144,17 +148,19 @@ void Anti_aliasing_offscreen::initializeGL()
         qDebug() << "ERROR::FRAMEBUFFER:: Intermediate framebuffer is not complete!";
     }
     // 相机类初始化
-    qDebug() << " initializeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
+    // qDebug() << " initializeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
 
     m_camera.init();
 }
 
 void Anti_aliasing_offscreen::resizeGL(int w, int h)
 {
+    qDebug() << "Anti_aliasing_offscreen resizeGL start";
+
     // 获取当前的设备像素比率
     qreal ratio = devicePixelRatioF();
-    qDebug() << " resizeGL ratio:" << ratio;
-    // 调整视口大小，使用逻辑尺寸乘以设备像素比率得到物理像素尺寸
+    // qDebug() << " resizeGL ratio:" << ratio;
+    //  调整视口大小，使用逻辑尺寸乘以设备像素比率得到物理像素尺寸
     glViewport(0, 0, w * ratio, h * ratio);
 
     // 创建或更新 FBO 时也考虑到设备像素比率
@@ -172,9 +178,9 @@ void Anti_aliasing_offscreen::paintGL()
 {
     QSize widgetSize = this->size();
     qreal ratio = devicePixelRatioF(); // 获取设备像素比率
-    qDebug() << "QOpenGLWidget size:" << widgetSize.width() << "x" << widgetSize.height();
-    qDebug() << "QOpenGLWidget physical size:" << widgetSize.width() * ratio << "x" << widgetSize.height() * ratio;
-    // 1. Render to multisample FBO
+    // qDebug() << "QOpenGLWidget size:" << widgetSize.width() << "x" << widgetSize.height();
+    // qDebug() << "QOpenGLWidget physical size:" << widgetSize.width() * ratio << "x" << widgetSize.height() * ratio;
+    //  1. Render to multisample FBO
     m_multisampleFBO->bind();
     glViewport(0, 0, m_multisampleFBO->size().width(), m_multisampleFBO->size().height()); // Set viewport to match FBO size
 

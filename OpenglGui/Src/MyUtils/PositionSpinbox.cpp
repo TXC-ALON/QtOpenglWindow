@@ -1,8 +1,8 @@
 #include "PositionSpinbox.h"
 #include <QVBoxLayout>
 
-PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, double _default_value, QString name, QWidget *parent)
-    : QWidget(parent), minimum(minimum), maximum(maximum), step(step), default_value(_default_value)
+PositionSpinbox::PositionSpinbox(double minimum, double maximum, double step, double _default_value, QString name, QWidget *parent, QStringList _label_names)
+    : QWidget(parent), minimum(minimum), maximum(maximum), step(step), default_value(_default_value), label_names(_label_names)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->setContentsMargins(1, 1, 1, 1);

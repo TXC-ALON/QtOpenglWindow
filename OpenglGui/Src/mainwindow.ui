@@ -1070,7 +1070,7 @@
   <widget class="QDockWidget" name="dw_camera">
    <property name="minimumSize">
     <size>
-     <width>94</width>
+     <width>137</width>
      <height>200</height>
     </size>
    </property>
@@ -1080,7 +1080,23 @@
    <attribute name="dockWidgetArea">
     <number>2</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents"/>
+   <widget class="QWidget" name="dockWidgetContents">
+    <layout class="QGridLayout" name="gridLayout_9">
+     <item row="0" column="0">
+      <widget class="QWidget" name="camera_widget" native="true">
+       <layout class="QGridLayout" name="gridLayout_10">
+        <item row="0" column="0">
+         <widget class="QPushButton" name="pb_resetcamera">
+          <property name="text">
+           <string>重置相机</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </widget>
   </widget>
  </widget>
  <customwidgets>

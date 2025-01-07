@@ -59,7 +59,7 @@ public:
     void onInitialized();
     void setGLwidget(GLWidget *widget);
     void setupSurfaceFormat(int samples);
-
+    void UpdateCameraDockWidget(QWidget *camera_widget);
     template <typename T>
     void addOpenGLWidgetToLayout(T *&widget)
     {

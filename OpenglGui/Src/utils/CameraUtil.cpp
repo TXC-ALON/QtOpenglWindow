@@ -81,38 +81,30 @@ void CameraUtil::reset()
 }
 void CameraUtil::See_origin()
 {
-    // 设置相机位置到 (10, 10, 10)
-    m_cameraPos = QVector3D(8, 8, 8);
-
+    m_widget->killTimer(m_timerId);
+    m_timerId = 0;
     // 计算从当前位置看向原点 (0, 0, 0) 的方向向量
     QVector3D target = QVector3D(0.0, 0.0, 0.0);
     m_cameraDirection = (target - m_cameraPos).normalized();
 
-    // 更新 yaw 和 pitch 以匹配新的方向向量
-    // 注意：这里我们假设你想要保持 up 向量为 (0, 1, 0)，因此我们只根据 xz 平面的角度来计算 yaw，
-    // 而 pitch 将是新方向向量与水平面之间的角度。
-    // if (qFuzzyCompare(m_cameraDirection.x(), 0.0f) && qFuzzyCompare(m_cameraDirection.z(), 0.0f))
-    // {
-    //     m_yaw = m_pitch > 0 ? 90.0 : -90.0; // 当 lookAt y 轴时
-    // }
-    // else
-    // {
-    //     m_yaw = qRadiansToDegrees(qAtan2(m_cameraDirection.z(), m_cameraDirection.x())) - 90.0;
-    // }
-    // m_pitch = qRadiansToDegrees(qAsin(m_cameraDirection.y()));
-
-    // // 确保 pitch 在约束范围内
-    // if (m_isPitchConstrained)
-    // {
-    //     if (m_pitch > 89.0f)
-    //         m_pitch = 89.0f;
-    //     else if (m_pitch < -89.0f)
-    //         m_pitch = -89.0f;
-    // }
-
+    std::pair<float, float> pair = calculatePitchAndYaw(m_cameraPos);
+    float pitch = pair.first;
+    float yaw = pair.second;
+    m_pitch = pitch;
+    m_yaw = yaw;
+    m_fov = 45;
+    qDebug() << "See_origin Yaw:" << yaw;
+    qDebug() << "See_origin Pitch:" << pitch;
+    calculateCameraDirection();
+    qDebug() << "See_origin m_cameraDirection:" << m_cameraDirection;
     // 更新视图矩阵
+    m_cameraDirection = -m_cameraPos;
     calculateViewMatrix();
-
+    if (camera_params_spinbox)
+    {
+        QVector3D camera_params = QVector3D(getYaw(), getPitch(), getFov());
+        camera_params_spinbox->setValue(camera_params);
+    }
     // 打印参数以便调试
     // printParameters();
 
@@ -316,6 +308,9 @@ QWidget *CameraUtil::create_camera_panel(QWidget *parent)
     layout->setSpacing(1);
     QLabel *camera_Label = new QLabel("相机设置:", parent);
     layout->addWidget(camera_Label);
+    QPushButton *camera_see_origin = new QPushButton("看向原点:", parent);
+    layout->addWidget(camera_see_origin);
+    connect(camera_see_origin, &QPushButton::clicked, this, &CameraUtil::See_origin);
     {
         QStringList position_label = {"X", "Y", "Z"};
         QStringList direction_label = {"X", "Y", "Z"};
@@ -408,11 +403,23 @@ void CameraUtil::onParamsChanged()
     setFov(fov);
     QVector3D camera_params = QVector3D(yaw, pitch, fov);
     calculateCameraDirection();
-    // qDebug( ) << "current camera_params  is " << camera_params;
+    qDebug() << "current camera_params  is " << camera_params;
     if (Manager::get_instance()->mainWindow->ui->openGLWidget != nullptr)
     {
         Manager::get_instance()->mainWindow->ui->openGLWidget->update();
     }
+}
+
+std::pair<float, float> CameraUtil::calculatePitchAndYaw(const QVector3D &cameraPosition)
+{
+    // 计算相机位置向原点的向量
+    QVector3D direction = {-cameraPosition.x(), -cameraPosition.y(), -cameraPosition.z()};
+    direction = direction.normalized();
+    // 计算pitch角度（绕x轴的旋转）
+    float pitch = std::asin(direction.y());
+    // 计算yaw角度（绕y轴的旋转）
+    float yaw = std::atan2(direction.x(), direction.z());
+    return {pitch, yaw};
 }
 
 void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
@@ -524,13 +531,14 @@ void CameraUtil::handleTimerEvent(QTimerEvent *event)
     // 重置摄像机
     if (m_pressedKeys.contains(m_keyMap[RESET]))
     {
-        // qDebug( ) << "Camera reset";
+        qDebug() << "Camera reset";
         move_position_enabled = false;
         this->reset();
     }
     if (m_pressedKeys.contains(m_keyMap[SEE]))
     {
-        // qDebug() << "Camera See_origin";
+        qDebug() << "Camera See_origin";
+        m_cameraPos = QVector3D(8, 8, 8);
         this->See_origin();
     }
     if (camera_position_spinbox)
@@ -549,7 +557,9 @@ void CameraUtil::calculateCameraDirection()
 {
     m_cameraDirection = QVector3D(cos(m_yaw) * cos(m_pitch), sin(m_pitch), sin(m_yaw) * cos(m_pitch));
     m_cameraDirection.normalize();
-    // qDebug( ) << "m_cameraDirection is " << m_cameraDirection;
+    QVector3D camera_params = QVector3D(m_yaw, m_pitch, m_fov);
+    qDebug() << "1 current camera_params  is " << camera_params;
+    qDebug() << "2 m_cameraDirection is " << m_cameraDirection;
 }
 
 /*!

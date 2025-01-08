@@ -35,7 +35,7 @@ void Manager::setGLwidget(GLWidget *newWidget)
     // 检查 newWidget 是否具有 initialized 信号
     const QMetaObject *metaObj = newWidget->metaObject();
     int signalIndex = metaObj->indexOfSignal("initialized()");
-    qDebug() << "signalIndex is" << signalIndex;
+    // qDebug() << "signalIndex is" << signalIndex;
 
     if (signalIndex >= 0)
     {
@@ -82,9 +82,9 @@ void Manager::setupSurfaceFormat(int samples)
 }
 void Manager::UpdateCameraDockWidget(QWidget *camera_widget)
 {
-    qDebug() << "start UpdateCameraDockWidget";
-    qDebug() << "dw_camera address:" << static_cast<void *>(mainWindow->ui->dw_camera);
-    qDebug() << "camera_widget address:" << static_cast<void *>(mainWindow->ui->camera_widget);
+    // qDebug() << "start UpdateCameraDockWidget";
+    //  qDebug() << "dw_camera address:" << static_cast<void *>(mainWindow->ui->dw_camera);
+    //  qDebug() << "camera_widget address:" << static_cast<void *>(mainWindow->ui->camera_widget);
     if (mainWindow->ui->dw_camera && mainWindow->ui->camera_widget)
     {
         mainWindow->ui->gridLayout_9->removeWidget(mainWindow->ui->camera_widget);

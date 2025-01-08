@@ -18,9 +18,9 @@ GLWidget::GLWidget(QWidget *parent)
 
 GLWidget::~GLWidget()
 {
-    qDebug() << "~GLWidget() start";
+    // qDebug() << "~GLWidget() start";
     delete m_labelFps;
-    qDebug() << "~GLWidget() end";
+    // qDebug() << "~GLWidget() end";
 }
 
 void GLWidget::applyDrawMode()

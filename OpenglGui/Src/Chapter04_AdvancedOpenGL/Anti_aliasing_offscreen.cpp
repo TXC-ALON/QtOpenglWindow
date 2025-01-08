@@ -11,19 +11,19 @@ Anti_aliasing_offscreen::Anti_aliasing_offscreen(QWidget *parent)
 }
 Anti_aliasing_offscreen::~Anti_aliasing_offscreen()
 {
-    qDebug() << "~Anti_aliasing_offscreen start";
+    // qDebug() << "~Anti_aliasing_offscreen start";
     makeCurrent();
     cubeVAO.destroy();
     cubeVBO.destroy();
     quadVAO.destroy();
     quadVBO.destroy();
     doneCurrent();
-    qDebug() << "~Anti_aliasing_offscreen end";
+    // qDebug() << "~Anti_aliasing_offscreen end";
 }
 
 void Anti_aliasing_offscreen::initializeGL()
 {
-    qDebug() << "Anti_aliasing_offscreen initializeGL start";
+    // qDebug() << "Anti_aliasing_offscreen initializeGL start";
 
     if (!context())
     {
@@ -155,7 +155,7 @@ void Anti_aliasing_offscreen::initializeGL()
 
 void Anti_aliasing_offscreen::resizeGL(int w, int h)
 {
-    qDebug() << "Anti_aliasing_offscreen resizeGL start";
+    // qDebug() << "Anti_aliasing_offscreen resizeGL start";
 
     // 获取当前的设备像素比率
     qreal ratio = devicePixelRatioF();
@@ -171,7 +171,7 @@ void Anti_aliasing_offscreen::resizeGL(int w, int h)
     m_multisampleFBO.reset(new QOpenGLFramebufferObject(w * ratio, h * ratio, format));
     m_intermediateFBO.reset(new QOpenGLFramebufferObject(w * ratio, h * ratio, QOpenGLFramebufferObject::NoAttachment));
 
-    qDebug() << " resizeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
+    // qDebug() << " resizeGL FBO size:" << m_multisampleFBO->size().width() << "x" << m_multisampleFBO->size().height();
 }
 
 void Anti_aliasing_offscreen::paintGL()
@@ -180,6 +180,12 @@ void Anti_aliasing_offscreen::paintGL()
     qreal ratio = devicePixelRatioF(); // 获取设备像素比率
     // qDebug() << "QOpenGLWidget size:" << widgetSize.width() << "x" << widgetSize.height();
     // qDebug() << "QOpenGLWidget physical size:" << widgetSize.width() * ratio << "x" << widgetSize.height() * ratio;
+    // 检查 OpenGL 错误
+    GLenum error = glGetError();
+    if (error != GL_NO_ERROR)
+    {
+        qDebug() << "OpenGL Error before rendering:" << error;
+    }
     //  1. Render to multisample FBO
     m_multisampleFBO->bind();
     glViewport(0, 0, m_multisampleFBO->size().width(), m_multisampleFBO->size().height()); // Set viewport to match FBO size
@@ -187,8 +193,17 @@ void Anti_aliasing_offscreen::paintGL()
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
+    // 检查 OpenGL 错误
+    error = glGetError();
+    if (error != GL_NO_ERROR)
+    {
+        qDebug() << "OpenGL Error after clearing buffers:" << error;
+    }
     m_shader->bind();
+    if (!m_shader->isLinked())
+    {
+        qDebug() << "Shader program is not linked!";
+    }
     m_model.setToIdentity();
     m_model.rotate(-45, QVector3D(1, 1, 0));
     m_projection.setToIdentity();
@@ -199,20 +214,45 @@ void Anti_aliasing_offscreen::paintGL()
 
     cubeVAO.bind();
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
+    cubeVAO.release();
+    // 检查 OpenGL 错误
+    error = glGetError();
+    if (error != GL_NO_ERROR)
+    {
+        qDebug() << "OpenGL Error after drawing:" << error;
+    }
 
+    // 检查 OpenGL 错误
+    error = glGetError();
+    if (error != GL_NO_ERROR)
+    {
+        qDebug() << "OpenGL Error after release:" << error;
+    }
     // Blit the multisampled FBO to the default framebuffer (screen)
     GLuint defaultFBO = QOpenGLContext::currentContext()->defaultFramebufferObject();
     glBindFramebuffer(GL_READ_FRAMEBUFFER, m_multisampleFBO->handle());
+
+    GLenum status = glCheckFramebufferStatus(GL_READ_FRAMEBUFFER);
+    if (status != GL_FRAMEBUFFER_COMPLETE)
+    {
+        qDebug() << "Read FBO is not complete: " << status;
+    }
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, defaultFBO);
-
-    // Ensure the viewport matches the widget size before blitting
-    // Ensure the viewport matches the widget's physical size before blitting
+    if (status != GL_FRAMEBUFFER_COMPLETE)
+    {
+        qDebug() << "Draw FBO is not complete: " << status;
+    }
     glViewport(0, 0, widgetSize.width() * ratio, widgetSize.height() * ratio);
-
     glBlitFramebuffer(
         0, 0, m_multisampleFBO->size().width(), m_multisampleFBO->size().height(),
         0, 0, widgetSize.width() * ratio, widgetSize.height() * ratio,
         GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    error = glGetError();
+    if (error != GL_NO_ERROR)
+    {
+        qDebug() << "OpenGL Error after blitting:" << error;
+    }
+    m_multisampleFBO->release();
 }
 
 bool Anti_aliasing_offscreen::event(QEvent *e)

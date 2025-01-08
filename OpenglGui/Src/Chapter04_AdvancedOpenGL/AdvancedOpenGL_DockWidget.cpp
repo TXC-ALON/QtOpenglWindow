@@ -87,7 +87,7 @@ void AdvancedOpenGL_DockWidget::pb_Stencil_testing_clicked()
     std::cout << "pb_Stencil_testing_clicked" << std::endl;
     pStencil_testing = new Stencil_testing(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pStencil_testing);
-    // refresh_tool_control(pStencil_testing);
+    refresh_tool_control(pStencil_testing);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Blending_discard_clicked()

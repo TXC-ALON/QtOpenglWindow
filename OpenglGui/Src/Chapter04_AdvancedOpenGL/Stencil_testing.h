@@ -4,6 +4,7 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "SliderWithLabel.h"
 class Stencil_testing : public GLWidget
 {
     Q_OBJECT
@@ -21,8 +22,12 @@ public:
     QWidget *createControlPanel() override;
 signals:
     void initialized();
+public slots:
+    void onSliderValueChanged();
 
 private:
+    double border_weight = 0.1;
+    SliderWithLabel *border_weight_slider = nullptr;
     QOpenGLVertexArrayObject m_cubeVAO, m_planeVAO;
     QOpenGLBuffer m_cubeVBO, m_planeVBO;
 

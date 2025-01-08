@@ -225,8 +225,7 @@ void Stencil_testing::paintGL()
     glStencilMask(0x00);
     glDisable(GL_DEPTH_TEST); // 禁用了深度测试，让放大的箱子，即边框，不会被地板所覆盖
     m_singleColorShader.bind();
-    float scale = 1.1;
-    // cubes
+    float scale = 1.0 + border_weight; // cubes
     m_texture[0]->bind();
     m_singleColorShader.setUniformValue("texture1", 0);
     m_model.setToIdentity();
@@ -259,5 +258,27 @@ bool Stencil_testing::event(QEvent *e)
 
 QWidget *Stencil_testing::createControlPanel()
 {
-    return nullptr;
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    QLabel *light_postion_Label = new QLabel("模板混合参数:\n", this);
+    layout->addWidget(light_postion_Label);
+
+    QString text = "边框粗细:";
+    double default_value = {border_weight};
+    double steps = {0.01};
+    std::vector<double> range = {{0.01, 5}};
+    border_weight_slider = new SliderWithLabel(text, range[0], range[1], steps, default_value, this);
+    QSize hintSize = border_weight_slider->sizeHint();
+    border_weight_slider->setMinimumSize(hintSize);
+    layout->addWidget(border_weight_slider);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    connect(border_weight_slider, SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+    return panel;
+}
+
+void Stencil_testing::onSliderValueChanged()
+{
+    border_weight = border_weight_slider->getValue();
+    update();
 }

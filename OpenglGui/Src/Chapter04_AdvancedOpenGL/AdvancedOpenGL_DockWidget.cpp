@@ -79,7 +79,7 @@ void AdvancedOpenGL_DockWidget::pb_Depth_testng_clicked()
     std::cout << "pb_Depth_testng_clicked" << std::endl;
     pDepth_testng = new Depth_testng(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pDepth_testng);
-    // refresh_tool_control(pDepth_testng);
+    refresh_tool_control(pDepth_testng);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Stencil_testing_clicked()

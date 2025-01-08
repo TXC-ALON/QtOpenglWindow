@@ -95,6 +95,7 @@
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.frag</file>
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.vert</file>
         <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing_view.frag</file>
+        <file>Resources/shaders/04_Advanced/01_Depth_testing/depth_testing_view_color.frag</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_testing.frag</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_testing.vert</file>
         <file>Resources/shaders/04_Advanced/02_Stencil_testing/stencil_single_color.frag</file>

@@ -19,9 +19,10 @@ protected:
 
 public:
     QWidget *createControlPanel() override;
+    void onSwitchShader_slot(QAbstractButton *button);
 signals:
     void initialized();
-
+signals:
 private:
     QOpenGLVertexArrayObject m_cubeVAO, m_planeVAO;
     QOpenGLBuffer m_cubeVBO, m_planeVBO;

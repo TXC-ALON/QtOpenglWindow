@@ -1,6 +1,6 @@
 
 #include "Depth_testng.h"
-
+#include <QButtonGroup>
 Depth_testng::Depth_testng(QWidget *parent)
     : GLWidget(parent),
       m_cubeVBO(QOpenGLBuffer::VertexBuffer),
@@ -8,11 +8,11 @@ Depth_testng::Depth_testng(QWidget *parent)
       m_depthViewEnabled(false),
       m_camera(this)
 {
-    auto button = QMessageBox::question(nullptr, "question", "enable depth view ?", QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
-    if (button == QMessageBox::Yes)
-    {
-        m_depthViewEnabled = true;
-    }
+    // auto button = QMessageBox::question(nullptr, "question", "enable depth view ?", QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+    // if (button == QMessageBox::Yes)
+    // {
+    //     m_depthViewEnabled = true;
+    // }
 }
 
 Depth_testng::~Depth_testng()
@@ -214,5 +214,68 @@ bool Depth_testng::event(QEvent *e)
 
 QWidget *Depth_testng::createControlPanel()
 {
-    return nullptr;
+    QWidget *controlPanel = new QWidget(this);
+    QVBoxLayout *layout = new QVBoxLayout(controlPanel);
+    controlPanel->setLayout(layout);
+    QButtonGroup *radioGroup = new QButtonGroup(this);
+    QStringList text;
+    text << "默认"
+         << "深度测试View"
+         << "深度测试View彩色版";
+    for (int i = 0; i < text.size(); ++i)
+    {
+        QRadioButton *radio = new QRadioButton(text[i], controlPanel);
+        radio->setStyleSheet("QRadioButton {color : black;}");
+        radio->setProperty("id", i); // 设置每个按钮的 id 属性
+        radioGroup->addButton(radio, i);
+        layout->addWidget(radio); // 将按钮添加到布局中
+    }
+    radioGroup->button(0)->setChecked(true);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    connect(radioGroup, &QButtonGroup::buttonClicked, this, &Depth_testng::onSwitchShader_slot);
+
+    return controlPanel;
+}
+
+void Depth_testng::onSwitchShader_slot(QAbstractButton *button)
+{
+    int id = button->property("id").toInt();
+    qDebug() << "current onSwitchShader_slot id is" << id;
+    m_program.removeAllShaders();
+    QString fragShaderPath;
+    if (id == 1)
+    {
+        fragShaderPath = ":/Resources/shaders/04_Advanced/01_Depth_testing/depth_testing_view.frag";
+    }
+    else if (id == 2)
+    {
+        fragShaderPath = ":/Resources/shaders/04_Advanced/01_Depth_testing/depth_testing_view_color.frag";
+    }
+    else
+    {
+        fragShaderPath = ":/Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.frag";
+    }
+    bool result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/04_Advanced/01_Depth_testing/depth_testing.vert");
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, fragShaderPath);
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    result = m_program.link();
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    update(); // 更新渲染
 }

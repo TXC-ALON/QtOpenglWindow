@@ -242,3 +242,67 @@ bool Blending_discard::event(QEvent *e)
     m_camera.handle(e);
     return QWidget::event(e);
 }
+
+QWidget *Blending_discard::createControlPanel()
+{
+
+    QWidget *controlPanel = new QWidget(this);
+    QVBoxLayout *layout = new QVBoxLayout(controlPanel);
+    controlPanel->setLayout(layout);
+    QButtonGroup *radioGroup = new QButtonGroup(this);
+    QStringList text;
+    text << "混合剔除"
+         << "混合不剔除";
+    for (int i = 0; i < text.size(); ++i)
+    {
+        QRadioButton *radio = new QRadioButton(text[i], controlPanel);
+        radio->setStyleSheet("QRadioButton {color : black;}");
+        radio->setProperty("id", i); // 设置每个按钮的 id 属性
+        radioGroup->addButton(radio, i);
+        layout->addWidget(radio); // 将按钮添加到布局中
+    }
+    radioGroup->button(0)->setChecked(true);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    connect(radioGroup, &QButtonGroup::buttonClicked, this, &Blending_discard::onSwitchShader_slot);
+
+    return controlPanel;
+}
+
+void Blending_discard::onSwitchShader_slot(QAbstractButton *button)
+{
+    int id = button->property("id").toInt();
+    qDebug() << "current onSwitchShader_slot id is" << id;
+    m_program.removeAllShaders();
+    QString fragShaderPath;
+    if (id == 1)
+    {
+        fragShaderPath = ":/Resources/shaders/04_Advanced/03_Blending/blending_sort.frag";
+    }
+    else
+    {
+        fragShaderPath = ":/Resources/shaders/04_Advanced/03_Blending/blending_discard.frag";
+    }
+    bool result = m_program.addShaderFromSourceFile(QOpenGLShader::Vertex, ":/Resources/shaders/04_Advanced/03_Blending/blending_discard.vert");
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    result = m_program.addShaderFromSourceFile(QOpenGLShader::Fragment, fragShaderPath);
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    result = m_program.link();
+    if (!result)
+    {
+        qDebug() << m_program.log();
+        return;
+    }
+
+    update(); // 更新渲染
+}

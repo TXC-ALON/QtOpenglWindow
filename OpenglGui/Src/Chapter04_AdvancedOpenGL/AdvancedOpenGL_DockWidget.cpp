@@ -95,7 +95,7 @@ void AdvancedOpenGL_DockWidget::pb_Blending_discard_clicked()
     std::cout << "pb_Blending_discard_clicked" << std::endl;
     pBlending_discard = new Blending_discard(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pBlending_discard);
-    // refresh_tool_control(pBlending_discard);
+    refresh_tool_control(pBlending_discard);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Blending_sort_clicked()

@@ -18,6 +18,8 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
+    QWidget *createControlPanel() override;
+    void onSwitchShader_slot(QAbstractButton *button);
 signals:
     void initialized();
 

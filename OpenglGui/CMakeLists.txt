@@ -235,7 +235,8 @@ SET(UTILS_FILES
         Src/MyUtils/SliderWithLabel.cpp
         Src/MyUtils/PositionSpinbox.h
         Src/MyUtils/PositionSpinbox.cpp
-        
+        Src/MyUtils/PositionSpinbox_New.h
+        Src/MyUtils/PositionSpinbox_New.cpp
         Src/MyUtils/Light.h
         Src/MyUtils/Light.cpp
 

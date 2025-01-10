@@ -18,7 +18,9 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
+    void onSwitchSort_slot(QAbstractButton *button);
+    bool use_sort = true;
 signals:
     void initialized();
 

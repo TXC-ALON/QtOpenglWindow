@@ -103,7 +103,7 @@ void AdvancedOpenGL_DockWidget::pb_Blending_sort_clicked()
     std::cout << "pb_Blending_sort_clicked" << std::endl;
     pBlending_sort = new Blending_sort(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pBlending_sort);
-    // refresh_tool_control(pBlending_sort);
+    refresh_tool_control(pBlending_sort);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Face_culling_clicked()

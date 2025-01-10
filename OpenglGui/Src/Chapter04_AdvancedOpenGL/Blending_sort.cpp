@@ -226,9 +226,22 @@ void Blending_sort::paintGL()
     m_transparentVAO.bind();
     m_texture[2]->bind();
     // sort distance from far to near
-    auto cameraPos = m_camera.getCameraPos();
-    std::sort(m_windowPos.begin(), m_windowPos.end(), [&](QVector3D &a, QVector3D &b)
-              { return a.distanceToPoint(cameraPos) > b.distanceToPoint(cameraPos); });
+    if (use_sort)
+    {
+        auto cameraPos = m_camera.getCameraPos();
+        std::sort(m_windowPos.begin(), m_windowPos.end(), [&](QVector3D &a, QVector3D &b)
+                  { return a.distanceToPoint(cameraPos) > b.distanceToPoint(cameraPos); });
+    }
+    else
+    {
+        m_windowPos = {
+            QVector3D(-1.5, 0.0, -0.48),
+            QVector3D(1.5, 0.0, 0.51),
+            QVector3D(0.0, 0.0, 0.7),
+            QVector3D(-0.3, 0.0, -2.3),
+            QVector3D(0.5, 0.0, -0.6)};
+    }
+
     for (int i = 0; i < m_windowPos.size(); ++i)
     {
         m_model.setToIdentity();
@@ -247,4 +260,44 @@ bool Blending_sort::event(QEvent *e)
 {
     m_camera.handle(e);
     return QWidget::event(e);
+}
+
+QWidget *Blending_sort::createControlPanel()
+{
+    QWidget *controlPanel = new QWidget(this);
+    QVBoxLayout *layout = new QVBoxLayout(controlPanel);
+    controlPanel->setLayout(layout);
+    QButtonGroup *radioGroup = new QButtonGroup(this);
+    QStringList text;
+    text << "混合排序"
+         << "混合不排序";
+    for (int i = 0; i < text.size(); ++i)
+    {
+        QRadioButton *radio = new QRadioButton(text[i], controlPanel);
+        radio->setStyleSheet("QRadioButton {color : black;}");
+        radio->setProperty("id", i); // 设置每个按钮的 id 属性
+        radioGroup->addButton(radio, i);
+        layout->addWidget(radio); // 将按钮添加到布局中
+    }
+    radioGroup->button(0)->setChecked(true);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    connect(radioGroup, &QButtonGroup::buttonClicked, this, &Blending_sort::onSwitchSort_slot);
+
+    return controlPanel;
+}
+
+void Blending_sort::onSwitchSort_slot(QAbstractButton *button)
+{
+    int id = button->property("id").toInt();
+    qDebug() << "current onSwitchShader_slot id is" << id;
+    if (id == 1)
+    {
+        use_sort = false;
+    }
+    else
+    {
+        use_sort = true;
+    }
+    update();
 }

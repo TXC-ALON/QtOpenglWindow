@@ -341,9 +341,11 @@ void CameraUtil::onParamsChanged()
     {
         return;
     }
-    double m_yaw_angle = camera_params_spinbox->getValueByIndex(0);
-    double m_pitch_angle = camera_params_spinbox->getValueByIndex(1);
-    double m_fov = camera_params_spinbox->getValueByIndex(2);
+    m_yaw_angle = camera_params_spinbox->getValueByIndex(0);
+    m_pitch_angle = camera_params_spinbox->getValueByIndex(1);
+    // qDebug() << "onParamsChanged m_yaw_angle is " << m_yaw_angle;
+    // qDebug() << "onParamsChanged m_pitch_angle is " << m_pitch_angle;
+    m_fov = camera_params_spinbox->getValueByIndex(2);
     m_yaw = qDegreesToRadians(m_yaw_angle);
     m_pitch = qDegreesToRadians(m_pitch_angle);
     calculateCameraDirection();
@@ -391,6 +393,8 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
     if (m_isMouseMoveDisabled)
         return;
     // 更新欧拉角
+    // qDebug() << "handleMouseMoveEvent m_yaw_angle is " << m_yaw_angle;
+    // qDebug() << "handleMouseMoveEvent m_pitch_angle is " << m_pitch_angle;
 
     m_yaw_angle += offsetX;
     m_pitch_angle += offsetY;

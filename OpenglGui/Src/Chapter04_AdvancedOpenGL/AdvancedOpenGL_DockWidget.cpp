@@ -119,7 +119,7 @@ void AdvancedOpenGL_DockWidget::pb_Frame_buffers_clicked()
     std::cout << "pb_Frame_buffers_clicked" << std::endl;
     pFrame_buffers = new Frame_buffers(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pFrame_buffers);
-    // refresh_tool_control(pFrame_buffers);
+    refresh_tool_control(pFrame_buffers);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Frame_buffers_exercise1_clicked()

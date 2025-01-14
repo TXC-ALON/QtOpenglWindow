@@ -1,9 +1,9 @@
-
 #pragma once
 #include "glWidget.h"
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "SliderWithLabel.h"
 class Frame_buffers : public GLWidget
 {
     Q_OBJECT
@@ -18,10 +18,12 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
+
 public:
     void handlePostProcessingChange(QAbstractButton *button);
-
+public slots:
+    void onSliderValueChanged();
 signals:
     void initialized();
 
@@ -44,7 +46,12 @@ private:
     QMatrix4x4 m_projection;
 
     CameraUtil m_camera;
-
+    bool m_isPixelMode = false;
     bool m_isLineMode;
     int m_postProcessingId;
+
+    // 新增像素化相关的成员变量
+    float m_buf_scale;
+    qreal device_ratio;
+    SliderWithLabel *pixel_weight_slider = nullptr;
 };

@@ -7,8 +7,10 @@ Frame_buffers::Frame_buffers(QWidget *parent)
       m_planeVBO(QOpenGLBuffer::VertexBuffer),
       m_camera(this),
       m_isLineMode(false),
-      m_postProcessingId(0)
+      m_postProcessingId(0),
+      m_buf_scale(6.0f) // 初始化像素化比例
 {
+    device_ratio = devicePixelRatioF();
     QCheckBox *cBoxLine = new QCheckBox("draw as wireframe", this);
     cBoxLine->setStyleSheet("QCheckBox{color:white}");
     connect(cBoxLine, &QCheckBox::clicked, this, &Frame_buffers::handleLineMode);
@@ -32,10 +34,45 @@ Frame_buffers::Frame_buffers(QWidget *parent)
     radioGroup->button(0)->setChecked(true);
     connect(radioGroup, &QButtonGroup::buttonClicked, this, &Frame_buffers::handlePostProcessingChange);
 }
+QWidget *Frame_buffers::createControlPanel()
+{
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    QCheckBox *cb_pixelMode = new QCheckBox("像素化", this);
+
+    QString text = "像素化程度:";
+    double default_value = {m_buf_scale};
+    double steps = {1};
+    std::vector<double> range = {{0, 50}};
+    pixel_weight_slider = new SliderWithLabel(text, range[0], range[1], steps, default_value, this);
+    QSize hintSize = pixel_weight_slider->sizeHint();
+    pixel_weight_slider->setMinimumSize(hintSize);
+
+    layout->addWidget(cb_pixelMode);
+    layout->addWidget(pixel_weight_slider);
+    pixel_weight_slider->setEnabled(false);
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    connect(cb_pixelMode, &QCheckBox::stateChanged, this, [this, cb_pixelMode](int state)
+            { this->m_isPixelMode = (state == Qt::Checked); 
+            update(); 
+            pixel_weight_slider->setEnabled(m_isPixelMode); });
+    connect(pixel_weight_slider, SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+    return panel;
+}
+
+void Frame_buffers::onSliderValueChanged()
+{
+    m_buf_scale = pixel_weight_slider->getValue();
+    update();
+}
+
 void Frame_buffers::handlePostProcessingChange(QAbstractButton *button)
 {
     int id = button->property("id").toInt();
+
     m_postProcessingId = id;
+
     qDebug() << "current m_postProcessingId is" << m_postProcessingId;
     update();
 }
@@ -231,7 +268,11 @@ void Frame_buffers::initializeGL()
 
 void Frame_buffers::resizeGL(int w, int h)
 {
-    glViewport(0, 0, w, h);
+    // qDebug() << "Frame_buffers::resizeGL w:" << w << ",h:" << h;
+    qreal ratio = devicePixelRatioF();
+    // qDebug() << " resizeGL ratio:" << ratio;
+    //   调整视口大小，使用逻辑尺寸乘以设备像素比率得到物理像素尺寸
+    glViewport(0, 0, w * device_ratio, h * device_ratio);
     m_FBO.reset(new QOpenGLFramebufferObject(w, h, QOpenGLFramebufferObject::CombinedDepthStencil));
 }
 
@@ -248,19 +289,43 @@ void Frame_buffers::paintGL()
     {
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
+    int buf_width = static_cast<int>(std::floor(width() / m_buf_scale));
+    int buf_height = static_cast<int>(std::floor(height() / m_buf_scale));
+    // 保存原始视口大小
+    if (m_isPixelMode)
+    {
+        // 绑定颜色纹理
+        glBindTexture(GL_TEXTURE_2D, m_FBO->texture());
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, buf_width, buf_height, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        // 缩小视口
+        glViewport(0, 0, buf_width * device_ratio, buf_height * device_ratio);
+    }
+    else
+    {
+        glBindTexture(GL_TEXTURE_2D, m_FBO->texture());
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width(), height(), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glViewport(0, 0, width() * device_ratio, height() * device_ratio);
+    }
+    // glViewport(0, 0, width( ), height( ));
 
-    // bind to framebuffer and draw scene as we normally would to color texture
+    // 绑定帧缓冲
     m_FBO->bind();
-    glEnable(GL_DEPTH_TEST); // enable depth testing (is disabled for rendering screen-space quad)
+    glEnable(GL_DEPTH_TEST);
 
-    // make sure we clear the framebuffer's content
+    // 清除帧缓冲
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     m_shader.bind();
+
     // MVP
     m_projection.setToIdentity();
     m_projection.perspective(m_camera.getFov(), 1.0 * width() / height(), 0.1, 100.0);
+    // m_projection.perspective(m_camera.getFov(), double(buf_width) / buf_height, 0.1, 100.0); // 比例是一样的
     m_shader.setUniformValue("projection", m_projection);
     m_shader.setUniformValue("view", m_camera.getViewMatrix());
 
@@ -289,7 +354,8 @@ void Frame_buffers::paintGL()
     m_texture[1]->release();
     m_shader.release();
 
-    // now bind back to default framebuffer and draw a quad plane with the attached framebuffer color texture
+    glViewport(0, 0, device_ratio * width(), device_ratio * height());
+    // 释放帧缓冲
     m_FBO->release();
     glDisable(GL_DEPTH_TEST); // disable depth test so screen-space quad isn't discarded due to depth test.
     // clear all relevant buffers

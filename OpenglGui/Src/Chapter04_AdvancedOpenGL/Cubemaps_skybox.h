@@ -31,6 +31,8 @@ private:
     std::unique_ptr<ShaderUtil> m_shader;
     std::unique_ptr<ShaderUtil> m_skyboxShader;
 
+    std::unique_ptr<CubemapTextureUtil> m_cubeCubeTexture;
+
     std::unique_ptr<CubemapTextureUtil> m_cubemapTexture;
     QOpenGLTexture m_cubeTexture;
 

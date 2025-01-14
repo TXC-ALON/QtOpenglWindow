@@ -1,11 +1,12 @@
+
 #version 330 core
+#extension GL_NV_shadow_samplers_cube : enable
+
 out vec4 FragColor;
-
-in vec2 TexCoords;
-
-uniform sampler2D texture1;
+in vec3 TexCoords; 
+uniform samplerCube cubemapTexture;
 
 void main()
 {
-    FragColor = texture(texture1, TexCoords);
+    FragColor = textureCube(cubemapTexture, TexCoords);
 }

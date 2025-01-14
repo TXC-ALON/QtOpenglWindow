@@ -13,6 +13,7 @@ Cubemaps_skybox::~Cubemaps_skybox()
 {
     makeCurrent();
 
+    m_cubeCubeTexture->destroy();
     m_cubemapTexture->destroy();
     m_cubeTexture.destroy();
 
@@ -148,7 +149,17 @@ void Cubemaps_skybox::initializeGL()
     }
     // texture
     {
-        m_cubeTexture.setData(QImage(":/Resources/textures/container.jpg"));
+        // m_cubeTexture.setData(QImage(":/Resources/textures/container.jpg"));
+
+        m_cubeCubeTexture = std::make_unique<CubemapTextureUtil>(":/Resources/textures/dice/1.png",
+                                                                 ":/Resources/textures/dice/3.png",
+                                                                 ":/Resources/textures/dice/2.png",
+                                                                 ":/Resources/textures/dice/6.png",
+                                                                 ":/Resources/textures/dice/4.png",
+                                                                 ":/Resources/textures/dice/5.png");
+        m_cubeCubeTexture->setWrapMode(QOpenGLTexture::ClampToEdge);
+        m_cubeCubeTexture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
+        m_cubeCubeTexture->setMagnificationFilter(QOpenGLTexture::LinearMipMapLinear);
 
         m_cubemapTexture = std::make_unique<CubemapTextureUtil>(":/Resources/textures/skybox/right.jpg",
                                                                 ":/Resources/textures/skybox/top.jpg",
@@ -164,7 +175,7 @@ void Cubemaps_skybox::initializeGL()
 
     // shader configuration
     m_shader->bind();
-    m_shader->setUniformValue("texture1", 0);
+    m_shader->setUniformValue("cubemapTexture", 0);
     m_skyboxShader->bind();
     m_skyboxShader->setUniformValue("skybox", 0);
     // 相机类初始化
@@ -192,8 +203,9 @@ void Cubemaps_skybox::paintGL()
     m_shader->setUniformValue("model", m_model);
     // cubes
     m_cubeVAO.bind();
-    m_cubeTexture.bind();
+    m_cubeCubeTexture->bind();
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
+    m_cubeCubeTexture->release();
     m_cubeVAO.release();
 
     // draw skybox as last
@@ -213,7 +225,7 @@ void Cubemaps_skybox::paintGL()
 
     glDepthFunc(GL_LESS);
 
-    m_cubeTexture.release();
+    // m_cubeTexture.release();
     m_cubemapTexture->release();
     m_skyboxShader->release();
 }

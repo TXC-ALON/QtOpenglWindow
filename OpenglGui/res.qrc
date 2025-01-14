@@ -20,6 +20,15 @@
         <file>Resources/textures/skybox/bottom.jpg</file>
         <file>Resources/textures/skybox/back.jpg</file>
 
+        <file>Resources/textures/dice/1.png</file>
+        <file>Resources/textures/dice/2.png</file>
+        <file>Resources/textures/dice/3.png</file>
+        <file>Resources/textures/dice/4.png</file>
+        <file>Resources/textures/dice/5.png</file>
+        <file>Resources/textures/dice/6.png</file>
+
+
+
         <file>Resources/objects/nanosuit/nanosuit.obj</file>
 
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.frag</file>

@@ -291,7 +291,7 @@ QWidget *CameraUtil::create_camera_panel(QWidget *parent)
         QStringList params_label = {"yaw", "pitch", "fov"};
         std::vector<double> params_default_value = {m_yaw_angle, m_pitch_angle, m_fov};
         std::vector<double> params_steps = {0.5, 0.5, 0.5};
-        std::vector<std::vector<double>> params_range = {{-180, 180}, {-89.5, 89.5}, {1, 100}};
+        std::vector<std::vector<double>> params_range = {{-360, 360}, {-360, 360}, {1, 180}}; // fov范围超过180会画面翻转
         camera_params_spinbox = new PositionSpinbox_New(params_name, params_label, params_default_value, params_steps, params_range, camera_panel);
         layout->addWidget(camera_position_spinbox);
         layout->addWidget(camera_params_spinbox);
@@ -410,14 +410,14 @@ void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
             m_pitch_angle = -89.5;
         }
     }
-    if (m_yaw_angle > 180)
-    {
-        m_yaw_angle = 180;
-    }
-    else if (m_yaw_angle < -180)
-    {
-        m_yaw_angle = -180;
-    }
+    // if (m_yaw_angle > 180)
+    // {
+    //     m_yaw_angle = 180;
+    // }
+    // else if (m_yaw_angle < -180)
+    // {
+    //     m_yaw_angle = -180;
+    // }
     m_yaw = qDegreesToRadians(m_yaw_angle);
     m_pitch = qDegreesToRadians(m_pitch_angle);
 

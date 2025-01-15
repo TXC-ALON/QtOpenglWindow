@@ -7,7 +7,8 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
     {
         default_value = minimum; // 如果默认值不在范围内，设置为最小值
     }
-    int sliderMax = static_cast<int>((maximum - minimum) / step);
+    int sliderMax = static_cast<int>(std::round((maximum - minimum) / step));
+
     label = new QLabel(label_name, this);
     label->setMinimumSize(QSize(80, 25)); // 设置最小尺寸
     slider = new QSlider(Qt::Horizontal, this);
@@ -23,9 +24,9 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
 
     slider->setRange(0, sliderMax);
     slider->setSingleStep(1); // 设置步长为1，因为我们将值转换为整数倍的step
-
+    slider->setPageStep(1);
     // 设置滑块的初始位置
-    int initialSliderValue = static_cast<int>((default_value - minimum) / step);
+    int initialSliderValue = static_cast<int>(std::round((default_value - minimum) / step));
     slider->setValue(initialSliderValue);
 
     label_slider_value->setText(QString::number(getValue(), 'f', 2));
@@ -47,6 +48,7 @@ bool SliderWithLabel::setValue(double value)
         // return false;
     }
     int sliderValue = static_cast<int>((value - minimum) / step);
+
     // 只有当滑块的值实际改变时，才触发信号
     if (slider->value() != sliderValue)
     {

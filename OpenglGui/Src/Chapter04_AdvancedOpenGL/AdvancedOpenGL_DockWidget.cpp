@@ -143,7 +143,7 @@ void AdvancedOpenGL_DockWidget::pb_Cubemaps_environment_mapping_clicked()
     std::cout << "pb_Cubemaps_environment_mapping_clicked" << std::endl;
     pCubemaps_environment_mapping = new Cubemaps_environment_mapping(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pCubemaps_environment_mapping);
-    // refresh_tool_control(pCubemaps_environment_mapping);
+    refresh_tool_control(pCubemaps_environment_mapping);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Advanced_GLSL_clicked()

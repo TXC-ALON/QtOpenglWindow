@@ -7,7 +7,7 @@ in vec3 Position;
 uniform bool isRefract;
 uniform vec3 cameraPos;
 uniform samplerCube skybox;
-
+uniform float Refract_Radio;
 void main()
 {
     // 观察方向
@@ -15,7 +15,7 @@ void main()
     // 反射 or 折射
     vec3 R;
     if (isRefract) {
-        R = refract(I, normalize(Normal), 1.00 / 1.52);
+        R = refract(I, normalize(Normal), 1.00 / Refract_Radio);
     } else {
         R = reflect(I, normalize(Normal));
     }

@@ -20,7 +20,10 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
+public slots:
+    void onSliderValueChanged();
+
 public:
     void handlePostProcessingChange(QAbstractButton *button);
 signals:
@@ -44,4 +47,6 @@ private:
     CameraUtil m_camera;
 
     bool m_isRefract;
+    float m_Refract_Radio = 1.52;
+    SliderWithLabel *refract_radio_slider = nullptr;
 };

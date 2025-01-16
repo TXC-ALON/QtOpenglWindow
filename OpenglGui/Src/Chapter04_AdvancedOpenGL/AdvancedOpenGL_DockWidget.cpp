@@ -175,7 +175,7 @@ void AdvancedOpenGL_DockWidget::pb_Geometry_Shader_normals_clicked()
     std::cout << "pb_Geometry_Shader_normals_clicked" << std::endl;
     pGeometry_Shader_normals = new Geometry_Shader_normals(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pGeometry_Shader_normals);
-    // refresh_tool_control(pGeometry_Shader_normals);
+    refresh_tool_control(pGeometry_Shader_normals);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Instancing_quads_clicked()

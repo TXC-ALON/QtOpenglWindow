@@ -20,7 +20,9 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
+public slots:
+    void onSliderValueChanged();
 signals:
     void initialized();
 
@@ -30,7 +32,15 @@ private:
 private:
     std::unique_ptr<ShaderUtil> m_shader;
     std::unique_ptr<ShaderUtil> m_normalShader;
+    std::unique_ptr<ShaderUtil> m_middle_normal_Shader;
+    std::unique_ptr<ShaderUtil> m_wire_Shader;
+
     std::unique_ptr<ModelUtil> m_model;
 
+    bool m_normal = true;
+    bool m_middle_normal = false;
+    bool m_wire = false;
+    float m_Radio = 0.0001;
+    SliderWithLabel *radio_slider = nullptr;
     CameraUtil m_camera;
 };

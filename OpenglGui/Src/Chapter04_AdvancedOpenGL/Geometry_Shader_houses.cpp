@@ -42,6 +42,7 @@ void Geometry_Shader_houses::initializeGL()
     {
         // set up vertex data (and buffer(s)) and configure vertex attributes
         GLfloat points[] = {
+            // position   //color
             -0.5f, 0.5f, 1.0f, 0.0f, 0.0f, // top-left
             0.5f, 0.5f, 0.0f, 1.0f, 0.0f,  // top-right
             0.5f, -0.5f, 0.0f, 0.0f, 1.0f, // bottom-right

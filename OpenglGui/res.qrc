@@ -138,6 +138,14 @@
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.frag</file>
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.vert</file>
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/normal_visualization.geom</file>   
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/middle_normal_visualization.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/middle_normal_visualization.vert</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/middle_normal_visualization.geom</file>           
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.frag</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.vert</file>
+        <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.geom</file>   
+
+
         <file>Resources/shaders/04_Advanced/08_Instances/instancing.frag</file>   
         <file>Resources/shaders/04_Advanced/08_Instances/instancing.vert</file>     
         <file>Resources/shaders/04_Advanced/08_Instances/asteroids.frag</file>   

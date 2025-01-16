@@ -1,7 +1,7 @@
 #include "SliderWithLabel.h"
 
-SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value, QWidget *parent, int _sliderIndex)
-    : QWidget(parent), titlename(label_name), minimum(minimum), maximum(maximum), step(step), default_value(_default_value), sliderIndex(_sliderIndex)
+SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value, QWidget *parent, int _sliderIndex, int _postfix)
+    : QWidget(parent), titlename(label_name), minimum(minimum), maximum(maximum), step(step), default_value(_default_value), sliderIndex(_sliderIndex), postfix(_postfix)
 {
     if (default_value < minimum || default_value > maximum)
     {
@@ -29,7 +29,7 @@ SliderWithLabel::SliderWithLabel(QString label_name, double minimum, double maxi
     int initialSliderValue = static_cast<int>(std::round((default_value - minimum) / step));
     slider->setValue(initialSliderValue);
 
-    label_slider_value->setText(QString::number(getValue(), 'f', 2));
+    label_slider_value->setText(QString::number(getValue(), 'f', postfix));
     this->adjustSize();
     connect(slider, SIGNAL(valueChanged(int)), this, SLOT(onSliderValueChanged(int)));
 }
@@ -53,7 +53,7 @@ bool SliderWithLabel::setValue(double value)
     if (slider->value() != sliderValue)
     {
         slider->setValue(sliderValue); // 这将触发 valueChanged 信号
-        label_slider_value->setText(QString::number(value, 'f', 2));
+        label_slider_value->setText(QString::number(value, 'f', postfix));
         return true;
     }
     return false;
@@ -81,7 +81,7 @@ void SliderWithLabel::disable()
 
 void SliderWithLabel::onSliderValueChanged(int value)
 {
-    label_slider_value->setText(QString::number(getValue(), 'f', 2));
+    label_slider_value->setText(QString::number(getValue(), 'f', postfix));
     // qDebug() << sliderIndex << " onSliderValueChanged " << titlename << " value is" << getValue();
     emit slider_valueChanged(sliderIndex);
 }

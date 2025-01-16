@@ -13,7 +13,7 @@ class SliderWithLabel : public QWidget
 
 public:
     // 构造函数声明
-    explicit SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value = 0.0, QWidget *parent = nullptr, int _sliderIndex = -1);
+    explicit SliderWithLabel(QString label_name, double minimum, double maximum, double step, double _default_value = 0.0, QWidget *parent = nullptr, int _sliderIndex = -1, int _postfix = 2);
 
     // 获取滑块的值
     double getValue() const;
@@ -39,6 +39,7 @@ private:
     double maximum;
     double step;
     double default_value;
+    int postfix = 2;
     bool isEnabled;
 };
 

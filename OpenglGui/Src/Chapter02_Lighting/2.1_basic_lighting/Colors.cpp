@@ -132,9 +132,9 @@ void Colors::initializeGL()
     }
     // 相机类初始化
     m_camera.init();
-    m_camera.setCameraPos({3.7, 2.0, -1.6});
-    m_camera.setYaw(-91.78);
-    m_camera.setPitch(-0.37);
+    m_camera.setCameraPos({1.6, 1.3, 5});
+    m_camera.setYawAngle(-105);
+    m_camera.setPitchAngle(-4.5);
 }
 
 void Colors::resizeGL(int w, int h)

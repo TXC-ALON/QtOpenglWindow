@@ -169,8 +169,8 @@ void BasicLightingSpecular::initializeGL()
     // 相机类初始化
     m_camera.init();
     m_camera.setCameraPos({0.0, 0.0, 10.0});
-    //    m_camera.setYaw(-91.78);
-    //    m_camera.setPitch(-0.37);
+    //    m_camera.setYawAngle(-91.78);
+    //    m_camera.setPitchAngle(-0.37);
 }
 
 void BasicLightingSpecular::resizeGL(int w, int h)

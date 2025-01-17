@@ -207,9 +207,43 @@ SET(SRC
         Src/Chapter04_AdvancedOpenGL/Anti_aliasing_offscreen.h
         Src/Chapter04_AdvancedOpenGL/Anti_aliasing_offscreen.cpp
 
+        #第五章 高级光照
+        Src/Chapter05_AdvancedLighting/AdvancedLighting_DockWidget.h
+        Src/Chapter05_AdvancedLighting/AdvancedLighting_DockWidget.cpp
+        Src/Chapter05_AdvancedLighting/Advanced_lighting.h
+        Src/Chapter05_AdvancedLighting/Advanced_lighting.cpp
+        Src/Chapter05_AdvancedLighting/Gamma_correction.h
+        Src/Chapter05_AdvancedLighting/Gamma_correction.cpp
+        Src/Chapter05_AdvancedLighting/Shadow_mapping_depth.h
+        Src/Chapter05_AdvancedLighting/Shadow_mapping_depth.cpp
+        Src/Chapter05_AdvancedLighting/Shadow_mapping_base.h
+        Src/Chapter05_AdvancedLighting/Shadow_mapping_base.cpp
+        Src/Chapter05_AdvancedLighting/Shadow_mapping.h
+        Src/Chapter05_AdvancedLighting/Shadow_mapping.cpp
+        Src/Chapter05_AdvancedLighting/Point_shadows.h
+        Src/Chapter05_AdvancedLighting/Point_shadows.cpp
+        Src/Chapter05_AdvancedLighting/Point_shadows_soft.h
+        Src/Chapter05_AdvancedLighting/Point_shadows_soft.cpp
+        Src/Chapter05_AdvancedLighting/Normal_mapping.h
+        Src/Chapter05_AdvancedLighting/Normal_mapping.cpp
+        Src/Chapter05_AdvancedLighting/Parallax_mapping.h
+        Src/Chapter05_AdvancedLighting/Parallax_mapping.cpp
+        Src/Chapter05_AdvancedLighting/Steep_parallax_mapping.h
+        Src/Chapter05_AdvancedLighting/Steep_parallax_mapping.cpp
+        Src/Chapter05_AdvancedLighting/Parallax_occlusion_mapping.h
+        Src/Chapter05_AdvancedLighting/Parallax_occlusion_mapping.cpp
+        Src/Chapter05_AdvancedLighting/HDR.h
+        Src/Chapter05_AdvancedLighting/HDR.cpp
+        Src/Chapter05_AdvancedLighting/Bloom.h
+        Src/Chapter05_AdvancedLighting/Bloom.cpp
+        Src/Chapter05_AdvancedLighting/Deferred_shading.h
+        Src/Chapter05_AdvancedLighting/Deferred_shading.cpp
+        Src/Chapter05_AdvancedLighting/Deferred_shading_volumes.h
+        Src/Chapter05_AdvancedLighting/Deferred_shading_volumes.cpp
+        Src/Chapter05_AdvancedLighting/SSAO.h
+        Src/Chapter05_AdvancedLighting/SSAO.cpp
 
         
-
         )
 SET(UI_FILES
         Src/mainwindow.ui

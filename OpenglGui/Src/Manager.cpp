@@ -20,7 +20,7 @@ void Manager::onInitialized()
     GLWidget *oldWidget = mainWindow->ui->openGLWidget;
     if (oldWidget != nullptr)
     {
-        mainWindow->ui->gridLayout_3->removeWidget(oldWidget);
+        mainWindow->ui->gridLayout_main->removeWidget(oldWidget);
         oldWidget->hide(); // 隐藏旧的 widget
     }
 }
@@ -44,7 +44,7 @@ void Manager::setGLwidget(GLWidget *newWidget)
         connect(newWidget, SIGNAL(initialized()), this, SLOT(onInitialized()));
         newWidget->setMinimumSize(QSize(800, 600));
         mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+        mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
         delete oldWidget;
         // mainWindow->ui->openGLWidget->hide( );
         // todo 设置这个不知为何会崩溃,后续研究一下
@@ -54,20 +54,20 @@ void Manager::setGLwidget(GLWidget *newWidget)
     }
     else
     {
-        mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+        mainWindow->ui->gridLayout_main->removeWidget(mainWindow->ui->openGLWidget);
         delete mainWindow->ui->openGLWidget;
         mainWindow->ui->openGLWidget = nullptr;
         newWidget->setMinimumSize(QSize(800, 600));
         mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+        mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
     }
 
-    // mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+    // mainWindow->ui->gridLayout_main->removeWidget(mainWindow->ui->openGLWidget);
     // delete mainWindow->ui->openGLWidget;
     // mainWindow->ui->openGLWidget = nullptr;
     // newWidget->setMinimumSize(QSize(800, 600));
     // mainWindow->ui->openGLWidget = newWidget;
-    // mainWindow->ui->gridLayout_3->addWidget(mainWindow->ui->openGLWidget, 2, 0, 1, 1);
+    // mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
 }
 
 void Manager::setupSurfaceFormat(int samples)
@@ -104,7 +104,7 @@ void Manager::ClearGL()
 
     if (mainWindow->ui->openGLWidget)
     {
-        mainWindow->ui->gridLayout_3->removeWidget(mainWindow->ui->openGLWidget);
+        mainWindow->ui->gridLayout_main->removeWidget(mainWindow->ui->openGLWidget);
         delete mainWindow->ui->openGLWidget;
         mainWindow->ui->openGLWidget = nullptr;
     }
@@ -194,6 +194,12 @@ void Manager::load_advancedOpenGL_dockwidget()
 {
     qDebug() << "load_advancedOpenGL_dockwidget";
     addDockWidgetToLayout(pAdvancedOpenGL_DockWidget);
+}
+
+void Manager::load_advancedLighting_dockwidget()
+{
+    qDebug() << "load_advancedLighting_dockwidget";
+    addDockWidgetToLayout(pAdvancedLighting_DockWidget);
 }
 
 // --OpenglWidget

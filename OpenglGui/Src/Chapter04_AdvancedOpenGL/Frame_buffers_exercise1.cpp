@@ -151,26 +151,16 @@ void Frame_buffers_exercise1::initializeGL()
             -5.0f, -0.5f, -5.0f, 0.0f, 2.0f,
             5.0f, -0.5f, -5.0f, 2.0f, 2.0f};
 
-        GLfloat quadVertices1[] = {// vertex attributes for a quad that fills the entire screen in Normalized Device Coordinates.
-                                   // positions   // texCoords
-                                   0.5f, 1.0f, 0.0f, 1.0f,
-                                   0.5f, 0.5f, 0.0f, 0.0f,
-                                   1.0f, 0.5f, 1.0f, 0.0f,
+        GLfloat quadVertices[] = {// vertex attributes for a quad that fills the entire screen in Normalized Device Coordinates.
+                                  // positions   // texCoords
+                                  0.5f, 1.0f, 0.0f, 1.0f,
+                                  0.5f, 0.6f, 0.0f, 0.0f,
+                                  1.0f, 0.6f, 1.0f, 0.0f,
 
-                                   0.5f, 1.0f, 0.0f, 1.0f,
-                                   1.0f, 0.5f, 1.0f, 0.0f,
-                                   1.0f, 1.0f, 1.0f, 1.0f};
-        // 镜子的纹理应该翻转才对
-        GLfloat quadVertices[] = {
-            // positions   // texCoords
-            0.5f, 1.0f, 1.0f, 1.0f, // 右上
-            0.5f, 0.5f, 1.0f, 0.0f, // 右下
-            1.0f, 0.5f, 0.0f, 0.0f, // 左下
+                                  0.5f, 1.0f, 0.0f, 1.0f,
+                                  1.0f, 0.6f, 1.0f, 0.0f,
+                                  1.0f, 1.0f, 1.0f, 1.0f};
 
-            0.5f, 1.0f, 1.0f, 1.0f, // 右上
-            1.0f, 0.5f, 0.0f, 0.0f, // 左下
-            1.0f, 1.0f, 0.0f, 1.0f  // 左上
-        };
         m_cubeVAO.create();
         m_cubeVAO.bind();
         m_cubeVBO.create();
@@ -269,20 +259,13 @@ void Frame_buffers_exercise1::paintGL()
 
     m_shader.bind();
     // MVP
-    // float pitch = m_camera.getPitch();
-    // m_camera.setPitch(pitch + 3.1415926);
-    // m_camera.setPitchConstrained(false);
-    // auto view = m_camera.getViewMatrix();
-
-    // m_camera.setPitch(pitch);
-    // m_camera.setPitchConstrained(true);
-
-    float yaw = m_camera.getYaw();
-    m_camera.setYaw(yaw + 3.1415926);
+    float pitch = m_camera.getPitch();
+    m_camera.setPitchAngle(pitch + 180.0f);
+    m_camera.setPitchConstrained(false);
     auto view = m_camera.getViewMatrix();
 
-    m_camera.setYaw(yaw);
-
+    m_camera.setPitchAngle(pitch);
+    m_camera.setPitchConstrained(true);
     m_projection.setToIdentity();
     m_projection.perspective(m_camera.getFov(), 1.0 * width() / height(), 0.1, 100.0);
     m_shader.setUniformValue("projection", m_projection);

@@ -53,9 +53,12 @@ public:
     // 偏航角
     float getYaw();
     void setYaw(float value);
+    void setYawAngle(float angle);
+
     // 俯视角
     float getPitch();
     void setPitch(float value);
+    void setPitchAngle(float angle);
     void setPitchConstrained(bool flag);
     // fov
     float getFov() const;

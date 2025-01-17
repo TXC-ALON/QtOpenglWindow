@@ -56,7 +56,7 @@ void BasicLightingDiffuse::initializeGL()
         {
             qDebug() << m_lightShader.log();
         }
-        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.frag");
+        result = m_lightShader.addShaderFromSourceFile(QOpenGLShader::Fragment, ":/Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting_disffuse.frag");
         if (!result)
         {
             qDebug() << m_lightShader.log();
@@ -156,9 +156,8 @@ void BasicLightingDiffuse::initializeGL()
     }
     // 相机类初始化
     m_camera.init();
-    m_camera.setCameraPos({3.7, 2.0, -1.6});
-    m_camera.setYaw(-91.78);
-    m_camera.setPitch(-0.37);
+
+    m_camera.setCameraPos({0, 0, 3});
 }
 
 void BasicLightingDiffuse::resizeGL(int w, int h)
@@ -199,7 +198,6 @@ void BasicLightingDiffuse::paintGL()
     model.translate(m_lightPos);
     model.scale(0.2);
     m_lightCubeShader.setUniformValue("model", model);
-
     QOpenGLVertexArrayObject::Binder vaoBinder1(&m_lightCubeVAO);
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
 

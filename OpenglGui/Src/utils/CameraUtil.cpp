@@ -206,6 +206,13 @@ void CameraUtil::setYaw(float value)
     update_params();
 }
 
+void CameraUtil::setYawAngle(float angle)
+{
+    m_yaw = qDegreesToRadians(angle);
+    calculateCameraDirection();
+    update_params();
+}
+
 float CameraUtil::getPitch()
 {
     m_pitch_angle = camera_params_spinbox->getValueByIndex(1);
@@ -216,6 +223,13 @@ float CameraUtil::getPitch()
 void CameraUtil::setPitch(float value)
 {
     m_pitch = value;
+    calculateCameraDirection();
+    update_params();
+}
+
+void CameraUtil::setPitchAngle(float angle)
+{
+    m_pitch = qDegreesToRadians(angle);
     calculateCameraDirection();
     update_params();
 }
@@ -383,6 +397,8 @@ std::pair<float, float> CameraUtil::calculatePitchAndYaw(const QVector3D &camera
 
 void CameraUtil::handleMouseMoveEvent(QMouseEvent *event)
 {
+    // qDebug( ) << "handleMouseMoveEvent:: x=" << event->x( ) << "y = " << event->y( );
+
     float offsetX = event->x() - m_lastMousePos.x();
     float offsetY = m_lastMousePos.y() - event->y(); // 注意坐标方向
     offsetX *= m_sensitivity;

@@ -260,11 +260,11 @@ void Frame_buffers_exercise1::paintGL()
     m_shader.bind();
     // MVP
     float pitch = m_camera.getPitch();
-    m_camera.setPitch(pitch + 180.0f);
+    m_camera.setPitchAngle(pitch + 180.0f);
     m_camera.setPitchConstrained(false);
     auto view = m_camera.getViewMatrix();
 
-    m_camera.setPitch(pitch);
+    m_camera.setPitchAngle(pitch);
     m_camera.setPitchConstrained(true);
     m_projection.setToIdentity();
     m_projection.perspective(m_camera.getFov(), 1.0 * width() / height(), 0.1, 100.0);

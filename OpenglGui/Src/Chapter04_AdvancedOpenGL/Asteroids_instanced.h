@@ -20,12 +20,15 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
 signals:
     void initialized();
+private slots:
+    void onSliderValueChanged();
 
 private:
     void handleLoggedMessage(const QOpenGLDebugMessage &debugMessage);
+    void updateModelMatrices(int planet_num, float radius, float offset);
 
 private:
     QOpenGLBuffer m_VBO;
@@ -56,5 +59,9 @@ private:
     };
     std::vector<mat4> m_modelMatrices;
 
+    std::vector<SliderWithLabel *> m_sliders;
+    int planet_num = 100000;
+    float radius = 150;
+    float offset = 25;
     CameraUtil m_camera;
 };

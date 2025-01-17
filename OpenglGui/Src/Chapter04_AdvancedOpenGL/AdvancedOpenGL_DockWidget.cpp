@@ -199,7 +199,7 @@ void AdvancedOpenGL_DockWidget::pb_Asteroids_instanced_clicked()
     std::cout << "pb_Asteroids_instanced_clicked" << std::endl;
     pAsteroids_instanced = new Asteroids_instanced(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pAsteroids_instanced);
-    // refresh_tool_control(pAsteroids_instanced);
+    refresh_tool_control(pAsteroids_instanced);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Anti_Aliasing_msaa_clicked()

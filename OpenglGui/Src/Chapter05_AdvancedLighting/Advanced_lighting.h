@@ -4,6 +4,9 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include "OpenGLUniformbufferObject.h"
+#include "SliderWithLabel.h"
 class Advanced_lighting : public GLWidget
 {
     Q_OBJECT
@@ -19,9 +22,24 @@ protected:
 
 public:
     QWidget *createControlPanel() override;
+private slots:
+    void onSliderValueChanged();
 signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    QOpenGLVertexArrayObject m_planeVAO;
+    QOpenGLBuffer m_planeVBO;
+
+    std::unique_ptr<ShaderUtil> m_shader;
+
+    std::unique_ptr<QOpenGLTexture> m_texture;
+
+    CameraUtil m_camera;
+
+    std::vector<SliderWithLabel *> m_sliders;
+    bool m_Blinn = false;
+    float m_AmbientStrength = 0.1;
+    float m_SpecularStrength = 0.5;
+    float m_SpecularShininess = 100;
 };

@@ -12,6 +12,8 @@
         <file>Resources/textures/marble.jpg</file>
         <file>Resources/textures/grass.png</file>
         <file>Resources/textures/window.png</file>
+        <file>Resources/textures/wood.png</file>
+
 
         <file>Resources/textures/skybox/right.jpg</file>
         <file>Resources/textures/skybox/top.jpg</file>
@@ -27,9 +29,6 @@
         <file>Resources/textures/dice/5.png</file>
         <file>Resources/textures/dice/6.png</file>
 
-
-
-        <file>Resources/objects/nanosuit/nanosuit.obj</file>
 
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle.frag</file>
         <file>Resources/shaders/01_Bird/02_hellotriangle/hello_triangle1.frag</file>
@@ -58,7 +57,6 @@
         <file>Resources/shaders/01_Bird/08_review/origin.vert</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.frag</file>
         <file>Resources/shaders/01_Bird/08_review/review_axes.vert</file>
-
 
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting.frag</file>
         <file>Resources/shaders/02_Lighting/01_Basic_Lighting/basic_lighting_disffuse.frag</file>
@@ -145,8 +143,6 @@
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.frag</file>
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.vert</file>
         <file>Resources/shaders/04_Advanced/07_Geometry_shader/wire_visualization.geom</file>   
-
-
         <file>Resources/shaders/04_Advanced/08_Instances/instancing.frag</file>   
         <file>Resources/shaders/04_Advanced/08_Instances/instancing.vert</file>     
         <file>Resources/shaders/04_Advanced/08_Instances/asteroids.frag</file>   
@@ -160,6 +156,12 @@
         <file>Resources/shaders/04_Advanced/09_Anti_aliasing/aa_post.frag</file>   
         <file>Resources/shaders/04_Advanced/09_Anti_aliasing/aa_post.vert</file>        
         <file>Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.frag</file>   
-        <file>Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.vert</file>  
+        <file>Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.vert</file> 
+
+        <file>Resources/shaders/05_Advanced_Lighting/01_advanced_lighting/advanced_lighting.vert</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/01_advanced_lighting/advanced_lighting.frag</file> 
+
+
+
     </qresource>
 </RCC>

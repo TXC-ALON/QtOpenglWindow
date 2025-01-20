@@ -4,6 +4,8 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include "SliderWithLabel.h"
 class Gamma_correction : public GLWidget
 {
     Q_OBJECT
@@ -21,7 +23,27 @@ public:
     QWidget *createControlPanel() override;
 signals:
     void initialized();
+private slots:
+    void onSliderValueChanged();
 
 private:
-    // 这里将添加成员变量和方法
+    QOpenGLVertexArrayObject m_planeVAO;
+    QOpenGLBuffer m_planeVBO;
+
+    std::unique_ptr<ShaderUtil> m_shader;
+    QImage m_originalImage;
+    std::unique_ptr<QOpenGLTexture> m_texture;
+    std::unique_ptr<QOpenGLTexture> m_texture_gamma_fixed;
+
+    std::vector<QVector3D> m_pointLightColors;
+    std::vector<QVector3D> m_pointLightPositions;
+
+    CameraUtil m_camera;
+    bool m_gamma = false;
+
+    std::vector<SliderWithLabel *> m_sliders;
+    float gamma_value = 2.2;
+
+    QImage gammaCorrection(const QImage &image, float gamma);
+    std::unique_ptr<QOpenGLTexture> loadTexture(const QImage &image, bool gammaCorrection, float gammaValue = 2.2f);
 };

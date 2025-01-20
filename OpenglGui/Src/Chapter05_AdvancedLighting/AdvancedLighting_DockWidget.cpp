@@ -83,7 +83,7 @@ void AdvancedLighting_DockWidget::pb_Gamma_correction_clicked()
     std::cout << "pb_Gamma_correction_clicked" << std::endl;
     pGamma_correction = new Gamma_correction(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pGamma_correction);
-    // refresh_tool_control(pGamma_correction);
+    refresh_tool_control(pGamma_correction);
 }
 
 void AdvancedLighting_DockWidget::pb_Shadow_mapping_depth_clicked()

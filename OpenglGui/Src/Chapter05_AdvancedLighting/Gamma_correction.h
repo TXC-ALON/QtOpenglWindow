@@ -40,10 +40,13 @@ private:
 
     CameraUtil m_camera;
     bool m_gamma = false;
+    bool m_gamma_srgb = false;
+    bool m_gamma_srgb_fix = false;
 
     std::vector<SliderWithLabel *> m_sliders;
     float gamma_value = 2.2;
 
     QImage gammaCorrection(const QImage &image, float gamma);
-    std::unique_ptr<QOpenGLTexture> loadTexture(const QImage &image, bool gammaCorrection, float gammaValue = 2.2f);
+    std::unique_ptr<QOpenGLTexture> loadTexture(const QImage &image, float gammaValue = 2.2f);
+    std::unique_ptr<QOpenGLTexture> loadTexture_SRB(const QImage &image);
 };

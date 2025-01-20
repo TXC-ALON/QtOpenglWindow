@@ -14,6 +14,9 @@ uniform vec3 lightColors[4];
 uniform vec3 viewPos;
 uniform bool gamma;
 uniform float gamma_value;
+uniform bool gamma_srgb;
+uniform bool gamma_srgb_fix;
+
 vec3 BlinnPhong(vec3 normal, vec3 fragPos, vec3 lightPos, vec3 lightColor)
 {
     // diffuse
@@ -44,7 +47,7 @@ void main()
 {           
     float gammas = 2.2;
     vec3 color;
-    if(gamma){
+    if(gamma && gamma_srgb&&gamma_srgb_fix){
         color = pow(texture(floorTexture, fs_in.TexCoords).rgb, vec3(gammas));//不加上这个就会双倍伽马校正
     }else{
         color = texture(floorTexture, fs_in.TexCoords).rgb;

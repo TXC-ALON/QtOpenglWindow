@@ -59,7 +59,7 @@ void Gamma_correction::initializeGL()
     {
         m_originalImage = QImage(":/Resources/textures/wood.png").mirrored();
         m_texture = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/wood.png").mirrored());
-        m_texture_gamma_fixed = loadTexture(m_originalImage, 1, gamma_value);
+        m_texture_gamma_fixed = loadTexture(m_originalImage, gamma_value);
         m_shader->bind();
         m_shader->setUniformValue("texture1", 0);
     }
@@ -103,12 +103,21 @@ void Gamma_correction::paintGL()
     m_shader->setUniformValueArray("lightColors", &m_pointLightColors[0], 4);
     m_shader->setUniformValue("gamma", m_gamma);
     m_shader->setUniformValue("gamma_value", gamma_value);
+    m_shader->setUniformValue("gamma_srgb", m_gamma_srgb);
+    m_shader->setUniformValue("gamma_srgb_fix", m_gamma_srgb_fix);
 
     // floor
     m_planeVAO.bind();
     if (m_gamma)
     {
-        m_texture_gamma_fixed = loadTexture(m_originalImage, 1, gamma_value);
+        if (!m_gamma_srgb)
+        {
+            m_texture_gamma_fixed = loadTexture(m_originalImage, gamma_value);
+        }
+        else
+        {
+            m_texture_gamma_fixed = loadTexture_SRB(m_originalImage);
+        }
         m_texture_gamma_fixed->bind();
         glDrawArrays(GL_TRIANGLES, 0, 6);
         m_texture_gamma_fixed->release();
@@ -133,9 +142,16 @@ QWidget *Gamma_correction::createControlPanel()
 {
     QWidget *panel = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(panel);
-    QCheckBox *cb_gamma = new QCheckBox("Blinn", this);
-    cb_gamma->setChecked(false); // 设置为选中状态
+    QCheckBox *cb_gamma = new QCheckBox("Gamma", this);
+    cb_gamma->setChecked(false);
     layout->addWidget(cb_gamma);
+    QCheckBox *cb_gamma_srgb = new QCheckBox("Gamma_SRGB", this);
+    cb_gamma_srgb->setChecked(false);
+    layout->addWidget(cb_gamma_srgb);
+
+    QCheckBox *cb_gamma_srgb_fixed = new QCheckBox("Gamma_SRGB_Fixed", this);
+    cb_gamma_srgb_fixed->setChecked(false);
+    layout->addWidget(cb_gamma_srgb_fixed);
 
     QStringList text;
     text << "gamma_value";
@@ -156,7 +172,12 @@ QWidget *Gamma_correction::createControlPanel()
             { this->m_gamma = (state == Qt::Checked);
             m_sliders[0]->setEnabled(m_gamma);
             update(); });
-
+    connect(cb_gamma_srgb, &QCheckBox::stateChanged, this, [this, cb_gamma_srgb](int state)
+            { this->m_gamma_srgb = (state == Qt::Checked);
+            update(); });
+    connect(cb_gamma_srgb_fixed, &QCheckBox::stateChanged, this, [this, cb_gamma_srgb_fixed](int state)
+            { this->m_gamma_srgb_fix = (state == Qt::Checked);
+            update(); });
     return panel;
 }
 void Gamma_correction::onSliderValueChanged()
@@ -187,7 +208,15 @@ QImage Gamma_correction::gammaCorrection(const QImage &image, float gamma)
 }
 
 // 加载纹理并进行伽马校正
-std::unique_ptr<QOpenGLTexture> Gamma_correction::loadTexture(const QImage &_image, bool gammaCorrection, float gammaValue)
+std::unique_ptr<QOpenGLTexture> Gamma_correction::loadTexture(const QImage &_image, float gammaValue)
+{
+    QImage image = _image;
+    image = this->gammaCorrection(image, gammaValue);
+    std::unique_ptr<QOpenGLTexture> texture = std::make_unique<QOpenGLTexture>(image);
+    return texture;
+}
+
+std::unique_ptr<QOpenGLTexture> Gamma_correction::loadTexture_SRB(const QImage &_image)
 {
     QImage image = _image;
     QImage result = image.convertToFormat(QImage::Format_ARGB32);

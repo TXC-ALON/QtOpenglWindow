@@ -20,6 +20,7 @@ vec3 BlinnPhong(vec3 normal, vec3 fragPos, vec3 lightPos, vec3 lightColor)
     vec3 lightDir = normalize(lightPos - fragPos);
     float diff = max(dot(lightDir, normal), 0.0);
     vec3 diffuse = diff * lightColor;
+    
     // specular
     vec3 viewDir = normalize(viewPos - fragPos);
     vec3 reflectDir = reflect(-lightDir, normal);
@@ -27,6 +28,7 @@ vec3 BlinnPhong(vec3 normal, vec3 fragPos, vec3 lightPos, vec3 lightColor)
     vec3 halfwayDir = normalize(lightDir + viewDir);  
     spec = pow(max(dot(normal, halfwayDir), 0.0), 64.0);
     vec3 specular = spec * lightColor;    
+
     // simple attenuation
     float max_distance = 1.5;
     float distance = length(lightPos - fragPos);
@@ -40,7 +42,13 @@ vec3 BlinnPhong(vec3 normal, vec3 fragPos, vec3 lightPos, vec3 lightColor)
 
 void main()
 {           
-    vec3 color = texture(floorTexture, fs_in.TexCoords).rgb;
+    float gammas = 2.2;
+    vec3 color;
+    if(gamma){
+        color = pow(texture(floorTexture, fs_in.TexCoords).rgb, vec3(gammas));//不加上这个就会双倍伽马校正
+    }else{
+        color = texture(floorTexture, fs_in.TexCoords).rgb;
+    }
     vec3 lighting = vec3(0.0);
     for(int i = 0; i < 4; ++i)
         lighting += BlinnPhong(normalize(fs_in.Normal), fs_in.FragPos, lightPositions[i], lightColors[i]);

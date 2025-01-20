@@ -190,10 +190,32 @@ QImage Gamma_correction::gammaCorrection(const QImage &image, float gamma)
 std::unique_ptr<QOpenGLTexture> Gamma_correction::loadTexture(const QImage &_image, bool gammaCorrection, float gammaValue)
 {
     QImage image = _image;
-    if (gammaCorrection)
-    {
-        image = this->gammaCorrection(image, gammaValue);
-    }
+    QImage result = image.convertToFormat(QImage::Format_ARGB32);
     std::unique_ptr<QOpenGLTexture> texture = std::make_unique<QOpenGLTexture>(image);
+    if (!texture->create())
+    {
+        qDebug() << "Failed to create texture";
+        return nullptr;
+    }
+    texture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
+    texture->setMagnificationFilter(QOpenGLTexture::Linear);
+    texture->setWrapMode(QOpenGLTexture::Repeat);
+
+    QOpenGLTexture::PixelFormat dataFormat;
+    QOpenGLTexture::PixelType pixelType;
+    QOpenGLTexture::TextureFormat internalFormat;
+    dataFormat = QOpenGLTexture::BGRA;
+    pixelType = QOpenGLTexture::UInt8;
+    internalFormat = QOpenGLTexture::SRGB8_Alpha8;
+    // 检查纹理的大小和数据指针是否有效
+    if (image.width() > 0 && image.height() > 0 && image.constBits())
+    {
+        texture->setData(image.width(), image.height(), dataFormat, pixelType, image.constBits());
+    }
+    else
+    {
+        qDebug() << "Invalid image data for texture";
+        return nullptr;
+    }
     return texture;
 }

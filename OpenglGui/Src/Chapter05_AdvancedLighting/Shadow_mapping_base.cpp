@@ -36,8 +36,8 @@ void Shadow_mapping_base::initializeGL()
     {
         m_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.vs",
                                                 ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.fs");
-        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.vs",
-                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.fs");
+        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs",
+                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
         debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
                                                       ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
     }
@@ -146,6 +146,24 @@ void Shadow_mapping_base::paintGL()
     m_shader->setUniformValue("lightPos", lightPos);
     m_shader->setUniformValue("lightSpaceMatrix", lightSpaceMatrix);
     woodTexture->bind(0);
+
+    {
+        // 和下面的等同
+        //  glActiveTexture(GL_TEXTURE1);
+        //  glBindTexture(GL_TEXTURE_2D, depthMap->textureId());
+        //  m_shader->setUniformValue("diffuseTexture", 0);
+        //  m_shader->setUniformValue("shadowMap", 1);
+
+        // renderScene(m_shader);
+        // m_shader->release();
+        // // 3. Render Depth map to quad for visual debugging
+        // debugDepthQuad->bind();
+        // debugDepthQuad->setUniformValue("depthMap", 0);
+        // debugDepthQuad->setUniformValue("near_plane", 1.0f);
+        // debugDepthQuad->setUniformValue("far_plane", 7.5f);
+        // glActiveTexture(GL_TEXTURE0);
+        // glBindTexture(GL_TEXTURE_2D, depthMap->textureId());
+    }
     depthMap->bind(1);
     renderScene(m_shader);
     m_shader->release();

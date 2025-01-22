@@ -6,6 +6,7 @@
 #include "Light.h"
 #include "ShaderUtil.h"
 #include <QOpenGLFramebufferObjectFormat>
+#include "PositionSpinbox.h"
 class Shadow_mapping_depth : public GLWidget
 {
     Q_OBJECT
@@ -20,7 +21,7 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    // QWidget *createControlPanel() override;
+    QWidget *createControlPanel() override;
 signals:
     void initialized();
 
@@ -57,4 +58,8 @@ private:
     const unsigned int SHADOW_WIDTH = 1024;
     const unsigned int SHADOW_HEIGHT = 1024;
     qreal ratio;
+
+    // control
+    PositionSpinbox *light_position_spinbox = nullptr;
+    void onPositionChanged();
 };

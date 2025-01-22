@@ -91,7 +91,7 @@ void AdvancedLighting_DockWidget::pb_Shadow_mapping_depth_clicked()
     std::cout << "pb_Shadow_mapping_depth_clicked" << std::endl;
     pShadow_mapping_depth = new Shadow_mapping_depth(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pShadow_mapping_depth);
-    // refresh_tool_control(pShadow_mapping_depth);
+    refresh_tool_control(pShadow_mapping_depth);
 }
 
 void AdvancedLighting_DockWidget::pb_Shadow_mapping_base_clicked()

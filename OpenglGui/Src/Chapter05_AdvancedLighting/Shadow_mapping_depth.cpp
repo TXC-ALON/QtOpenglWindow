@@ -14,53 +14,51 @@ Shadow_mapping_depth::Shadow_mapping_depth(QWidget *parent)
     format.setProfile(QSurfaceFormat::CoreProfile);
     setFormat(format);
 
-    ratio = devicePixelRatioF( );
+    ratio = devicePixelRatioF();
 }
 
-Shadow_mapping_depth::~Shadow_mapping_depth( )
+Shadow_mapping_depth::~Shadow_mapping_depth()
 {
-    makeCurrent( );
+    makeCurrent();
 
-    woodTexture->destroy( );
+    woodTexture->destroy();
     delete depthMap;
-    doneCurrent( );
+    doneCurrent();
 }
 
-void Shadow_mapping_depth::initializeGL( )
+void Shadow_mapping_depth::initializeGL()
 {
-    initializeOpenGLFunctions( );
+    initializeOpenGLFunctions();
 
     // Enable depth testing
     glEnable(GL_DEPTH_TEST);
 
     // shader初始化
     {
-        simpleDepthShader = std::make_unique< ShaderUtil >(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs",
-                                                           ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
-        debugDepthQuad    = std::make_unique< ShaderUtil >(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
-                                                        ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
-        simpleDepthShader->link( );
-        debugDepthQuad->link( );
+        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs",
+                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
+        debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
+                                                      ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
     }
 
     // Load textures
-    woodTexture = std::make_unique< QOpenGLTexture >(QImage(":/Resources/textures/wood.png").mirrored( ));
+    woodTexture = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/wood.png").mirrored());
     // Configure depth map FBO
     depthMap = new QOpenGLTexture(QOpenGLTexture::Target2D);
     depthMap->setSize(SHADOW_WIDTH, SHADOW_HEIGHT);
     depthMap->setFormat(QOpenGLTexture::DepthFormat);
-    depthMap->allocateStorage( );
+    depthMap->allocateStorage();
     depthMap->setMinificationFilter(QOpenGLTexture::Nearest);
     depthMap->setMagnificationFilter(QOpenGLTexture::Nearest);
     depthMap->setWrapMode(QOpenGLTexture::Repeat);
 
-    depthMapFBO = std::make_unique< QOpenGLFramebufferObject >(SHADOW_WIDTH, SHADOW_HEIGHT, QOpenGLFramebufferObject::Depth);
+    depthMapFBO = std::make_unique<QOpenGLFramebufferObject>(SHADOW_WIDTH, SHADOW_HEIGHT, QOpenGLFramebufferObject::Depth);
     depthMapFBO->addColorAttachment(SHADOW_WIDTH, SHADOW_HEIGHT);
-    depthMapFBO->bind( );
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthMap->textureId( ), 0);
+    depthMapFBO->bind();
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthMap->textureId(), 0);
     glDrawBuffer(GL_NONE);
     glReadBuffer(GL_NONE);
-    depthMapFBO->release( );
+    depthMapFBO->release();
 
     // Set up plane VAO and VBO
     float planeVertices[] = {
@@ -71,13 +69,12 @@ void Shadow_mapping_depth::initializeGL( )
 
         25.0f, -0.5f, 25.0f, 0.0f, 1.0f, 0.0f, 25.0f, 0.0f,
         -25.0f, -0.5f, -25.0f, 0.0f, 1.0f, 0.0f, 0.0f, 25.0f,
-        25.0f, -0.5f, -25.0f, 0.0f, 1.0f, 0.0f, 25.0f, 25.0f
-    };
+        25.0f, -0.5f, -25.0f, 0.0f, 1.0f, 0.0f, 25.0f, 25.0f};
 
-    planeVAO.create( );
-    planeVAO.bind( );
-    planeVBO.create( );
-    planeVBO.bind( );
+    planeVAO.create();
+    planeVAO.bind();
+    planeVBO.create();
+    planeVBO.bind();
     planeVBO.allocate(planeVertices, sizeof(planeVertices));
 
     simpleDepthShader->enableAttributeArray(0);
@@ -87,23 +84,23 @@ void Shadow_mapping_depth::initializeGL( )
     simpleDepthShader->enableAttributeArray(2);
     simpleDepthShader->setAttributeBuffer(2, GL_FLOAT, 6 * sizeof(float), 2, 8 * sizeof(float));
 
-    planeVAO.release( );
+    planeVAO.release();
 }
 
 void Shadow_mapping_depth::resizeGL(int w, int h)
 {
-    glViewport(0, 0, w * ratio, h * ratio);
-    depthMapFBO.reset(new QOpenGLFramebufferObject(SHADOW_WIDTH, SHADOW_HEIGHT, QOpenGLFramebufferObject::Depth));
-    // 重新绑定深度纹理到 FBO
-    depthMapFBO->bind( );
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthMap->textureId( ), 0);
-    glDrawBuffer(GL_NONE);
-    glReadBuffer(GL_NONE);
-    depthMapFBO->release( );
-    // glViewport(0, 0, w, h);
+    // glViewport(0, 0, w * ratio, h * ratio);
+    // depthMapFBO.reset(new QOpenGLFramebufferObject(SHADOW_WIDTH, SHADOW_HEIGHT, QOpenGLFramebufferObject::Depth));
+    // // 重新绑定深度纹理到 FBO
+    // depthMapFBO->bind();
+    // glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthMap->textureId(), 0);
+    // glDrawBuffer(GL_NONE);
+    // glReadBuffer(GL_NONE);
+    // depthMapFBO->release();
+    glViewport(0, 0, w, h);
 }
 
-void Shadow_mapping_depth::paintGL( )
+void Shadow_mapping_depth::paintGL()
 {
     // Clear the screen
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
@@ -116,24 +113,24 @@ void Shadow_mapping_depth::paintGL( )
     lightView.lookAt(lightPos, QVector3D(0.0f, 0.0f, 0.0f), QVector3D(0.0f, 1.0f, 0.0f));
     lightSpaceMatrix = lightProjection * lightView;
 
-    depthMapFBO->bind( );
+    depthMapFBO->bind();
     glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT);
     glClear(GL_DEPTH_BUFFER_BIT);
-    simpleDepthShader->bind( );
+    simpleDepthShader->bind();
     simpleDepthShader->setUniformValue("lightSpaceMatrix", lightSpaceMatrix);
     renderScene(simpleDepthShader);
-    depthMapFBO->release( );
+    depthMapFBO->release();
 
     // Render debug quad
-    glViewport(0, 0, width( ) * ratio, height( ) * ratio);
+    glViewport(0, 0, width() * ratio, height() * ratio);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    debugDepthQuad->bind( );
+    debugDepthQuad->bind();
     debugDepthQuad->setUniformValue("depthMap", 0);
     debugDepthQuad->setUniformValue("near_plane", 1.0f);
     debugDepthQuad->setUniformValue("far_plane", 7.5f);
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, depthMap->textureId( ));
-    renderQuad( );
+    glBindTexture(GL_TEXTURE_2D, depthMap->textureId());
+    renderQuad();
 }
 
 bool Shadow_mapping_depth::event(QEvent *e)
@@ -142,39 +139,65 @@ bool Shadow_mapping_depth::event(QEvent *e)
     return QWidget::event(e);
 }
 
-void Shadow_mapping_depth::renderScene(std::unique_ptr< ShaderUtil > &shader)
+QWidget *Shadow_mapping_depth::createControlPanel()
+{
+    QWidget *panel = new QWidget();
+    QVBoxLayout *layout = new QVBoxLayout(panel);
+    {
+        QLabel *light_postion_Label = new QLabel("\n光源位置控制:", this);
+        layout->addWidget(light_postion_Label);
+        light_position_spinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+        layout->addWidget(light_position_spinbox);
+        light_position_spinbox->setValueX(lightPos.x());
+        light_position_spinbox->setValueY(lightPos.y());
+        light_position_spinbox->setValueZ(lightPos.z());
+        connect(light_position_spinbox, &PositionSpinbox::spinbox_valueChanged, this, &Shadow_mapping_depth::onPositionChanged);
+    }
+    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+    layout->addItem(verticalSpacer);
+    return panel;
+}
+void Shadow_mapping_depth::onPositionChanged()
+{
+    double pos_x = light_position_spinbox->getValueX();
+    double pos_y = light_position_spinbox->getValueY();
+    double pos_z = light_position_spinbox->getValueZ();
+    lightPos = QVector3D(pos_x, pos_y, pos_z);
+    update();
+}
+void Shadow_mapping_depth::renderScene(std::unique_ptr<ShaderUtil> &shader)
 {
     // Render floor
     QMatrix4x4 model;
     shader->setUniformValue("model", model);
-    planeVAO.bind( );
+    planeVAO.bind();
     glDrawArrays(GL_TRIANGLES, 0, 6);
-    planeVAO.release( );
+    planeVAO.release();
 
     // Render cubes
-    model.setToIdentity( );
+    model.setToIdentity();
     model.translate(QVector3D(0.0f, 1.5f, 0.0f));
     model.scale(0.5f);
     shader->setUniformValue("model", model);
-    renderCube( );
+    renderCube();
 
-    model.setToIdentity( );
+    model.setToIdentity();
     model.translate(QVector3D(2.0f, 0.0f, 1.0f));
     model.scale(0.5f);
     shader->setUniformValue("model", model);
-    renderCube( );
+    renderCube();
 
-    model.setToIdentity( );
+    model.setToIdentity();
     model.translate(QVector3D(-1.0f, 0.0f, 2.0f));
     model.rotate(60.0f, QVector3D(1.0f, 0.0f, 1.0f));
     model.scale(0.25f);
     shader->setUniformValue("model", model);
-    renderCube( );
+    renderCube();
 }
 
-void Shadow_mapping_depth::renderCube( )
+void Shadow_mapping_depth::renderCube()
 {
-    if (!cubeVAO.isCreated( ))
+    if (!cubeVAO.isCreated())
     {
         float vertices[] = {
             // Back face
@@ -218,13 +241,12 @@ void Shadow_mapping_depth::renderCube( )
             1.0f, 1.0f, -1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f,
             1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
             -1.0f, 1.0f, -1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f,
-            -1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f
-        };
+            -1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f};
 
-        cubeVAO.create( );
-        cubeVAO.bind( );
-        cubeVBO.create( );
-        cubeVBO.bind( );
+        cubeVAO.create();
+        cubeVAO.bind();
+        cubeVBO.create();
+        cubeVBO.bind();
         cubeVBO.allocate(vertices, sizeof(vertices));
 
         simpleDepthShader->enableAttributeArray(0);
@@ -234,30 +256,29 @@ void Shadow_mapping_depth::renderCube( )
         simpleDepthShader->enableAttributeArray(2);
         simpleDepthShader->setAttributeBuffer(2, GL_FLOAT, 6 * sizeof(float), 2, 8 * sizeof(float));
 
-        cubeVAO.release( );
+        cubeVAO.release();
     }
 
-    cubeVAO.bind( );
+    cubeVAO.bind();
     glDrawArrays(GL_TRIANGLES, 0, 36);
-    cubeVAO.release( );
+    cubeVAO.release();
 }
 
-void Shadow_mapping_depth::renderQuad( )
+void Shadow_mapping_depth::renderQuad()
 {
-    if (!quadVAO.isCreated( ))
+    if (!quadVAO.isCreated())
     {
         float quadVertices[] = {
             // positions        // texture Coords
             -1.0f, 1.0f, 0.0f, 0.0f, 1.0f,
             -1.0f, -1.0f, 0.0f, 0.0f, 0.0f,
             1.0f, 1.0f, 0.0f, 1.0f, 1.0f,
-            1.0f, -1.0f, 0.0f, 1.0f, 0.0f
-        };
+            1.0f, -1.0f, 0.0f, 1.0f, 0.0f};
 
-        quadVAO.create( );
-        quadVAO.bind( );
-        quadVBO.create( );
-        quadVBO.bind( );
+        quadVAO.create();
+        quadVAO.bind();
+        quadVBO.create();
+        quadVBO.bind();
         quadVBO.allocate(quadVertices, sizeof(quadVertices));
 
         debugDepthQuad->enableAttributeArray(0);
@@ -265,27 +286,27 @@ void Shadow_mapping_depth::renderQuad( )
         debugDepthQuad->enableAttributeArray(1);
         debugDepthQuad->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 2, 5 * sizeof(float));
 
-        quadVAO.release( );
+        quadVAO.release();
     }
 
-    quadVAO.bind( );
+    quadVAO.bind();
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-    quadVAO.release( );
+    quadVAO.release();
 }
 
 unsigned int Shadow_mapping_depth::loadTexture(const QString &path)
 {
     QImage image(path);
-    if (image.isNull( ))
+    if (image.isNull())
     {
-        qWarning( ) << "Failed to load texture:" << path;
+        qWarning() << "Failed to load texture:" << path;
         return 0;
     }
 
-    QOpenGLTexture *texture = new QOpenGLTexture(image.mirrored( ));
+    QOpenGLTexture *texture = new QOpenGLTexture(image.mirrored());
     texture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
     texture->setMagnificationFilter(QOpenGLTexture::Linear);
     texture->setWrapMode(QOpenGLTexture::Repeat);
 
-    return texture->textureId( );
+    return texture->textureId();
 }

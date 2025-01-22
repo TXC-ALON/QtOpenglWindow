@@ -28,6 +28,8 @@ signals:
 private:
     void renderScene(std::unique_ptr<ShaderUtil> &shader);
     void renderCube();
+    void renderLightCube();
+
     void renderQuad();
     unsigned int loadTexture(const QString &path);
     CameraUtil m_camera;
@@ -36,12 +38,15 @@ private:
     std::unique_ptr<ShaderUtil> m_shader;
     std::unique_ptr<ShaderUtil> simpleDepthShader;
     std::unique_ptr<ShaderUtil> debugDepthQuad;
+    std::unique_ptr<ShaderUtil> light_cube_shader;
 
     // VAOs and VBOs
     QOpenGLVertexArrayObject planeVAO;
     QOpenGLBuffer planeVBO;
     QOpenGLVertexArrayObject cubeVAO;
     QOpenGLBuffer cubeVBO;
+    QOpenGLVertexArrayObject lightcubeVAO;
+    QOpenGLBuffer lightcubeVBO;
     QOpenGLVertexArrayObject quadVAO;
     QOpenGLBuffer quadVBO;
 

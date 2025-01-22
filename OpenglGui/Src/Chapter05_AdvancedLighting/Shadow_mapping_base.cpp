@@ -40,6 +40,8 @@ void Shadow_mapping_base::initializeGL()
                                                          ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
         debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
                                                       ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
+        light_cube_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert",
+                                                         ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag");
     }
     // Shader configuration
     m_shader->bind();
@@ -173,6 +175,8 @@ void Shadow_mapping_base::paintGL()
     debugDepthQuad->setUniformValue("far_plane", 7.5f);
     depthMap->bind(0);
     // renderQuad();
+
+    renderLightCube();
 }
 
 bool Shadow_mapping_base::event(QEvent *e)
@@ -304,6 +308,82 @@ void Shadow_mapping_base::renderCube()
     cubeVAO.bind();
     glDrawArrays(GL_TRIANGLES, 0, 36);
     cubeVAO.release();
+}
+
+void Shadow_mapping_base::renderLightCube()
+{
+    if (!lightcubeVAO.isCreated())
+    {
+        GLfloat vertices[] = {
+            -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            -0.5f, 0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+            -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f,
+
+            -0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            -0.5f, 0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+            -0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
+
+            -0.5f, 0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, 0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, -0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
+            -0.5f, 0.5f, 0.5f, -1.0f, 0.0f, 0.0f,
+
+            0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
+
+            -0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            -0.5f, -0.5f, 0.5f, 0.0f, -1.0f, 0.0f,
+            -0.5f, -0.5f, -0.5f, 0.0f, -1.0f, 0.0f,
+
+            -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            -0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+            -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f};
+
+        lightcubeVAO.create();
+        lightcubeVAO.bind();
+        lightcubeVBO.create();
+        lightcubeVBO.bind();
+        lightcubeVBO.allocate(vertices, sizeof(vertices));
+
+        light_cube_shader->setAttributeBuffer(0, GL_FLOAT, 0, 3, sizeof(GLfloat) * 6);
+        light_cube_shader->enableAttributeArray(0);
+
+        lightcubeVAO.release();
+    }
+    QMatrix4x4 model;
+    model.setToIdentity();
+    model.translate(lightPos);
+    model.scale(0.1);
+    light_cube_shader->bind();
+    QMatrix4x4 projection;
+    projection.perspective(m_camera.getFov(), width() * 1.0 / height(), 0.1f, 100.0f);
+    light_cube_shader->setUniformValue("projection", projection);
+    QMatrix4x4 view = m_camera.getViewMatrix();
+    light_cube_shader->setUniformValue("view", view);
+    light_cube_shader->setUniformValue("model", model);
+
+    lightcubeVAO.bind();
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+    lightcubeVAO.release();
+    light_cube_shader->release();
 }
 
 void Shadow_mapping_base::renderQuad()

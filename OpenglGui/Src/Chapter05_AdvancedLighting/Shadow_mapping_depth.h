@@ -20,7 +20,7 @@ protected:
     virtual bool event(QEvent *e) override;
 
 public:
-    QWidget *createControlPanel() override;
+    // QWidget *createControlPanel() override;
 signals:
     void initialized();
 
@@ -28,20 +28,33 @@ private:
     void renderScene(std::unique_ptr<ShaderUtil> &shader);
     void renderCube();
     void renderQuad();
-    void saveDepthTextureToImage(const QString &filePath);
+    unsigned int loadTexture(const QString &path);
     CameraUtil m_camera;
 
+    // Shaders
     std::unique_ptr<ShaderUtil> simpleDepthShader;
     std::unique_ptr<ShaderUtil> debugDepthQuad;
 
-    QOpenGLVertexArrayObject m_planeVAO, m_cubeVAO, m_quadVAO;
-    QOpenGLBuffer m_planeVBO, m_cubeVBO, m_quadVBO;
+    // VAOs and VBOs
+    QOpenGLVertexArrayObject planeVAO;
+    QOpenGLBuffer planeVBO;
+    QOpenGLVertexArrayObject cubeVAO;
+    QOpenGLBuffer cubeVBO;
+    QOpenGLVertexArrayObject quadVAO;
+    QOpenGLBuffer quadVBO;
 
-    std::unique_ptr<QOpenGLTexture> m_texture;
-    const unsigned int SHADOW_WIDTH = 1024, SHADOW_HEIGHT = 1024;
+    // Textures
+    std::unique_ptr<QOpenGLTexture> woodTexture;
+    QOpenGLTexture *depthMap;
+
+    // FBO
     std::unique_ptr<QOpenGLFramebufferObject> depthMapFBO;
-    GLuint depthMap;
-    QMatrix4x4 lightProjection, lightView, lightSpaceMatrix;
+    // Camera and light
+    QMatrix4x4 lightSpaceMatrix;
     QVector3D lightPos;
+
+    // Constants
+    const unsigned int SHADOW_WIDTH = 1024;
+    const unsigned int SHADOW_HEIGHT = 1024;
     qreal ratio;
 };

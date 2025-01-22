@@ -99,7 +99,7 @@ void AdvancedLighting_DockWidget::pb_Shadow_mapping_base_clicked()
     std::cout << "pb_Shadow_mapping_base_clicked" << std::endl;
     pShadow_mapping_base = new Shadow_mapping_base(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pShadow_mapping_base);
-    // refresh_tool_control(pShadow_mapping_base);
+    refresh_tool_control(pShadow_mapping_base);
 }
 
 void AdvancedLighting_DockWidget::pb_Shadow_mapping_clicked()

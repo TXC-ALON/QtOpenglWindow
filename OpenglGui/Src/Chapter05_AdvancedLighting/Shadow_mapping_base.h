@@ -4,6 +4,9 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include <QOpenGLFramebufferObjectFormat>
+#include "PositionSpinbox.h"
 class Shadow_mapping_base : public GLWidget
 {
     Q_OBJECT
@@ -23,5 +26,41 @@ signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    void renderScene(std::unique_ptr<ShaderUtil> &shader);
+    void renderCube();
+    void renderQuad();
+    unsigned int loadTexture(const QString &path);
+    CameraUtil m_camera;
+
+    // Shaders
+    std::unique_ptr<ShaderUtil> m_shader;
+    std::unique_ptr<ShaderUtil> simpleDepthShader;
+    std::unique_ptr<ShaderUtil> debugDepthQuad;
+
+    // VAOs and VBOs
+    QOpenGLVertexArrayObject planeVAO;
+    QOpenGLBuffer planeVBO;
+    QOpenGLVertexArrayObject cubeVAO;
+    QOpenGLBuffer cubeVBO;
+    QOpenGLVertexArrayObject quadVAO;
+    QOpenGLBuffer quadVBO;
+
+    // Textures
+    std::unique_ptr<QOpenGLTexture> woodTexture;
+    QOpenGLTexture *depthMap;
+
+    // FBO
+    std::unique_ptr<QOpenGLFramebufferObject> depthMapFBO;
+    // Camera and light
+    QMatrix4x4 lightSpaceMatrix;
+    QVector3D lightPos;
+
+    // Constants
+    const unsigned int SHADOW_WIDTH = 1024;
+    const unsigned int SHADOW_HEIGHT = 1024;
+    qreal ratio;
+
+    // control
+    PositionSpinbox *light_position_spinbox = nullptr;
+    void onPositionChanged();
 };

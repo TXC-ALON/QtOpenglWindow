@@ -34,12 +34,12 @@ void Shadow_mapping_base::initializeGL()
 
     // shader初始化
     {
-        m_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_base.vs",
-                                                ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_base.fs");
-        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs",
-                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
-        debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
-                                                      ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
+        m_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_base.vs",
+                                                ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_base.fs");
+        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.vs",
+                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.fs");
+        debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad.vs",
+                                                      ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad_depth.fs");
         light_cube_shader = std::make_unique<ShaderUtil>(":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.vert",
                                                          ":/Resources/shaders/02_Lighting/01_Basic_Lighting/light_cube.frag");
     }

@@ -162,15 +162,19 @@
         <file>Resources/shaders/05_Advanced_Lighting/01_advanced_lighting/advanced_lighting.frag</file> 
         <file>Resources/shaders/05_Advanced_Lighting/02_gamma_correction/gamma_correction.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/02_gamma_correction/gamma_correction.fs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_base.fs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_base.vs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.fs</file> 
-        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping.vs</file> 
-
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad_depth.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_base.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_base.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.gs</file> 
 
     </qresource>
 </RCC>

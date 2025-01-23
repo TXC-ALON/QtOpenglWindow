@@ -35,10 +35,10 @@ void Shadow_mapping_depth::initializeGL()
 
     // shader初始化
     {
-        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.vs",
-                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/shadow_mapping_depth.fs");
-        debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad.vs",
-                                                      ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/debug_quad_depth.fs");
+        simpleDepthShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.vs",
+                                                         ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping_depth.fs");
+        debugDepthQuad = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad.vs",
+                                                      ":/Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/debug_quad_depth.fs");
     }
 
     // Load textures

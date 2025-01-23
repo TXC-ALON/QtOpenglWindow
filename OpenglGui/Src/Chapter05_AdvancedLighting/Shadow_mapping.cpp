@@ -138,6 +138,16 @@ void Shadow_mapping::paintGL()
     glClear(GL_DEPTH_BUFFER_BIT);
     simpleDepthShader->bind();
     simpleDepthShader->setUniformValue("lightSpaceMatrix", lightSpaceMatrix);
+
+    // 尝试使用面剔除来优化阴影,效果不佳
+    //  renderplane(simpleDepthShader);
+    //  glEnable(GL_CULL_FACE);
+    //  glCullFace(GL_FRONT);
+    //  renderScene(simpleDepthShader);
+    //  glCullFace(GL_BACK);
+    //  glDisable(GL_CULL_FACE);
+
+    renderplane(simpleDepthShader);
     renderScene(simpleDepthShader);
     depthMapFBO->release();
 
@@ -155,9 +165,10 @@ void Shadow_mapping::paintGL()
     m_shader->setUniformValue("viewPos", m_camera.getCameraPos());
     m_shader->setUniformValue("lightPos", lightPos);
     m_shader->setUniformValue("lightSpaceMatrix", lightSpaceMatrix);
-    m_shader->setUniformValue("use_bias", set_bias);
-    qDebug() << "bias is " << bias;
-    m_shader->setUniformValue("bias_value", bias);
+    m_shader->setUniformValue("use_bias", use_bias);
+    m_shader->setUniformValue("bias_value", bias_value);
+    m_shader->setUniformValue("use_pcf", use_pcf);
+    m_shader->setUniformValue("reset_sample", reset_sample);
 
     woodTexture->bind(0);
 
@@ -179,6 +190,7 @@ void Shadow_mapping::paintGL()
         // glBindTexture(GL_TEXTURE_2D, depthMap->textureId());
     }
     depthMap->bind(1);
+    renderplane(m_shader);
     renderScene(m_shader);
     m_shader->release();
 
@@ -204,7 +216,7 @@ QWidget *Shadow_mapping::createControlPanel()
     {
         QLabel *light_postion_Label = new QLabel("\n光源位置控制:", this);
         layout->addWidget(light_postion_Label);
-        light_position_spinbox = new PositionSpinbox(-10, 10, 0.1, 0.0);
+        light_position_spinbox = new PositionSpinbox(-100, 100, 0.1, 0.0);
         layout->addWidget(light_position_spinbox);
         light_position_spinbox->setValueX(lightPos.x());
         light_position_spinbox->setValueY(lightPos.y());
@@ -219,12 +231,12 @@ QWidget *Shadow_mapping::createControlPanel()
     layout->addWidget(toggleWrapModeButton);
 
     QCheckBox *cb_set_shadow_fix = new QCheckBox("设置阴影偏移", this);
-    cb_set_shadow_fix->setChecked(true);
+    cb_set_shadow_fix->setChecked(use_bias);
     layout->addWidget(cb_set_shadow_fix);
 
     QStringList text;
     text << "偏移值:";
-    std::vector<float> default_value = {bias};
+    std::vector<float> default_value = {bias_value};
     std::vector<std::vector<double>> range = {{0, 0.05}};
     std::vector<double> steps = {0.001};
     for (int i = 0; i < text.size(); ++i)
@@ -233,9 +245,25 @@ QWidget *Shadow_mapping::createControlPanel()
         layout->addWidget(m_sliders[i]);
         connect(m_sliders[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }
+
+    QCheckBox *cb_use_pcf = new QCheckBox("设置PCF", this);
+    cb_use_pcf->setChecked(use_pcf);
+    layout->addWidget(cb_use_pcf);
+
+    QCheckBox *cb_reset_sample = new QCheckBox("越界重采样", this);
+    cb_reset_sample->setChecked(reset_sample);
+    layout->addWidget(cb_reset_sample);
+
     connect(cb_set_shadow_fix, &QCheckBox::stateChanged, this, [this, cb_set_shadow_fix](int state)
-            { this->set_bias = (state == Qt::Checked);
-            m_sliders[0]->setEnabled(set_bias);
+            { this->use_bias = (state == Qt::Checked);
+            m_sliders[0]->setEnabled(use_bias);
+            update(); });
+
+    connect(cb_use_pcf, &QCheckBox::stateChanged, this, [this, cb_use_pcf](int state)
+            { this->use_pcf = (state == Qt::Checked);
+            update(); });
+    connect(cb_reset_sample, &QCheckBox::stateChanged, this, [this, cb_reset_sample](int state)
+            { this->reset_sample = (state == Qt::Checked);
             update(); });
 
     connect(toggleWrapModeButton, &QPushButton::clicked, this, &Shadow_mapping::onToggleWrapModeButtonClicked);
@@ -246,7 +274,7 @@ QWidget *Shadow_mapping::createControlPanel()
 }
 void Shadow_mapping::onSliderValueChanged()
 {
-    bias = m_sliders[0]->getValue();
+    bias_value = m_sliders[0]->getValue();
     update();
 }
 void Shadow_mapping::onToggleWrapModeButtonClicked()
@@ -294,13 +322,8 @@ void Shadow_mapping::onPositionChanged()
 }
 void Shadow_mapping::renderScene(std::unique_ptr<ShaderUtil> &shader)
 {
-    // Render floor
+    // renderplane(shader);
     QMatrix4x4 model;
-    shader->setUniformValue("model", model);
-    planeVAO.bind();
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-    planeVAO.release();
-
     // Render cubes
     model.setToIdentity();
     model.translate(QVector3D(0.0f, 1.5f, 0.0f));
@@ -320,6 +343,17 @@ void Shadow_mapping::renderScene(std::unique_ptr<ShaderUtil> &shader)
     model.scale(0.25f);
     shader->setUniformValue("model", model);
     renderCube();
+}
+
+void Shadow_mapping::renderplane(std::unique_ptr<ShaderUtil> &shader)
+{
+    // Render floor
+    QMatrix4x4 model;
+    model.setToIdentity();
+    shader->setUniformValue("model", model);
+    planeVAO.bind();
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    planeVAO.release();
 }
 
 void Shadow_mapping::renderCube()

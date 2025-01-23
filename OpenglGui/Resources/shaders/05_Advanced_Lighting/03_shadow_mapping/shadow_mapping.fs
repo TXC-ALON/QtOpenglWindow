@@ -15,6 +15,10 @@ uniform vec3 lightPos;
 uniform vec3 viewPos;
 uniform bool use_bias;
 uniform float bias_value;
+uniform bool use_pcf;
+uniform bool reset_sample;
+
+
 float ShadowCalculation(vec4 fragPosLightSpace)
 {
     // perform perspective divide
@@ -40,21 +44,31 @@ float ShadowCalculation(vec4 fragPosLightSpace)
     // check whether current frag pos is in shadow
     // float shadow = currentDepth - bias > closestDepth  ? 1.0 : 0.0;
     // PCF
+
     float shadow = 0.0;
-    vec2 texelSize = 1.0 / textureSize(shadowMap, 0);
-    for(int x = -1; x <= 1; ++x)
+    if(use_pcf)
     {
-        for(int y = -1; y <= 1; ++y)
+        vec2 texelSize = 1.0 / textureSize(shadowMap, 0);
+        for(int x = -1; x <= 1; ++x)
         {
-            float pcfDepth = texture(shadowMap, projCoords.xy + vec2(x, y) * texelSize).r; 
-            shadow += currentDepth - bias > pcfDepth  ? 1.0 : 0.0;        
-        }    
+            for(int y = -1; y <= 1; ++y)
+            {
+                float pcfDepth = texture(shadowMap, projCoords.xy + vec2(x, y) * texelSize).r; 
+                shadow += currentDepth - bias > pcfDepth  ? 1.0 : 0.0;        
+            }    
+        }
+        shadow /= 9.0;
+    }else{
+        shadow = currentDepth - bias > closestDepth ? 1.0 : 0.0;
     }
-    shadow /= 9.0;
+
     
-    // keep the shadow at 0.0 when outside the far_plane region of the light's frustum.
-    // if(projCoords.z > 1.0)
-    //     shadow = 0.0;
+    
+    if(reset_sample){
+        if(projCoords.z > 1.0)
+        shadow = 0.0;
+    }
+    
         
     return shadow;
 }

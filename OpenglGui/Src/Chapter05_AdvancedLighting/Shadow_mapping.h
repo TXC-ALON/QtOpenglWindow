@@ -27,6 +27,7 @@ signals:
 
 private:
     void renderScene(std::unique_ptr<ShaderUtil> &shader);
+    void renderplane(std::unique_ptr<ShaderUtil> &shader);
     void renderCube();
     void renderLightCube();
 
@@ -67,13 +68,16 @@ private:
 
     // control
     PositionSpinbox *light_position_spinbox = nullptr;
-    void onPositionChanged();
     QLabel *texture_wrap;
+    std::vector<SliderWithLabel *> m_sliders;
+    bool use_bias = true;
+    bool use_pcf = true;
+    bool reset_sample = true;
+    float bias_value = 0.005;
+
+    void onPositionChanged();
     void onToggleWrapModeButtonClicked();
     void updateDepthMapWrapMode(QOpenGLTexture::WrapMode wrapMode);
-    std::vector<SliderWithLabel *> m_sliders;
-    bool set_bias = true;
-    float bias = 0.005;
 private slots:
     void onSliderValueChanged();
 };

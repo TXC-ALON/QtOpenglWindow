@@ -63,6 +63,8 @@ void Shadow_mapping::initializeGL()
     depthMap->setMinificationFilter(QOpenGLTexture::Nearest);
     depthMap->setMagnificationFilter(QOpenGLTexture::Nearest);
     // 设置纹理的环绕方式为 GL_CLAMP_TO_BORDER
+    // depthMap->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::Repeat);
+    // depthMap->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::Repeat);
     depthMap->setWrapMode(QOpenGLTexture::DirectionS, QOpenGLTexture::ClampToBorder);
     depthMap->setWrapMode(QOpenGLTexture::DirectionT, QOpenGLTexture::ClampToBorder);
 
@@ -153,6 +155,10 @@ void Shadow_mapping::paintGL()
     m_shader->setUniformValue("viewPos", m_camera.getCameraPos());
     m_shader->setUniformValue("lightPos", lightPos);
     m_shader->setUniformValue("lightSpaceMatrix", lightSpaceMatrix);
+    m_shader->setUniformValue("use_bias", set_bias);
+    qDebug() << "bias is " << bias;
+    m_shader->setUniformValue("bias_value", bias);
+
     woodTexture->bind(0);
 
     {
@@ -205,9 +211,78 @@ QWidget *Shadow_mapping::createControlPanel()
         light_position_spinbox->setValueZ(lightPos.z());
         connect(light_position_spinbox, &PositionSpinbox::spinbox_valueChanged, this, &Shadow_mapping::onPositionChanged);
     }
+    // 添加切换环绕方式的按钮
+
+    texture_wrap = new QLabel("\n当前深度贴图环绕模式为: ClampToBorder", this);
+    layout->addWidget(texture_wrap);
+    QPushButton *toggleWrapModeButton = new QPushButton("切换深度贴图环绕方式", this);
+    layout->addWidget(toggleWrapModeButton);
+
+    QCheckBox *cb_set_shadow_fix = new QCheckBox("设置阴影偏移", this);
+    cb_set_shadow_fix->setChecked(true);
+    layout->addWidget(cb_set_shadow_fix);
+
+    QStringList text;
+    text << "偏移值:";
+    std::vector<float> default_value = {bias};
+    std::vector<std::vector<double>> range = {{0, 0.05}};
+    std::vector<double> steps = {0.001};
+    for (int i = 0; i < text.size(); ++i)
+    {
+        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this, -1, 4));
+        layout->addWidget(m_sliders[i]);
+        connect(m_sliders[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
+    }
+    connect(cb_set_shadow_fix, &QCheckBox::stateChanged, this, [this, cb_set_shadow_fix](int state)
+            { this->set_bias = (state == Qt::Checked);
+            m_sliders[0]->setEnabled(set_bias);
+            update(); });
+
+    connect(toggleWrapModeButton, &QPushButton::clicked, this, &Shadow_mapping::onToggleWrapModeButtonClicked);
+
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
     layout->addItem(verticalSpacer);
     return panel;
+}
+void Shadow_mapping::onSliderValueChanged()
+{
+    bias = m_sliders[0]->getValue();
+    update();
+}
+void Shadow_mapping::onToggleWrapModeButtonClicked()
+{
+    static bool useClampToBorder = true;
+
+    if (useClampToBorder)
+    {
+        updateDepthMapWrapMode(QOpenGLTexture::Repeat);
+        texture_wrap->setText("\n当前深度贴图环绕模式为: Repeat");
+    }
+    else
+    {
+        updateDepthMapWrapMode(QOpenGLTexture::ClampToBorder);
+        texture_wrap->setText("\n当前深度贴图环绕模式为: ClampToBorder");
+    }
+
+    useClampToBorder = !useClampToBorder; // 切换状态
+    update();                             // 触发重绘
+}
+void Shadow_mapping::updateDepthMapWrapMode(QOpenGLTexture::WrapMode wrapMode)
+{
+    makeCurrent(); // 确保在正确的OpenGL上下文中操作
+
+    // 重新绑定深度贴图并设置新的环绕方式
+    depthMap->bind();
+    depthMap->setWrapMode(QOpenGLTexture::DirectionS, wrapMode);
+    depthMap->setWrapMode(QOpenGLTexture::DirectionT, wrapMode);
+    if (wrapMode == QOpenGLTexture::ClampToBorder)
+    {
+        float borderColor[] = {1.0f, 1.0f, 1.0f, 1.0f};
+        depthMap->setBorderColor(borderColor[0], borderColor[1], borderColor[2], borderColor[3]);
+    }
+    depthMap->release();
+
+    doneCurrent(); // 释放OpenGL上下文
 }
 void Shadow_mapping::onPositionChanged()
 {

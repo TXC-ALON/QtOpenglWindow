@@ -13,7 +13,8 @@ uniform sampler2D shadowMap;
 
 uniform vec3 lightPos;
 uniform vec3 viewPos;
-
+uniform bool use_bias;
+uniform float bias_value;
 float ShadowCalculation(vec4 fragPosLightSpace)
 {
     // perform perspective divide
@@ -27,7 +28,15 @@ float ShadowCalculation(vec4 fragPosLightSpace)
     // calculate bias (based on depth map resolution and slope)
     vec3 normal = normalize(fs_in.Normal);
     vec3 lightDir = normalize(lightPos - fs_in.FragPos);
-    float bias = max(0.05 * (1.0 - dot(normal, lightDir)), 0.005);
+
+
+    float bias;
+     
+    if(use_bias){
+        bias = max(0.05 * (1.0 - dot(normal, lightDir)), bias_value);
+    }else{
+        bias = 0;
+    }
     // check whether current frag pos is in shadow
     // float shadow = currentDepth - bias > closestDepth  ? 1.0 : 0.0;
     // PCF
@@ -44,8 +53,8 @@ float ShadowCalculation(vec4 fragPosLightSpace)
     shadow /= 9.0;
     
     // keep the shadow at 0.0 when outside the far_plane region of the light's frustum.
-    if(projCoords.z > 1.0)
-        shadow = 0.0;
+    // if(projCoords.z > 1.0)
+    //     shadow = 0.0;
         
     return shadow;
 }

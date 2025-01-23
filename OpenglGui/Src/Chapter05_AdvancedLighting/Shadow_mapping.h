@@ -6,6 +6,7 @@
 #include "ShaderUtil.h"
 #include <QOpenGLFramebufferObjectFormat>
 #include "PositionSpinbox.h"
+#include "SliderWithLabel.h"
 class Shadow_mapping : public GLWidget
 {
     Q_OBJECT
@@ -67,4 +68,12 @@ private:
     // control
     PositionSpinbox *light_position_spinbox = nullptr;
     void onPositionChanged();
+    QLabel *texture_wrap;
+    void onToggleWrapModeButtonClicked();
+    void updateDepthMapWrapMode(QOpenGLTexture::WrapMode wrapMode);
+    std::vector<SliderWithLabel *> m_sliders;
+    bool set_bias = true;
+    float bias = 0.005;
+private slots:
+    void onSliderValueChanged();
 };

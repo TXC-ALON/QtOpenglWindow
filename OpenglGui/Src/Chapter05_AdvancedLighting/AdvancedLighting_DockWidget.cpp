@@ -131,7 +131,7 @@ void AdvancedLighting_DockWidget::pb_Normal_mapping_clicked()
     std::cout << "pb_Normal_mapping_clicked" << std::endl;
     pNormal_mapping = new Normal_mapping(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pNormal_mapping);
-    // refresh_tool_control(pNormal_mapping);
+    refresh_tool_control(pNormal_mapping);
 }
 
 void AdvancedLighting_DockWidget::pb_Parallax_mapping_clicked()

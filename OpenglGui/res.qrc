@@ -13,6 +13,8 @@
         <file>Resources/textures/grass.png</file>
         <file>Resources/textures/window.png</file>
         <file>Resources/textures/wood.png</file>
+        <file>Resources/textures/brickwall.jpg</file>
+        <file>Resources/textures/brickwall_normal.jpg</file>
 
 
         <file>Resources/textures/skybox/right.jpg</file>
@@ -178,7 +180,8 @@
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.gs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_soft.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_show_depth_soft.fs</file> 
-
+        <file>Resources/shaders/05_Advanced_Lighting/04_normal_mapping/normal_mapping.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/04_normal_mapping/normal_mapping.vs</file> 
 
 
     </qresource>

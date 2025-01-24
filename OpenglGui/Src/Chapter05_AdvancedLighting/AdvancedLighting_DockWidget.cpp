@@ -123,7 +123,7 @@ void AdvancedLighting_DockWidget::pb_Point_shadows_soft_clicked()
     std::cout << "pb_Point_shadows_soft_clicked" << std::endl;
     pPoint_shadows_soft = new Point_shadows_soft(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pPoint_shadows_soft);
-    // refresh_tool_control(pPoint_shadows_soft);
+    refresh_tool_control(pPoint_shadows_soft);
 }
 
 void AdvancedLighting_DockWidget::pb_Normal_mapping_clicked()

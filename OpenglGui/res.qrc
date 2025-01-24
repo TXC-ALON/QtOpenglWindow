@@ -171,6 +171,7 @@
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_1_shadow_mapping/shadow_mapping.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_show_depth.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_depth.vs</file> 

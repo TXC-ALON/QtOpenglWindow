@@ -11,6 +11,7 @@ out VS_OUT {
     vec3 TangentLightPos;
     vec3 TangentViewPos;
     vec3 TangentFragPos;
+    vec3 Normal;
 } vs_out;
 
 uniform mat4 projection;
@@ -22,9 +23,9 @@ uniform vec3 viewPos;
 
 void main()
 {
+    vs_out.Normal = aNormal;
     vs_out.FragPos = vec3(model * vec4(aPos, 1.0));   
     vs_out.TexCoords = aTexCoords;
-    
     mat3 normalMatrix = transpose(inverse(mat3(model)));
     vec3 T = normalize(normalMatrix * aTangent);
     vec3 N = normalize(normalMatrix * aNormal);

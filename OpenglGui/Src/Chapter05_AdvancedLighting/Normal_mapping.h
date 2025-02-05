@@ -26,6 +26,9 @@ signals:
 private:
     CameraUtil m_camera;
 
+    QOpenGLVertexArrayObject quadVAO;
+    QOpenGLBuffer quadVBO;
+
     void renderQuad();
     void renderLightCube();
 

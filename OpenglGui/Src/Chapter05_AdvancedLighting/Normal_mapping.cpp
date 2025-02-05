@@ -107,10 +107,8 @@ void Normal_mapping::onPositionChanged()
 }
 void Normal_mapping::renderQuad()
 {
-    static GLuint quadVAO = 0;
-    static GLuint quadVBO;
 
-    if (quadVAO == 0)
+    if (!quadVAO.isCreated())
     {
         // positions
         QVector3D pos1(-1.0f, 1.0f, 0.0f);
@@ -170,26 +168,33 @@ void Normal_mapping::renderQuad()
             pos3.x(), pos3.y(), pos3.z(), nm.x(), nm.y(), nm.z(), uv3.x(), uv3.y(), tangent2.x(), tangent2.y(), tangent2.z(), bitangent2.x(), bitangent2.y(), bitangent2.z(),
             pos4.x(), pos4.y(), pos4.z(), nm.x(), nm.y(), nm.z(), uv4.x(), uv4.y(), tangent2.x(), tangent2.y(), tangent2.z(), bitangent2.x(), bitangent2.y(), bitangent2.z()};
 
-        glGenVertexArrays(1, &quadVAO);
-        glGenBuffers(1, &quadVBO);
-        glBindVertexArray(quadVAO);
-        glBindBuffer(GL_ARRAY_BUFFER, quadVBO);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices), &quadVertices, GL_STATIC_DRAW);
-        glEnableVertexAttribArray(0);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 14 * sizeof(float), (void *)0);
-        glEnableVertexAttribArray(1);
-        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 14 * sizeof(float), (void *)(3 * sizeof(float)));
-        glEnableVertexAttribArray(2);
-        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 14 * sizeof(float), (void *)(6 * sizeof(float)));
-        glEnableVertexAttribArray(3);
-        glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, 14 * sizeof(float), (void *)(8 * sizeof(float)));
-        glEnableVertexAttribArray(4);
-        glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, 14 * sizeof(float), (void *)(11 * sizeof(float)));
+        quadVAO.create();
+        quadVAO.bind();
+        quadVBO.create();
+        quadVBO.bind();
+        quadVBO.allocate(quadVertices, sizeof(quadVertices));
+
+        m_shader->enableAttributeArray(0);
+        m_shader->setAttributeBuffer(0, GL_FLOAT, 0, 3, 14 * sizeof(float));
+
+        m_shader->enableAttributeArray(1);
+        m_shader->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 3, 14 * sizeof(float));
+
+        m_shader->enableAttributeArray(2);
+        m_shader->setAttributeBuffer(2, GL_FLOAT, 6 * sizeof(float), 2, 14 * sizeof(float));
+
+        m_shader->enableAttributeArray(3);
+        m_shader->setAttributeBuffer(3, GL_FLOAT, 8 * sizeof(float), 3, 14 * sizeof(float));
+
+        m_shader->enableAttributeArray(4);
+        m_shader->setAttributeBuffer(4, GL_FLOAT, 11 * sizeof(float), 3, 14 * sizeof(float));
+
+        quadVAO.release();
     }
 
-    glBindVertexArray(quadVAO);
+    quadVAO.bind();
     glDrawArrays(GL_TRIANGLES, 0, 6);
-    glBindVertexArray(0);
+    quadVAO.release();
 }
 
 void Normal_mapping::renderLightCube()

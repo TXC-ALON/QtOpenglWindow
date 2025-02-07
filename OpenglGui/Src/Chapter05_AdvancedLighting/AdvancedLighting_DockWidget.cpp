@@ -139,7 +139,7 @@ void AdvancedLighting_DockWidget::pb_Parallax_mapping_clicked()
     std::cout << "pb_Parallax_mapping_clicked" << std::endl;
     pParallax_mapping = new Parallax_mapping(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pParallax_mapping);
-    // refresh_tool_control(pParallax_mapping);
+    refresh_tool_control(pParallax_mapping);
 }
 
 void AdvancedLighting_DockWidget::pb_Steep_parallax_mapping_clicked()

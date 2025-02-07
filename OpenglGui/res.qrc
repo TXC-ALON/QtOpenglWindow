@@ -15,6 +15,10 @@
         <file>Resources/textures/wood.png</file>
         <file>Resources/textures/brickwall.jpg</file>
         <file>Resources/textures/brickwall_normal.jpg</file>
+        <file>Resources/textures/bricks2.jpg</file>
+        <file>Resources/textures/bricks2_normal.jpg</file>
+        <file>Resources/textures/bricks2_disp.jpg</file>
+
 
 
         <file>Resources/textures/skybox/right.jpg</file>
@@ -182,7 +186,12 @@
         <file>Resources/shaders/05_Advanced_Lighting/03_shadow_mapping/3_2_point_shadows/point_shadows_show_depth_soft.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/04_normal_mapping/normal_mapping.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/04_normal_mapping/normal_mapping.vs</file> 
-
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/parallax_mapping.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/parallax_mapping.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/steep_parallax_mapping.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/steep_parallax_mapping.vs</file>         
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/parallax_occlusion_mapping.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/05_parallax_mapping/parallax_occlusion_mapping.vs</file> 
 
     </qresource>
 </RCC>

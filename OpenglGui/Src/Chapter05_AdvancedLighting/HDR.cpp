@@ -69,15 +69,14 @@ void HDR::initializeGL()
     // Load textures
 
     QImage wall = QImage(":/Resources/textures/wood.png").convertToFormat(QImage::Format_RGB888);
-    m_WallTex = new QOpenGLTexture(QOpenGLTexture::Target2D);
-    glBindTexture(GL_TEXTURE_2D, m_WallTex->textureId());
+    woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
 
+    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
     glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB, wall.width(), wall.height(),
                  0, GL_RGB, GL_UNSIGNED_BYTE, wall.bits());
     glGenerateMipmap(GL_TEXTURE_2D);
 
     m_shader->release();
-
     hdrShader->bind();
     hdrShader->setUniformValue("hdrBuffer", 0);
     hdrShader->release();
@@ -90,7 +89,7 @@ void HDR::resizeGL(int w, int h)
     {
         glBindTexture(GL_TEXTURE_2D, colorBuffer);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, width() * ratio, height() * ratio, 0, GL_RGBA, GL_FLOAT, NULL);
-        // 重新绑定帧缓冲并设置 m_WallTex 为附件
+        // 重新绑定帧缓冲并设置 woodTexture 为附件
         glBindFramebuffer(GL_FRAMEBUFFER, hdrFBO);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorBuffer, 0);
         glBindRenderbuffer(GL_RENDERBUFFER, rboDepth);
@@ -115,7 +114,9 @@ void HDR::paintGL()
     m_shader->bind();
     m_shader->setUniformValue("projection", projection);
     m_shader->setUniformValue("view", view);
-    glBindTexture(GL_TEXTURE_2D, m_WallTex->textureId());
+
+    // woodTexture->bind(0);
+    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
 
     // set lighting uniforms
     for (unsigned int i = 0; i < lightPositions.size(); i++)

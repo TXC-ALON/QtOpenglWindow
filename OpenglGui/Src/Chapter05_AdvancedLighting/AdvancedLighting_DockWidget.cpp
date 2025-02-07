@@ -155,7 +155,7 @@ void AdvancedLighting_DockWidget::pb_Parallax_occlusion_mapping_clicked()
     std::cout << "pb_Parallax_occlusion_mapping_clicked" << std::endl;
     pParallax_occlusion_mapping = new Parallax_occlusion_mapping(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pParallax_occlusion_mapping);
-    // refresh_tool_control(pParallax_occlusion_mapping);
+    refresh_tool_control(pParallax_occlusion_mapping);
 }
 
 void AdvancedLighting_DockWidget::pb_HDR_clicked()

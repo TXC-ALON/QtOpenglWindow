@@ -71,10 +71,23 @@ void HDR::initializeGL()
     QImage wall = QImage(":/Resources/textures/wood.png").convertToFormat(QImage::Format_RGB888);
     woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
 
+    // 绑定方法一
     glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
     glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB, wall.width(), wall.height(),
                  0, GL_RGB, GL_UNSIGNED_BYTE, wall.bits());
     glGenerateMipmap(GL_TEXTURE_2D);
+
+    // // 绑定方法二 也能有hdr的效果,但是会有一些割裂感,不知道为什么
+    // todo 以后有空研究一下
+    // //  创建纹理对象并设置属性
+    // woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
+    // woodTexture->setFormat(QOpenGLTexture::SRGB8); // 设置内部格式为sRGB
+    // woodTexture->setSize(wall.width(), wall.height());
+    // woodTexture->allocateStorage(QOpenGLTexture::RGB, QOpenGLTexture::UInt8);
+    // woodTexture->setData(0, QOpenGLTexture::RGB, QOpenGLTexture::UInt8, wall.bits()); // 上传像素数据
+    // woodTexture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
+    // woodTexture->setMagnificationFilter(QOpenGLTexture::Linear);
+    // woodTexture->generateMipMaps(); // 替代glGenerateMipmap}
 
     m_shader->release();
     hdrShader->bind();
@@ -115,8 +128,10 @@ void HDR::paintGL()
     m_shader->setUniformValue("projection", projection);
     m_shader->setUniformValue("view", view);
 
-    // woodTexture->bind(0);
+    // 绑定方法一
     glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
+    // 绑定方法二
+    // woodTexture->bind();
 
     // set lighting uniforms
     for (unsigned int i = 0; i < lightPositions.size(); i++)
@@ -176,10 +191,10 @@ QWidget *HDR::createControlPanel()
     std::vector<float> default_value = {exposure};
     std::vector<std::vector<double>> range = {{0, 10}};
     // 可以尝试一下别的范围值 std::vector<std::vector<double>> range = {{-10, 10}};
-    std::vector<double> steps = {0.01};
+    std::vector<double> steps = {0.001};
     for (int i = 0; i < text.size(); ++i)
     {
-        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this, -1, 2));
+        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this, -1, 3));
         layout->addWidget(m_sliders[i]);
         connect(m_sliders[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }

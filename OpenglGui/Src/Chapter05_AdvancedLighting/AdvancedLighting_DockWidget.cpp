@@ -163,7 +163,7 @@ void AdvancedLighting_DockWidget::pb_HDR_clicked()
     std::cout << "pb_HDR_clicked" << std::endl;
     pHDR = new HDR(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pHDR);
-    // refresh_tool_control(pHDR);
+    refresh_tool_control(pHDR);
 }
 
 void AdvancedLighting_DockWidget::pb_Bloom_clicked()

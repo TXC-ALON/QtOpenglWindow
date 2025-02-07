@@ -4,6 +4,10 @@
 #include "CameraUtil.h"
 #include "ModelUtil.h"
 #include "Light.h"
+#include "ShaderUtil.h"
+#include <QOpenGLFramebufferObjectFormat>
+#include "PositionSpinbox.h"
+#include "SliderWithLabel.h"
 class HDR : public GLWidget
 {
     Q_OBJECT
@@ -23,5 +27,33 @@ signals:
     void initialized();
 
 private:
-    // 这里将添加成员变量和方法
+    void renderCube();
+    void renderQuad();
+
+private:
+    CameraUtil m_camera;
+    // Shaders
+    std::unique_ptr<ShaderUtil> m_shader;
+    std::unique_ptr<ShaderUtil> hdrShader;
+    // Textures
+    std::unique_ptr<QOpenGLTexture> woodTexture;
+    // FBO
+    unsigned int hdrFBO;
+    unsigned int colorBuffer;
+    unsigned int rboDepth;
+    // VAO VBO
+    QOpenGLVertexArrayObject cubeVAO;
+    QOpenGLBuffer cubeVBO;
+    QOpenGLVertexArrayObject quadVAO;
+    QOpenGLBuffer quadVBO;
+    // Light
+    std::vector<QVector3D> lightPositions;
+    std::vector<QVector3D> lightColors;
+    // control
+    bool hdr = true;
+    float exposure = 1.0;
+    qreal ratio;
+    std::vector<SliderWithLabel *> m_sliders;
+private slots:
+    void onSliderValueChanged();
 };

@@ -37,6 +37,7 @@ private:
     std::unique_ptr<ShaderUtil> hdrShader;
     // Textures
     std::unique_ptr<QOpenGLTexture> woodTexture;
+    QOpenGLTexture *m_WallTex = nullptr;
     // FBO
     unsigned int hdrFBO;
     unsigned int colorBuffer;

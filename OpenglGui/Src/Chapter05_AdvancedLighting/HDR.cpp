@@ -33,9 +33,6 @@ void HDR::initializeGL()
     hdrShader = std::make_unique<ShaderUtil>(":/Resources/shaders/05_Advanced_Lighting/06_HDR/hdr.vs",
                                              ":/Resources/shaders/05_Advanced_Lighting/06_HDR/hdr.fs");
 
-    // Load textures
-    woodTexture = std::make_unique<QOpenGLTexture>(QImage(":/Resources/textures/wood.png").mirrored());
-
     glGenFramebuffers(1, &hdrFBO);
     // create floating point color buffer
     glGenTextures(1, &colorBuffer);
@@ -69,6 +66,16 @@ void HDR::initializeGL()
     // Shader configuration
     m_shader->bind();
     m_shader->setUniformValue("diffuseTexture", 0);
+    // Load textures
+
+    QImage wall = QImage(":/Resources/textures/wood.png").convertToFormat(QImage::Format_RGB888);
+    m_WallTex = new QOpenGLTexture(QOpenGLTexture::Target2D);
+    glBindTexture(GL_TEXTURE_2D, m_WallTex->textureId());
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB, wall.width(), wall.height(),
+                 0, GL_RGB, GL_UNSIGNED_BYTE, wall.bits());
+    glGenerateMipmap(GL_TEXTURE_2D);
+
     m_shader->release();
 
     hdrShader->bind();
@@ -108,7 +115,7 @@ void HDR::paintGL()
     m_shader->bind();
     m_shader->setUniformValue("projection", projection);
     m_shader->setUniformValue("view", view);
-    woodTexture->bind(0);
+    glBindTexture(GL_TEXTURE_2D, m_WallTex->textureId());
 
     // set lighting uniforms
     for (unsigned int i = 0; i < lightPositions.size(); i++)

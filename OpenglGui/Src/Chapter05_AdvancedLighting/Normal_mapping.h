@@ -43,6 +43,6 @@ private:
 
     // control
     PositionSpinbox *light_position_spinbox = nullptr;
-    bool use_noraml_mapping = true;
+    bool use_normal_mapping = true;
     void onPositionChanged();
 };

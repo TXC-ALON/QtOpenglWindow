@@ -12,7 +12,7 @@ in VS_OUT {
 
 uniform sampler2D diffuseMap;
 uniform sampler2D normalMap;
-uniform bool use_noraml_mapping;
+uniform bool use_normal_mapping;
 uniform vec3 lightPos;
 uniform vec3 viewPos;
 
@@ -20,7 +20,7 @@ void main()
 {           
     vec3 normal;
 
-    if(use_noraml_mapping){
+    if(use_normal_mapping){
         // obtain normal from normal map in range [0,1]
         normal = texture(normalMap, fs_in.TexCoords).rgb;
         // transform normal vector to range [-1,1]

@@ -57,7 +57,7 @@ void Normal_mapping::paintGL()
     m_shader->setUniformValue("model", model);
     m_shader->setUniformValue("viewPos", m_camera.getCameraPos());
     m_shader->setUniformValue("lightPos", lightPos);
-    m_shader->setUniformValue("use_noraml_mapping", use_noraml_mapping);
+    m_shader->setUniformValue("use_normal_mapping", use_normal_mapping);
 
     diffuseMap->bind(0);
     normalMap->bind(1);
@@ -87,10 +87,10 @@ QWidget *Normal_mapping::createControlPanel()
         connect(light_position_spinbox, &PositionSpinbox::spinbox_valueChanged, this, &Normal_mapping::onPositionChanged);
     }
     QCheckBox *cb_use_normal_mapping = new QCheckBox("使用法向贴图", this);
-    cb_use_normal_mapping->setChecked(use_noraml_mapping);
+    cb_use_normal_mapping->setChecked(use_normal_mapping);
     layout->addWidget(cb_use_normal_mapping);
     connect(cb_use_normal_mapping, &QCheckBox::stateChanged, this, [this, cb_use_normal_mapping](int state)
-            { this->use_noraml_mapping = (state == Qt::Checked);
+            { this->use_normal_mapping = (state == Qt::Checked);
             update(); });
 
     QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);

@@ -27,8 +27,8 @@ signals:
     void initialized();
 
 private:
-    void renderCube();
-    void renderQuad();
+    void renderCube(std::unique_ptr<ShaderUtil> &shader);
+    void renderQuad(std::unique_ptr<ShaderUtil> &shader);
 
 private:
     CameraUtil m_camera;

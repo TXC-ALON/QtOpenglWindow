@@ -150,7 +150,7 @@ void HDR::paintGL()
     m_shader->setUniformValue("model", model);
     m_shader->setUniformValue("inverse_normals", true);
 
-    renderCube();
+    renderCube(m_shader);
     glBindFramebuffer(GL_FRAMEBUFFER, defaultFramebufferObject());
 
     // 2. now render floating point color buffer to 2D quad and tonemap HDR colors to default framebuffer's (clamped) color range
@@ -161,7 +161,7 @@ void HDR::paintGL()
     glBindTexture(GL_TEXTURE_2D, colorBuffer);
     hdrShader->setUniformValue("hdr", hdr);
     hdrShader->setUniformValue("exposure", exposure);
-    renderQuad();
+    renderQuad(hdrShader);
 
     std::cout << "hdr: " << (hdr ? "on" : "off") << "| exposure: " << exposure << std::endl;
 }
@@ -208,7 +208,7 @@ void HDR::onSliderValueChanged()
     exposure = m_sliders[0]->getValue();
     update();
 }
-void HDR::renderCube()
+void HDR::renderCube(std::unique_ptr<ShaderUtil> &_shader)
 {
     if (!cubeVAO.isCreated())
     {
@@ -262,12 +262,12 @@ void HDR::renderCube()
         cubeVBO.bind();
         cubeVBO.allocate(vertices, sizeof(vertices));
 
-        m_shader->enableAttributeArray(0);
-        m_shader->setAttributeBuffer(0, GL_FLOAT, 0, 3, 8 * sizeof(float));
-        m_shader->enableAttributeArray(1);
-        m_shader->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 3, 8 * sizeof(float));
-        m_shader->enableAttributeArray(2);
-        m_shader->setAttributeBuffer(2, GL_FLOAT, 6 * sizeof(float), 2, 8 * sizeof(float));
+        _shader->enableAttributeArray(0);
+        _shader->setAttributeBuffer(0, GL_FLOAT, 0, 3, 8 * sizeof(float));
+        _shader->enableAttributeArray(1);
+        _shader->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 3, 8 * sizeof(float));
+        _shader->enableAttributeArray(2);
+        _shader->setAttributeBuffer(2, GL_FLOAT, 6 * sizeof(float), 2, 8 * sizeof(float));
 
         cubeVAO.release();
     }
@@ -277,7 +277,7 @@ void HDR::renderCube()
     cubeVAO.release();
 }
 
-void HDR::renderQuad()
+void HDR::renderQuad(std::unique_ptr<ShaderUtil> &_shader)
 {
     if (!quadVAO.isCreated())
     {
@@ -294,10 +294,10 @@ void HDR::renderQuad()
         quadVBO.bind();
         quadVBO.allocate(quadVertices, sizeof(quadVertices));
 
-        hdrShader->enableAttributeArray(0);
-        hdrShader->setAttributeBuffer(0, GL_FLOAT, 0, 3, 5 * sizeof(float));
-        hdrShader->enableAttributeArray(1);
-        hdrShader->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 2, 5 * sizeof(float));
+        _shader->enableAttributeArray(0);
+        _shader->setAttributeBuffer(0, GL_FLOAT, 0, 3, 5 * sizeof(float));
+        _shader->enableAttributeArray(1);
+        _shader->setAttributeBuffer(1, GL_FLOAT, 3 * sizeof(float), 2, 5 * sizeof(float));
 
         quadVAO.release();
     }

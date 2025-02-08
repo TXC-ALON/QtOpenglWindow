@@ -1,3 +1,4 @@
+
 #pragma once
 #include "glWidget.h"
 #include "CameraUtil.h"
@@ -30,24 +31,18 @@ private:
     void renderQuad(std::unique_ptr<ShaderUtil> &shader);
 
 private:
-    std::unique_ptr<QOpenGLTexture> loadTextureQt(const QString &path, bool gammaCorrection);
     CameraUtil m_camera;
     // Shaders
-    std::unique_ptr<ShaderUtil> shader;
+    std::unique_ptr<ShaderUtil> m_shader;
+    std::unique_ptr<ShaderUtil> hdrShader;
     std::unique_ptr<ShaderUtil> shaderLight;
-    std::unique_ptr<ShaderUtil> shaderBlur;
-    std::unique_ptr<ShaderUtil> shaderBloomFinal;
 
     // Textures
     std::unique_ptr<QOpenGLTexture> woodTexture;
-    std::unique_ptr<QOpenGLTexture> containerTexture;
-
     // FBO
     unsigned int hdrFBO;
-    unsigned int colorBuffers[2];
+    unsigned int colorBuffer;
     unsigned int rboDepth;
-    unsigned int pingpongFBO[2];
-    unsigned int pingpongColorbuffers[2];
     // VAO VBO
     QOpenGLVertexArrayObject cubeVAO;
     QOpenGLBuffer cubeVBO;
@@ -56,11 +51,10 @@ private:
     // Light
     std::vector<QVector3D> lightPositions;
     std::vector<QVector3D> lightColors;
-
     // control
-    bool m_Bloom = false;
+    bool hdr = true;
     float exposure = 1.0;
-    qreal scale;
+    qreal ratio;
     std::vector<SliderWithLabel *> m_sliders;
 private slots:
     void onSliderValueChanged();

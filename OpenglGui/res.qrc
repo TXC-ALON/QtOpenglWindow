@@ -196,5 +196,14 @@
         <file>Resources/shaders/05_Advanced_Lighting/06_HDR/hdr.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/06_HDR/lighting.fs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/06_HDR/lighting.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/bloom.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/bloom.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/bloom_final.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/bloom_final.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/blur.fs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/blur.vs</file> 
+        <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/light_box.fs</file> 
+
+
     </qresource>
 </RCC>

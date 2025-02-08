@@ -171,7 +171,7 @@ void AdvancedLighting_DockWidget::pb_Bloom_clicked()
     std::cout << "pb_Bloom_clicked" << std::endl;
     pBloom = new Bloom(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pBloom);
-    // refresh_tool_control(pBloom);
+    refresh_tool_control(pBloom);
 }
 
 void AdvancedLighting_DockWidget::pb_Deferred_shading_clicked()

@@ -31,6 +31,8 @@ private:
     void renderQuad(std::unique_ptr<ShaderUtil> &shader);
 
 private:
+    unsigned int loadTexture(const QString &path, bool gammaCorrection);
+
     CameraUtil m_camera;
     // Shaders
     std::unique_ptr<ShaderUtil> m_shader;
@@ -38,7 +40,9 @@ private:
     std::unique_ptr<ShaderUtil> shaderLight;
 
     // Textures
-    std::unique_ptr<QOpenGLTexture> woodTexture;
+    unsigned int woodTexture;
+    unsigned int containerTexture;
+
     // FBO
     unsigned int hdrFBO;
     unsigned int colorBuffer;

@@ -18,8 +18,65 @@ Bloom::Bloom(QWidget *parent)
 Bloom::~Bloom()
 {
     makeCurrent();
-    woodTexture->destroy();
     doneCurrent();
+}
+unsigned int Bloom::loadTexture(const QString &path, bool gammaCorrection)
+{
+    QImage image(path);
+    if (image.isNull())
+    {
+        qDebug() << "Texture failed to load:" << path;
+        return -1;
+    }
+    // 转换为标准OpenGL格式
+    QImage::Format format;
+    if (image.hasAlphaChannel())
+    {
+        format = QImage::Format_RGBA8888; // 或者使用 QImage::Format_RGBA8888
+    }
+    else
+    {
+        format = QImage::Format_RGB888;
+    }
+
+    // 转换为合适的格式
+    image = image.convertToFormat(format);
+
+    const bool hasAlpha = image.hasAlphaChannel();
+    const int nrComponents = hasAlpha ? 4 : 3;
+    qDebug() << "nrComponents " << nrComponents;
+    // 创建纹理对象和配置纹理
+    unsigned int textureID;
+    glGenTextures(1, &textureID);
+    GLenum internalFormat;
+    GLenum dataFormat;
+    auto texture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
+    if (nrComponents == 1)
+    {
+        internalFormat = dataFormat = GL_RED;
+    }
+    else if (nrComponents == 3)
+    {
+        internalFormat = gammaCorrection ? GL_SRGB : GL_RGB;
+        dataFormat = GL_RGB;
+    }
+    else if (nrComponents == 4)
+    {
+        internalFormat = gammaCorrection ? GL_SRGB_ALPHA : GL_RGBA;
+        dataFormat = GL_RGBA;
+    }
+
+    glBindTexture(GL_TEXTURE_2D, textureID);
+    glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, image.width(), image.height(), 0, dataFormat, GL_UNSIGNED_BYTE, image.bits());
+    glGenerateMipmap(GL_TEXTURE_2D);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    qDebug() << "texture id :" << textureID;
+    return textureID;
 }
 
 void Bloom::initializeGL()
@@ -44,6 +101,7 @@ void Bloom::initializeGL()
     // create depth buffer (renderbuffer)
     glGenRenderbuffers(1, &rboDepth);
     glBindRenderbuffer(GL_RENDERBUFFER, rboDepth);
+    glGenerateMipmap(GL_TEXTURE_2D);
     glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, width() * ratio, height() * ratio);
     // attach buffers
     glBindFramebuffer(GL_FRAMEBUFFER, hdrFBO);
@@ -69,26 +127,8 @@ void Bloom::initializeGL()
     m_shader->setUniformValue("diffuseTexture", 0);
     // Load textures
 
-    QImage wall = QImage(":/Resources/textures/wood.png").convertToFormat(QImage::Format_RGB888);
-    woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
-
-    // 绑定方法一
-    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB, wall.width(), wall.height(),
-                 0, GL_RGB, GL_UNSIGNED_BYTE, wall.bits());
-    glGenerateMipmap(GL_TEXTURE_2D);
-
-    // // 绑定方法二 也能有hdr的效果,但是会有一些割裂感,不知道为什么
-    // todo 以后有空研究一下
-    // //  创建纹理对象并设置属性
-    // woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
-    // woodTexture->setFormat(QOpenGLTexture::SRGB8); // 设置内部格式为sRGB
-    // woodTexture->setSize(wall.width(), wall.height());
-    // woodTexture->allocateStorage(QOpenGLTexture::RGB, QOpenGLTexture::UInt8);
-    // woodTexture->setData(0, QOpenGLTexture::RGB, QOpenGLTexture::UInt8, wall.bits()); // 上传像素数据
-    // woodTexture->setMinificationFilter(QOpenGLTexture::LinearMipMapLinear);
-    // woodTexture->setMagnificationFilter(QOpenGLTexture::Linear);
-    // woodTexture->generateMipMaps(); // 替代glGenerateMipmap}
+    woodTexture = loadTexture(":/Resources/textures/wood.png", true);
+    containerTexture = loadTexture(":/Resources/textures/container2.png", true);
 
     m_shader->release();
     hdrShader->bind();
@@ -130,9 +170,7 @@ void Bloom::paintGL()
     m_shader->setUniformValue("view", view);
 
     // 绑定方法一
-    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
-    // 绑定方法二
-    // woodTexture->bind();
+    glBindTexture(GL_TEXTURE_2D, woodTexture);
 
     // set lighting uniforms
     for (unsigned int i = 0; i < lightPositions.size(); i++)
@@ -151,6 +189,9 @@ void Bloom::paintGL()
     model.scale(12.5f, 0.5f, 12.5f);
     m_shader->setUniformValue("model", model);
     renderCube(m_shader);
+
+    glBindTexture(GL_TEXTURE_2D, containerTexture);
+
     // then create multiple cubes as the scenery
     model.setToIdentity();
     model.translate(QVector3D(0.0f, 1.5f, 0.0));

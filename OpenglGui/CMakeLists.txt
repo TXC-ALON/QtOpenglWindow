@@ -40,6 +40,8 @@ SET(SRC
         Src/glDockWidget.cpp
         Src/Utils_Widget.h
         Src/Utils_Widget.cpp
+        Src/ExampleRegistry.h
+        Src/ExampleRegistry.cpp
 
 
         #第一章 入门

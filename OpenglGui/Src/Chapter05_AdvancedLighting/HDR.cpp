@@ -18,7 +18,11 @@ HDR::HDR(QWidget *parent)
 HDR::~HDR()
 {
     makeCurrent();
-    woodTexture->destroy();
+    if (m_woodTexture != 0)
+    {
+        glDeleteTextures(1, &m_woodTexture);
+        m_woodTexture = 0;
+    }
     doneCurrent();
 }
 
@@ -69,12 +73,18 @@ void HDR::initializeGL()
     // Load textures
 
     QImage wall = QImage(":/Resources/textures/wood.png").convertToFormat(QImage::Format_RGB888);
-    woodTexture = std::make_unique<QOpenGLTexture>(QOpenGLTexture::Target2D);
 
-    // 绑定方法一
-    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
+    // 注意：QOpenGLTexture(Target2D) 只是一个空壳，不调 allocateStorage/setData
+    // 时 textureId() 返回 0，后面 glBindTexture(0) 会把像素画到默认对象上，
+    // 采样永远是黑色。这里直接用裸 GL 生成纹理。
+    glGenTextures(1, &m_woodTexture);
+    glBindTexture(GL_TEXTURE_2D, m_woodTexture);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB, wall.width(), wall.height(),
                  0, GL_RGB, GL_UNSIGNED_BYTE, wall.bits());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glGenerateMipmap(GL_TEXTURE_2D);
 
     // // 绑定方法二 也能有hdr的效果,但是会有一些割裂感,不知道为什么
@@ -128,10 +138,9 @@ void HDR::paintGL()
     m_shader->setUniformValue("projection", projection);
     m_shader->setUniformValue("view", view);
 
-    // 绑定方法一
-    glBindTexture(GL_TEXTURE_2D, woodTexture->textureId());
-    // 绑定方法二
-    // woodTexture->bind();
+    // 绑定 diffuse 贴图到 0 号纹理单元
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, m_woodTexture);
 
     // set lighting uniforms
     for (unsigned int i = 0; i < lightPositions.size(); i++)
@@ -151,6 +160,7 @@ void HDR::paintGL()
     m_shader->setUniformValue("inverse_normals", true);
 
     renderCube(m_shader);
+
     glBindFramebuffer(GL_FRAMEBUFFER, defaultFramebufferObject());
 
     // 2. now render floating point color buffer to 2D quad and tonemap HDR colors to default framebuffer's (clamped) color range

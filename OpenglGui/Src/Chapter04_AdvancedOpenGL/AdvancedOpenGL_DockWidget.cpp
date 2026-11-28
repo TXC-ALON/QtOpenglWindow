@@ -24,6 +24,7 @@
 #include "Asteroids_instanced.h"
 #include "Anti_Aliasing_msaa.h"
 #include "Anti_aliasing_offscreen.h"
+#include "Advanced_Data.h"
 
 AdvancedOpenGL_DockWidget::AdvancedOpenGL_DockWidget(QWidget *parent)
     : glDockWidget(parent)
@@ -37,8 +38,8 @@ AdvancedOpenGL_DockWidget::~AdvancedOpenGL_DockWidget()
 void AdvancedOpenGL_DockWidget::initDockWidget()
 {
     DockWidgetName = "AdvancedOpenGL_DockWidget";
-    button_list = {"pb_Depth_testng", "pb_Stencil_testing", "pb_Blending_discard", "pb_Blending_sort", "pb_Face_culling", "pb_Frame_buffers", "pb_Frame_buffers_exercise1", "pb_Cubemaps_skybox", "pb_Cubemaps_environment_mapping", "pb_Advanced_GLSL", "pb_Geometry_Shader_houses", "pb_Geometry_Shader_exploding", "pb_Geometry_Shader_normals", "pb_Instancing_quads", "pb_Asteroids", "pb_Asteroids_instanced", "pb_Anti_Aliasing_msaa", "pb_Anti_aliasing_offscreen"};
-    button_name_list = {"Depth_testng", "Stencil_testing", "Blending_discard", "Blending_sort", "Face_culling", "Frame_buffers", "Frame_buffers_exercise1", "Cubemaps_skybox", "Cubemaps_environment_mapping", "Advanced_GLSL", "Geometry_Shader_houses", "Geometry_Shader_exploding", "Geometry_Shader_normals", "Instancing_quads", "Asteroids", "Asteroids_instanced", "Anti_Aliasing_msaa", "Anti_aliasing_offscreen"};
+    button_list = {"pb_Depth_testng", "pb_Stencil_testing", "pb_Blending_discard", "pb_Blending_sort", "pb_Face_culling", "pb_Frame_buffers", "pb_Frame_buffers_exercise1", "pb_Cubemaps_skybox", "pb_Cubemaps_environment_mapping", "pb_Advanced_GLSL", "pb_Geometry_Shader_houses", "pb_Geometry_Shader_exploding", "pb_Geometry_Shader_normals", "pb_Instancing_quads", "pb_Asteroids", "pb_Asteroids_instanced", "pb_Anti_Aliasing_msaa", "pb_Anti_aliasing_offscreen", "pb_Advanced_Data"};
+    button_name_list = {"Depth_testng", "Stencil_testing", "Blending_discard", "Blending_sort", "Face_culling", "Frame_buffers", "Frame_buffers_exercise1", "Cubemaps_skybox", "Cubemaps_environment_mapping", "Advanced_GLSL", "Geometry_Shader_houses", "Geometry_Shader_exploding", "Geometry_Shader_normals", "Instancing_quads", "Asteroids", "Asteroids_instanced", "Anti_Aliasing_msaa", "Anti_aliasing_offscreen", "Advanced_Data"};
     // Initialize your dock widget here
 }
 void AdvancedOpenGL_DockWidget::setupWidget(QWidget *widget)
@@ -72,6 +73,7 @@ void AdvancedOpenGL_DockWidget::connectSignals(QWidget *widget)
     connect(example_buttoms[15], &QPushButton::clicked, this, &AdvancedOpenGL_DockWidget::pb_Asteroids_instanced_clicked);
     connect(example_buttoms[16], &QPushButton::clicked, this, &AdvancedOpenGL_DockWidget::pb_Anti_Aliasing_msaa_clicked);
     connect(example_buttoms[17], &QPushButton::clicked, this, &AdvancedOpenGL_DockWidget::pb_Anti_aliasing_offscreen_clicked);
+    connect(example_buttoms[18], &QPushButton::clicked, this, &AdvancedOpenGL_DockWidget::pb_Advanced_Data_clicked);
 }
 
 void AdvancedOpenGL_DockWidget::pb_Depth_testng_clicked()
@@ -217,4 +219,12 @@ void AdvancedOpenGL_DockWidget::pb_Anti_aliasing_offscreen_clicked()
     pAnti_aliasing_offscreen = new Anti_aliasing_offscreen(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pAnti_aliasing_offscreen);
     // refresh_tool_control(pAnti_aliasing_offscreen);
+}
+
+void AdvancedOpenGL_DockWidget::pb_Advanced_Data_clicked()
+{
+    std::cout << "pb_Advanced_Data_clicked" << std::endl;
+    pAdvanced_Data = new Advanced_Data(Manager::get_instance()->mainWindow);
+    Manager::get_instance()->setGLwidget(pAdvanced_Data);
+    refresh_tool_control(pAdvanced_Data);
 }

@@ -25,6 +25,7 @@ class Asteroids;
 class Asteroids_instanced;
 class Anti_Aliasing_msaa;
 class Anti_aliasing_offscreen;
+class Advanced_Data;
 
 class AdvancedOpenGL_DockWidget : public glDockWidget
 {
@@ -58,6 +59,7 @@ public:
     Asteroids_instanced *pAsteroids_instanced = nullptr;
     Anti_Aliasing_msaa *pAnti_Aliasing_msaa = nullptr;
     Anti_aliasing_offscreen *pAnti_aliasing_offscreen = nullptr;
+    Advanced_Data *pAdvanced_Data = nullptr;
 private slots:
     void pb_Depth_testng_clicked();
     void pb_Stencil_testing_clicked();
@@ -77,6 +79,7 @@ private slots:
     void pb_Asteroids_instanced_clicked();
     void pb_Anti_Aliasing_msaa_clicked();
     void pb_Anti_aliasing_offscreen_clicked();
+    void pb_Advanced_Data_clicked();
 };
 
 

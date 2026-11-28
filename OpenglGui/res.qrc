@@ -164,6 +164,10 @@
         <file>Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.frag</file>   
         <file>Resources/shaders/04_Advanced/09_Anti_aliasing/anti_aliasing_offscreen.vert</file> 
 
+        <file>Resources/shaders/04_Advanced/10_Advanced_data/batch.vert</file>
+        <file>Resources/shaders/04_Advanced/10_Advanced_data/batch_model.vert</file>
+        <file>Resources/shaders/04_Advanced/10_Advanced_data/batch.frag</file>
+
         <file>Resources/shaders/05_Advanced_Lighting/01_advanced_lighting/advanced_lighting.vert</file> 
         <file>Resources/shaders/05_Advanced_Lighting/01_advanced_lighting/advanced_lighting.frag</file> 
         <file>Resources/shaders/05_Advanced_Lighting/02_gamma_correction/gamma_correction.vs</file> 

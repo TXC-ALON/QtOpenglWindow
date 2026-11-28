@@ -190,6 +190,8 @@ SET(SRC
         Src/Chapter04_AdvancedOpenGL/Cubemaps_environment_mapping.cpp
         Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.h
         Src/Chapter04_AdvancedOpenGL/Advanced_GLSL.cpp
+        Src/Chapter04_AdvancedOpenGL/Advanced_Data.h
+        Src/Chapter04_AdvancedOpenGL/Advanced_Data.cpp
         Src/Chapter04_AdvancedOpenGL/Geometry_Shader_houses.h
         Src/Chapter04_AdvancedOpenGL/Geometry_Shader_houses.cpp
         Src/Chapter04_AdvancedOpenGL/Geometry_Shader_exploding.h

@@ -42,33 +42,9 @@ void CoordinateSystemsDockWidget::connectSignals(QWidget *widget)
     connect(example_buttoms[2], &QPushButton::clicked, this, &CoordinateSystemsDockWidget::pb_CoordinateSystemsExercise_clicked);
 }
 
-void CoordinateSystemsDockWidget::create_tool_example(QWidget *widget)
-{
-    QWidget *panel = new QWidget();
-    int index = ui->toolBox->indexOf(ui->tool_example);
-    // std::cout << "ui->toolBox is " << index << std::endl;
-    ui->toolBox->removeItem(index);
-    delete ui->tool_example;
-    ui->tool_example = nullptr;
-    QVBoxLayout *layout = new QVBoxLayout(panel);
-    example_buttoms.clear();
-
-    for (int i = 0; i < button_list.size(); i++)
-    {
-        example_buttoms.push_back(new QPushButton(ui->tool_example));
-        example_buttoms[i]->setObjectName(button_list[i]);
-        example_buttoms[i]->setText(QCoreApplication::translate("CoordinateSystemsDockWidget", button_name_list[i].toUtf8().constData(), nullptr));
-        layout->addWidget(example_buttoms[i]);
-    }
-    QSpacerItem *verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
-    layout->addItem(verticalSpacer);
-    ui->tool_example = panel;
-    if (ui->tool_example)
-    {
-        ui->toolBox->insertItem(0, ui->tool_example, QString::fromUtf8("示例"));
-    }
-    ui->toolBox->setCurrentIndex(0);
-}
+// 说明：本类曾经把 glDockWidget::create_tool_example 整个复制覆盖了一份，
+// 导致这里的示例按钮绕过了 ExampleRegistry（只显示英文原名）。
+// 现在统一走基类实现，编号 / 中文标题 / 备注都由登记表提供。
 
 void CoordinateSystemsDockWidget::pb_CoordinateSystems_clicked()
 {

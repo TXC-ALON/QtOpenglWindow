@@ -19,7 +19,6 @@ private:
     void connectSignals(QWidget *widget);
 
 public:
-    void create_tool_example(QWidget *widget);
     CoordinateSystems *pCoordinateSystems = nullptr;
     CoordinateSystemsDepth *pCoordinateSystemsDepth = nullptr;
     CoordinateSystemsExercise *pCoordinateSystemsExercise = nullptr;

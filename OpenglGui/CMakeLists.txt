@@ -243,6 +243,16 @@ SET(SRC
         Src/Chapter05_AdvancedLighting/SSAO.h
         Src/Chapter05_AdvancedLighting/SSAO.cpp
 
+        #第六章 PBR
+        Src/Chapter06_PBR/PBR_DockWidget.h
+        Src/Chapter06_PBR/PBR_DockWidget.cpp
+        Src/Chapter06_PBR/PBR_Lighting.h
+        Src/Chapter06_PBR/PBR_Lighting.cpp
+        Src/Chapter06_PBR/PBR_IBL_Diffuse.h
+        Src/Chapter06_PBR/PBR_IBL_Diffuse.cpp
+        Src/Chapter06_PBR/PBR_IBL_Specular.h
+        Src/Chapter06_PBR/PBR_IBL_Specular.cpp
+
         
         )
 SET(UI_FILES
@@ -261,6 +271,9 @@ SET(UTILS_FILES
         Src/utils/CubemapTextureUtil.h
         Src/utils/OpenGLUniformbufferObject.h
         Src/utils/OpenGLUniformbufferObject.cpp
+        Src/utils/GeometryUtil.h
+        Src/utils/IBLUtil.h
+        Src/utils/IBLUtil.cpp
 
         
         Src/MyUtils/ColorButton.h

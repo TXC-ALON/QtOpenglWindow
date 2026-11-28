@@ -14,6 +14,7 @@
 #include "Chapter03_Model\1.1_load_model\LoadModel_DockWidget.h"
 #include "Chapter04_AdvancedOpenGL\AdvancedOpenGL_DockWidget.h"
 #include "Chapter05_AdvancedLighting\AdvancedLighting_DockWidget.h"
+#include "Chapter06_PBR\PBR_DockWidget.h"
 
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangle.h"
 // #include "Chapter01_Bird\2.1hello_triangle\HelloTriangleIndexed.h"

@@ -45,6 +45,7 @@ void MainWindow::connectSignals(QWidget *widget)
     connectSignals_Chapter3(widget);
     connectSignals_Chapter4(widget);
     connectSignals_Chapter5(widget);
+    connectSignals_Chapter6(widget);
 }
 
 void MainWindow::connectSignals_Chapter1(QWidget *widget)
@@ -78,6 +79,10 @@ void MainWindow::connectSignals_Chapter4(QWidget *widget)
 void MainWindow::connectSignals_Chapter5(QWidget *widget)
 {
     connect(ui->pb_AdvanecdLighting, &QPushButton::clicked, Manager::get_instance(), &Manager::load_advancedLighting_dockwidget);
+}
+void MainWindow::connectSignals_Chapter6(QWidget *widget)
+{
+    connect(ui->pb_PBR, &QPushButton::clicked, Manager::get_instance(), &Manager::load_pbr_dockwidget);
 }
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {

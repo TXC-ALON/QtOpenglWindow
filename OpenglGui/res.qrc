@@ -204,6 +204,24 @@
         <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/blur.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/light_box.fs</file> 
 
+        <!-- 第六章 PBR -->
+        <file>Resources/shaders/06_PBR/01_Lighting/pbr.vs</file>
+        <file>Resources/shaders/06_PBR/01_Lighting/pbr.fs</file>
+        <file>Resources/shaders/06_PBR/01_Lighting/light_cube.vs</file>
+        <file>Resources/shaders/06_PBR/01_Lighting/light_cube.fs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/pbr_ibl.vs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/pbr_ibl.fs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/skybox.vs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/skybox.fs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/irradiance_conversion.vs</file>
+        <file>Resources/shaders/06_PBR/02_IBL/irradiance_conversion.fs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/pbr_ibl_spec.vs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/pbr_ibl_spec.fs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/prefilter.vs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/prefilter.fs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/brdf.vs</file>
+        <file>Resources/shaders/06_PBR/03_IBL_Specular/brdf.fs</file>
+
 
     </qresource>
 </RCC>

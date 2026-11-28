@@ -120,6 +120,7 @@ public:
     LoadModel_DockWidget *pLoadModel_DockWidget;
     AdvancedOpenGL_DockWidget *pAdvancedOpenGL_DockWidget;
     AdvancedLighting_DockWidget *pAdvancedLighting_DockWidget;
+    PBR_DockWidget *pPBR_DockWidget;
 
 public slots:
     // 定义槽函数来处理接收到的信号
@@ -149,6 +150,9 @@ public slots:
 
     // chapter5 Advanced Lighting
     void load_advancedLighting_dockwidget();
+
+    // chapter6 PBR
+    void load_pbr_dockwidget();
 
 public slots:
     // opengl

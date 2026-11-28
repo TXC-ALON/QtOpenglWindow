@@ -202,4 +202,10 @@ void Manager::load_advancedLighting_dockwidget()
     addDockWidgetToLayout(pAdvancedLighting_DockWidget);
 }
 
+void Manager::load_pbr_dockwidget()
+{
+    qDebug() << "load_pbr_dockwidget";
+    addDockWidgetToLayout(pPBR_DockWidget);
+}
+
 // --OpenglWidget

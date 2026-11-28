@@ -56,7 +56,6 @@ public:
     void UpdateGL();
     void ClearDockWidget();
     void UpdateDockWidget();
-    void onInitialized();
     void setGLwidget(GLWidget *widget);
     void setupSurfaceFormat(int samples);
     void UpdateCameraDockWidget(QWidget *camera_widget);

@@ -14,16 +14,6 @@ void Manager::UpdateDockWidget()
 {
     mainWindow->update();
 }
-void Manager::onInitialized()
-{
-    qDebug() << "Initialized signal received";
-    GLWidget *oldWidget = mainWindow->ui->openGLWidget;
-    if (oldWidget != nullptr)
-    {
-        mainWindow->ui->gridLayout_main->removeWidget(oldWidget);
-        oldWidget->hide(); // 隐藏旧的 widget
-    }
-}
 void Manager::setGLwidget(GLWidget *newWidget)
 {
     if (newWidget == nullptr)
@@ -32,35 +22,28 @@ void Manager::setGLwidget(GLWidget *newWidget)
         return;
     }
 
-    // 检查 newWidget 是否具有 initialized 信号
-    const QMetaObject *metaObj = newWidget->metaObject();
-    int signalIndex = metaObj->indexOfSignal("initialized()");
-    // qDebug() << "signalIndex is" << signalIndex;
+    GLWidget *oldWidget = mainWindow->ui->openGLWidget;
+    if (oldWidget == newWidget)
+    {
+        return;
+    }
 
-    if (signalIndex >= 0)
+    // 旧控件的回收统一在这里做：
+    // 先摘出布局并隐藏（避免和新控件挤在同一个格子里、也避免它继续出帧），
+    // 再用 deleteLater 交给事件循环销毁 —— 此时新控件的上下文已经 current，
+    // 就地 delete 会把仍在绘制/正在切换上下文的 QOpenGLWidget 直接析构掉，
+    // 正是以前那条 "todo 设置这个不知为何会崩溃" 的来源。
+    if (oldWidget != nullptr)
     {
-        // 如果已经有 openGLWidget, 那么先隐藏它而不是立即删除
-        GLWidget *oldWidget = mainWindow->ui->openGLWidget;
-        connect(newWidget, SIGNAL(initialized()), this, SLOT(onInitialized()));
-        newWidget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
-        delete oldWidget;
-        // mainWindow->ui->openGLWidget->hide( );
-        // todo 设置这个不知为何会崩溃,后续研究一下
-        // qDebug( ) << "mainWindow->ui->openGLWidget->hide( );";
-        // mainWindow->ui->openGLWidget->show( );
-        // qDebug( ) << "mainWindow->ui->openGLWidget->show( );";
-    }
-    else
-    {
-        mainWindow->ui->gridLayout_main->removeWidget(mainWindow->ui->openGLWidget);
-        delete mainWindow->ui->openGLWidget;
+        mainWindow->ui->gridLayout_main->removeWidget(oldWidget);
+        oldWidget->hide();
+        oldWidget->deleteLater();
         mainWindow->ui->openGLWidget = nullptr;
-        newWidget->setMinimumSize(QSize(800, 600));
-        mainWindow->ui->openGLWidget = newWidget;
-        mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
     }
+
+    newWidget->setMinimumSize(QSize(800, 600));
+    mainWindow->ui->openGLWidget = newWidget;
+    mainWindow->ui->gridLayout_main->addWidget(mainWindow->ui->openGLWidget, 1, 1, 1, 1);
 
     // mainWindow->ui->gridLayout_main->removeWidget(mainWindow->ui->openGLWidget);
     // delete mainWindow->ui->openGLWidget;

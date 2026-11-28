@@ -225,6 +225,11 @@
         <file>Resources/shaders/07_InPractice/01_Debug/debug_cube.vs</file>
         <file>Resources/shaders/07_InPractice/01_Debug/debug_cube.fs</file>
 
+        <file>Resources/shaders/07_InPractice/02_Text/text.vs</file>
+        <file>Resources/shaders/07_InPractice/02_Text/text.fs</file>
+        <file>Resources/shaders/07_InPractice/02_Text/scene.vs</file>
+        <file>Resources/shaders/07_InPractice/02_Text/scene.fs</file>
+
 
     </qresource>
 </RCC>

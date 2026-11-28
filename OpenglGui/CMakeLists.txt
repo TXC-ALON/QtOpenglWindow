@@ -257,6 +257,8 @@ SET(SRC
         Src/Chapter07_InPractice/InPractice_DockWidget.cpp
         Src/Chapter07_InPractice/DebugOutput.h
         Src/Chapter07_InPractice/DebugOutput.cpp
+        Src/Chapter07_InPractice/TextRendering.h
+        Src/Chapter07_InPractice/TextRendering.cpp
 
         
         )
@@ -279,6 +281,8 @@ SET(UTILS_FILES
         Src/utils/GeometryUtil.h
         Src/utils/IBLUtil.h
         Src/utils/IBLUtil.cpp
+        Src/utils/TextRenderer.h
+        Src/utils/TextRenderer.cpp
 
         
         Src/MyUtils/ColorButton.h

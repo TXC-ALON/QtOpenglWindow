@@ -7,6 +7,7 @@
 #include "glDockWidget.h"
 
 class DebugOutput;
+class TextRendering;
 
 // 第七章：实战（调试输出、文本渲染）
 class InPractice_DockWidget : public glDockWidget
@@ -24,7 +25,9 @@ private:
 
 public:
     DebugOutput *pDebugOutput = nullptr;
+    TextRendering *pTextRendering = nullptr;
 
 private slots:
     void pb_DebugOutput_clicked();
+    void pb_TextRendering_clicked();
 };

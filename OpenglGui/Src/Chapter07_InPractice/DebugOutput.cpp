@@ -100,6 +100,15 @@ QString typeName(QOpenGLDebugMessage::Type type)
 DebugOutput::DebugOutput(QWidget *parent)
     : GLWidget(parent)
 {
+    // 7.1 需要真正的调试上下文，驱动才会把内部消息回调出来
+    QSurfaceFormat format;
+    format.setDepthBufferSize(24);
+    format.setStencilBufferSize(8);
+    format.setVersion(3, 3);
+    format.setProfile(QSurfaceFormat::CoreProfile);
+    format.setOption(QSurfaceFormat::DebugContext);
+    setFormat(format);
+
     m_time.start();
 }
 
@@ -153,12 +162,23 @@ void DebugOutput::initializeGL()
 
     // KHR_debug 回调：驱动支持时，错误/性能警告会带来源和 id 实时抛出来
     m_logger = new QOpenGLDebugLogger(this);
+    const bool isDebugContext = context() && context()->format().testOption(QSurfaceFormat::DebugContext);
     if (m_logger->initialize())
     {
         m_loggerAvailable = true;
         connect(m_logger, &QOpenGLDebugLogger::messageLogged, this, &DebugOutput::onMessageLogged);
         m_logger->startLogging(QOpenGLDebugLogger::SynchronousLogging);
-        m_statusText = "调试回调：已启用（KHR_debug，同步模式）";
+
+        if (isDebugContext)
+        {
+            m_statusText = "调试回调：已启用（KHR_debug + debug context，同步模式）";
+        }
+        else
+        {
+            // 没拿到调试上下文时驱动可能什么都不发，至少把 glGetError 打开兜底
+            m_pollGlError = true;
+            m_statusText = "调试回调：已初始化，但当前不是 debug context，已同时开启 glGetError";
+        }
         applySeverityFilter();
     }
     else
@@ -208,7 +228,7 @@ void DebugOutput::drawScene()
     m_shader->setUniformValue("model", model);
     m_shader->setUniformValue("normalMatrix", model.normalMatrix());
     m_shader->setUniformValue("objectColor", QVector3D(0.55f, 0.72f, 0.95f));
-    m_shader->setUniformValue("lightDir", QVector3D(-0.4f, -1.0f, -0.6f));
+    m_shader->setUniformValue("lightDir", QVector3D(-0.35f, -0.55f, -1.0f));
     m_shader->setUniformValue("lightColor", QVector3D(1.0f, 0.97f, 0.9f));
 
     m_vao.bind();
@@ -421,6 +441,11 @@ void DebugOutput::applySeverityFilter()
                                  QOpenGLDebugMessage::AnyType,
                                  QOpenGLDebugMessage::LowSeverity);
     }
+
+    // 应用自己插入的消息是通知级别，不管怎么过滤都让它显示出来
+    m_logger->enableMessages(QOpenGLDebugMessage::AnySource,
+                             QOpenGLDebugMessage::AnyType,
+                             QOpenGLDebugMessage::NotificationSeverity);
 }
 
 void DebugOutput::updateStatusLabel()

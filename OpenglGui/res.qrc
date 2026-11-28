@@ -221,6 +221,15 @@
         <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_final.vs</file>
         <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_final.fs</file>
 
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/g_buffer.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/g_buffer.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao_blur.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao_blur.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao_lighting.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/10_SSAO/ssao_lighting.fs</file>
+
         <!-- 第六章 PBR -->
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.vs</file>
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.fs</file>

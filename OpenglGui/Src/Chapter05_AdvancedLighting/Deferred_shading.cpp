@@ -209,7 +209,7 @@ void Deferred_shading::createGBuffer()
 
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
     {
-        std::cout << "[dbg] G-Buffer 不完整 0x" << std::hex << glCheckFramebufferStatus(GL_FRAMEBUFFER) << std::dec << std::endl;
+        std::cout << "Deferred_shading: G-Buffer 不完整" << std::endl;
     }
 
     glBindFramebuffer(GL_FRAMEBUFFER, defaultFramebufferObject());

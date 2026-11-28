@@ -195,5 +195,5 @@ void AdvancedLighting_DockWidget::pb_SSAO_clicked()
     std::cout << "pb_SSAO_clicked" << std::endl;
     pSSAO = new SSAO(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pSSAO);
-    // refresh_tool_control(pSSAO);
+    refresh_tool_control(pSSAO);
 }

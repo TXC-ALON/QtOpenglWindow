@@ -222,6 +222,9 @@
         <file>Resources/shaders/06_PBR/03_IBL_Specular/brdf.vs</file>
         <file>Resources/shaders/06_PBR/03_IBL_Specular/brdf.fs</file>
 
+        <file>Resources/shaders/07_InPractice/01_Debug/debug_cube.vs</file>
+        <file>Resources/shaders/07_InPractice/01_Debug/debug_cube.fs</file>
+
 
     </qresource>
 </RCC>

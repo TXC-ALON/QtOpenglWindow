@@ -253,6 +253,11 @@ SET(SRC
         Src/Chapter06_PBR/PBR_IBL_Specular.h
         Src/Chapter06_PBR/PBR_IBL_Specular.cpp
 
+        Src/Chapter07_InPractice/InPractice_DockWidget.h
+        Src/Chapter07_InPractice/InPractice_DockWidget.cpp
+        Src/Chapter07_InPractice/DebugOutput.h
+        Src/Chapter07_InPractice/DebugOutput.cpp
+
         
         )
 SET(UI_FILES

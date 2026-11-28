@@ -208,4 +208,10 @@ void Manager::load_pbr_dockwidget()
     addDockWidgetToLayout(pPBR_DockWidget);
 }
 
+void Manager::load_inPractice_dockwidget()
+{
+    qDebug() << "load_inPractice_dockwidget";
+    addDockWidgetToLayout(pInPractice_DockWidget);
+}
+
 // --OpenglWidget

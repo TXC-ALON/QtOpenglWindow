@@ -124,6 +124,42 @@ inline std::vector<float> createSkyboxCube()
         1.0f, -1.0f, 1.0f};
 }
 
+// 普通立方体：position(3) + normal(3)，36 个顶点，面朝外（CCW）
+inline std::vector<float> createCube(float size = 1.0f)
+{
+    const float s = size * 0.5f;
+    const float faces[6][3] = {
+        {1.0f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f},
+        {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}};
+
+    // 每个面的四个角，按从面外侧看逆时针排列
+    const float corners[6][4][3] = {
+        {{s, -s, s}, {s, -s, -s}, {s, s, -s}, {s, s, s}},       // +X
+        {{-s, -s, -s}, {-s, -s, s}, {-s, s, s}, {-s, s, -s}},   // -X
+        {{-s, s, s}, {s, s, s}, {s, s, -s}, {-s, s, -s}},       // +Y
+        {{-s, -s, -s}, {s, -s, -s}, {s, -s, s}, {-s, -s, s}},   // -Y
+        {{-s, -s, s}, {s, -s, s}, {s, s, s}, {-s, s, s}},       // +Z
+        {{s, -s, -s}, {-s, -s, -s}, {-s, s, -s}, {s, s, -s}}};  // -Z
+
+    std::vector<float> data;
+    data.reserve(36 * 6);
+    for (int f = 0; f < 6; ++f)
+    {
+        const int order[6] = {0, 1, 2, 0, 2, 3};
+        for (int i = 0; i < 6; ++i)
+        {
+            const float *p = corners[f][order[i]];
+            data.push_back(p[0]);
+            data.push_back(p[1]);
+            data.push_back(p[2]);
+            data.push_back(faces[f][0]);
+            data.push_back(faces[f][1]);
+            data.push_back(faces[f][2]);
+        }
+    }
+    return data;
+}
+
 // 全屏四边形（用于 BRDF LUT）：position(3) + texCoord(2)
 inline std::vector<float> createFullscreenQuad()
 {

@@ -216,6 +216,11 @@
         <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/light_box.vs</file>
         <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/light_box.fs</file>
 
+        <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_lighting.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_lighting.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_final.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/09_Light_Volumes/volume_final.fs</file>
+
         <!-- 第六章 PBR -->
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.vs</file>
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.fs</file>

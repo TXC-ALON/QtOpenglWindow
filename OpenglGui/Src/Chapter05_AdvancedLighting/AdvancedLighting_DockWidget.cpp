@@ -187,7 +187,7 @@ void AdvancedLighting_DockWidget::pb_Deferred_shading_volumes_clicked()
     std::cout << "pb_Deferred_shading_volumes_clicked" << std::endl;
     pDeferred_shading_volumes = new Deferred_shading_volumes(Manager::get_instance()->mainWindow);
     Manager::get_instance()->setGLwidget(pDeferred_shading_volumes);
-    // refresh_tool_control(pDeferred_shading_volumes);
+    refresh_tool_control(pDeferred_shading_volumes);
 }
 
 void AdvancedLighting_DockWidget::pb_SSAO_clicked()

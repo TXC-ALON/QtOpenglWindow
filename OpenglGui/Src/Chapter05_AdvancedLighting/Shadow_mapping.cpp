@@ -241,7 +241,7 @@ QWidget *Shadow_mapping::createControlPanel()
     std::vector<double> steps = {0.001};
     for (int i = 0; i < text.size(); ++i)
     {
-        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this, -1, 4));
+        m_sliders.push_back(new SliderWithLabel(text[i], range[i][0], range[i][1], steps[i], default_value[i], this, -1, -1));
         layout->addWidget(m_sliders[i]);
         connect(m_sliders[i], SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));
     }

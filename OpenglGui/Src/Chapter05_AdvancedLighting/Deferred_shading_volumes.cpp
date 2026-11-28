@@ -564,7 +564,7 @@ QWidget *Deferred_shading_volumes::createControlPanel()
 
     for (int i = 0; i < text.size(); ++i)
     {
-        SliderWithLabel *slider = new SliderWithLabel(text[i], ranges[i][0], ranges[i][1], steps[i], values[i], panel, -1, 3);
+        SliderWithLabel *slider = new SliderWithLabel(text[i], ranges[i][0], ranges[i][1], steps[i], values[i], panel, -1, -1);
         layout->addWidget(slider);
         m_sliders.push_back(slider);
         connect(slider, SIGNAL(slider_valueChanged()), this, SLOT(onSliderValueChanged()));

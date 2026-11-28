@@ -2,12 +2,35 @@
 #include "ExampleRegistry.h"
 #include "Manager.h"
 
+#include <QTextDocument>
+
 namespace
 {
 const char *kNotePlaceholder =
     "选择上方列表中的示例后，这里显示该示例的说明：\n"
     "演示什么、怎么交互、容易踩的坑。";
+
+// 右栏工具盒的舒适宽度：备注正文一行能放下 25~30 个汉字，
+// 参数页的「标签 + 滑块 + 数值」也不会挤在一起。
+constexpr int kMinToolBoxWidth = 360;
+
+// 长英文名（Geometry_Shader_environment_mapping 这种）没有空格，QLabel 找不到换行点会直接截断。
+// 在下划线/连字符后面塞一个零宽空格，给排版一个可断行的位置，显示出来还是原样。
+QString breakable(const QString &text)
+{
+    QString out;
+    out.reserve(text.size() + 8);
+    for (const QChar &c : text)
+    {
+        out.append(c);
+        if (c == QLatin1Char('_') || c == QLatin1Char('-'))
+        {
+            out.append(QChar(0x200B));
+        }
+    }
+    return out;
 }
+} // namespace
 
 glDockWidget::glDockWidget(QWidget *parent)
     : QWidget(parent),
@@ -17,10 +40,27 @@ glDockWidget::glDockWidget(QWidget *parent)
 
     // 备注页只读：它是说明文字，不是输入框
     ui->textEdit->setReadOnly(true);
+    // 正文左右别再留一层内边距，否则文字被挤在窄窄一条里
+    ui->verticalLayout->setContentsMargins(4, 6, 4, 4);
+    ui->textEdit->document()->setDocumentMargin(8);
 
-    // 顶部标题固定高度，剩下的空间都给下面的工具盒
+    // 顶部：章节一行（大、加粗）+ 当前示例一行（小），两行都允许换行
+    QFont chapterFont = ui->lb_chapter->font();
+    chapterFont.setBold(true);
+    if (chapterFont.pointSizeF() > 0)
+    {
+        chapterFont.setPointSizeF(chapterFont.pointSizeF() + 2.0);
+    }
+    else if (chapterFont.pixelSize() > 0)
+    {
+        chapterFont.setPixelSize(chapterFont.pixelSize() + 3);
+    }
+    ui->lb_chapter->setFont(chapterFont);
+
+    // 顶部两行标题固定高度，剩下的空间都给下面的工具盒
     ui->gridLayout_4->setRowStretch(0, 0);
-    ui->gridLayout_4->setRowStretch(1, 1);
+    ui->gridLayout_4->setRowStretch(1, 0);
+    ui->gridLayout_4->setRowStretch(2, 1);
 
     resetCurrentExample();
 }
@@ -74,9 +114,9 @@ void glDockWidget::create_tool_example(QWidget *widget)
     {
         widest = qMax(widest, button->sizeHint().width());
     }
-    m_exampleListWidth = widest + 36;
+    m_exampleListWidth = qMax(widest + 36, kMinToolBoxWidth);
     ui->toolBox->setMinimumWidth(m_exampleListWidth);
-    ui->dw_example->setMinimumWidth(m_exampleListWidth + 24);
+    ui->dw_example->setMinimumWidth(m_exampleListWidth + 16);
 
     resetCurrentExample();
 }
@@ -86,15 +126,10 @@ void glDockWidget::setCurrentExample(const QString &key)
     m_currentExampleKey = key;
 
     const ExampleInfo *info = ExampleRegistry::find(key);
-    QString header = info ? info->fullName().toHtmlEscaped() : key.toHtmlEscaped();
-
-    QString text = QStringLiteral("<b>%1</b>").arg(header);
     const QString chapter = ExampleRegistry::chapterTitle(key);
-    if (!chapter.isEmpty())
-    {
-        text += QStringLiteral("<br/><span style=\"font-size:11px;\">%1</span>").arg(chapter.toHtmlEscaped());
-    }
-    ui->lb_example_title->setText(text);
+
+    ui->lb_chapter->setText(breakable(chapter.isEmpty() ? QStringLiteral("示例") : chapter));
+    ui->lb_example->setText(breakable(info ? info->fullName() : key));
 
     ui->textEdit->setPlainText(ExampleRegistry::noteText(key));
 
@@ -114,13 +149,8 @@ void glDockWidget::resetCurrentExample()
     m_currentExampleKey.clear();
 
     const QString chapter = ExampleRegistry::chapterTitle(button_list.value(0));
-    QString text;
-    if (!chapter.isEmpty())
-    {
-        text = QStringLiteral("<b>%1</b><br/>").arg(chapter.toHtmlEscaped());
-    }
-    text += QStringLiteral("<span style=\"font-size:11px;\">未选择示例，请在上方列表中点选</span>");
-    ui->lb_example_title->setText(text);
+    ui->lb_chapter->setText(breakable(chapter.isEmpty() ? QStringLiteral("示例") : chapter));
+    ui->lb_example->setText(QStringLiteral("未选择示例，请在上方列表中点选"));
 
     ui->textEdit->setPlainText(QString::fromUtf8(kNotePlaceholder));
 }
@@ -150,8 +180,10 @@ void glDockWidget::refresh_tool_control(GLWidget *widget)
         // qDebug() << "3 ui->toolBox Size before adjustSize():" << ui->toolBox->size();
 
         Manager::get_instance()->mainWindow->adjustSize();
-        // 参数页有内容时适当加宽，但不要窄到把示例标题挤断
-        ui->toolBox->setFixedWidth(qMax(ui->toolBox->width() + 20, m_exampleListWidth));
+        // 先按示例列表和参数页的实际需要定一个稳定宽度：
+        // 原来用 width()+20 会随着每次点示例一路变宽，这里改成每次算出同一个目标宽度。
+        const int panelNeed = ui->tool_control->minimumSizeHint().width() + 12;
+        ui->toolBox->setFixedWidth(qMax(m_exampleListWidth, panelNeed));
 
         // qDebug() << "4 ui->tool_control Size  adjustSize():" << ui->tool_control->size();
         // qDebug() << "4 ui->toolBox Size  adjustSize():" << ui->toolBox->size();

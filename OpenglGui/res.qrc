@@ -208,6 +208,14 @@
         <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/blur.vs</file> 
         <file>Resources/shaders/05_Advanced_Lighting/07_Bloom/light_box.fs</file> 
 
+        <!-- 5.8 延迟着色 / 5.9 光源体积 / 5.10 SSAO -->
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/g_buffer.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/g_buffer.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/deferred_lighting.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/deferred_lighting.fs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/light_box.vs</file>
+        <file>Resources/shaders/05_Advanced_Lighting/08_Deferred/light_box.fs</file>
+
         <!-- 第六章 PBR -->
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.vs</file>
         <file>Resources/shaders/06_PBR/01_Lighting/pbr.fs</file>

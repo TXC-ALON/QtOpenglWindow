@@ -160,6 +160,46 @@ inline std::vector<float> createCube(float size = 1.0f)
     return data;
 }
 
+// 带 UV 的立方体：position(3) + normal(3) + texCoord(2)，36 个顶点，面朝外（CCW）
+inline std::vector<float> createCubeUV(float size = 1.0f)
+{
+    const float s = size * 0.5f;
+    const float faces[6][3] = {
+        {1.0f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f},
+        {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}};
+
+    const float corners[6][4][3] = {
+        {{s, -s, s}, {s, -s, -s}, {s, s, -s}, {s, s, s}},       // +X
+        {{-s, -s, -s}, {-s, -s, s}, {-s, s, s}, {-s, s, -s}},   // -X
+        {{-s, s, s}, {s, s, s}, {s, s, -s}, {-s, s, -s}},       // +Y
+        {{-s, -s, -s}, {s, -s, -s}, {s, -s, s}, {-s, -s, s}},   // -Y
+        {{-s, -s, s}, {s, -s, s}, {s, s, s}, {-s, s, s}},       // +Z
+        {{s, -s, -s}, {-s, -s, -s}, {-s, s, -s}, {s, s, -s}}};  // -Z
+
+    const float uvs[4][2] = {{0.0f, 0.0f}, {1.0f, 0.0f}, {1.0f, 1.0f}, {0.0f, 1.0f}};
+
+    std::vector<float> data;
+    data.reserve(36 * 8);
+    for (int f = 0; f < 6; ++f)
+    {
+        const int order[6] = {0, 1, 2, 0, 2, 3};
+        for (int i = 0; i < 6; ++i)
+        {
+            const int corner = order[i];
+            const float *p = corners[f][corner];
+            data.push_back(p[0]);
+            data.push_back(p[1]);
+            data.push_back(p[2]);
+            data.push_back(faces[f][0]);
+            data.push_back(faces[f][1]);
+            data.push_back(faces[f][2]);
+            data.push_back(uvs[corner][0]);
+            data.push_back(uvs[corner][1]);
+        }
+    }
+    return data;
+}
+
 // 全屏四边形（用于 BRDF LUT）：position(3) + texCoord(2)
 inline std::vector<float> createFullscreenQuad()
 {
